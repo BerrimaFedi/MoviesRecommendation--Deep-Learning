@@ -1,7 +1,9 @@
-# Partie modélisation (prototype de fusion, puis Tâche 4). En CI : roue CPU
-#   pip install torch==2.15.0 --index-url https://download.pytorch.org/whl/cpu
+# Modélisation (Tâche 4). Python 3.13 recommandé (même version que la CI et Docker).
+# En CI / Docker : roues CPU
+#   pip install torch==2.15.0 torchvision==0.29.2 --index-url https://download.pytorch.org/whl/cpu
 torch==2.15.0
-# Tâche 4 (non requis pour la Tâche 3) : encodeurs pré-entraînés et suivi d'expériences
-# torchvision          -> ResNet-50 (features.backend: pretrained)
-# sentence-transformers -> all-MiniLM-L6-v2
-# mlflow               -> src/training/tracking.py (repli JSON automatique si absent)
+torchvision==0.29.2
+matplotlib==3.11.2
+# encodeurs pré-entraînés (features.backend: pretrained) et suivi d'expériences
+sentence-transformers==6.3.0
+mlflow==3.18.0

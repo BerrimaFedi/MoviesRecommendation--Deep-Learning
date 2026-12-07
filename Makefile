@@ -1,7 +1,7 @@
 # Raccourcis (GNU make). Sous Windows sans make : les commandes équivalentes sont dans le README.
 PY ?= python
 
-.PHONY: install pipeline sample test lint ci demo-fail demo-external demo-external-bad inbox-clear freeze drift baseline dag smoke docker clean-sample
+.PHONY: install pipeline sample test lint ci demo-fail demo-external demo-external-bad inbox-clear freeze drift baseline dag train mlflow docker clean-sample
 
 install:
 	$(PY) -m pip install -r requirements.txt -r requirements-ml.txt
@@ -44,8 +44,11 @@ baseline:            ## le profil courant devient la référence de dérive
 dag:
 	dvc dag
 
-smoke:               ## passe avant du prototype de fusion sur un batch réel
-	$(PY) -m src.fusion.smoke
+train:              ## entraîne et évalue tous les modèles (matrice DVC) puis compare
+	dvc repro compare
+
+mlflow:             ## interface de comparaison des exécutions
+	mlflow ui --backend-store-uri sqlite:///mlruns.db
 
 docker:
 	docker build -t movies-pipeline . && docker run --rm movies-pipeline

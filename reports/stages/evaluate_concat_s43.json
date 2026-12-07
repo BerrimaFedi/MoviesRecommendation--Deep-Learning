@@ -1,0 +1,17 @@
+{
+  "stage": "evaluate_concat_s43",
+  "status": "ok",
+  "error": null,
+  "started_at": "2026-12-07T00:11:07+00:00",
+  "duration_s": 34.295,
+  "git_commit": "23eef42",
+  "params_hash": "cf1e012db00f",
+  "python": "3.13.17",
+  "ingestion_mode": "remote",
+  "metrics": {
+    "test_rmse": 0.8218966126441956,
+    "test_ndcg@10": 0.7551407781736867,
+    "cold_item_test_rmse": 0.8813674449920654,
+    "cold_item_test_ndcg@10": 0.8777217217383326
+  }
+}

@@ -2,12 +2,17 @@
 data/
 data_sample/
 reports_sample/
+models_sample/
 *.zip
 *.tar.gz
 
 # Journaux d'exécution, suivi d'expériences, modèles
 logs/
 mlruns/
+mlruns.db
+mlartifacts/
+.venv313/
+.venvgpu/
 models/
 reports/drift_adhoc.json
 

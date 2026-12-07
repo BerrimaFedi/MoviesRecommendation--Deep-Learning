@@ -10,7 +10,8 @@ Recommander des films, y compris des films **jamais notés** (démarrage à froi
 |---|---|---|
 | 1 | Sources, algorithmes, stratégie de collecte | `Rapport_Tache1.md`, `rapport_tache1.*` |
 | 2 | Collecte et préparation des modalités | `src/ingestion`, `src/preprocessing` |
-| **3** | **Pipeline DataOps automatisé + étude de la fusion** | `dvc.yaml`, `src/`, `tests/`, `docs/Rapport_Tache3.pdf` |
+| 3 | Pipeline DataOps automatisé + étude de la fusion | `dvc.yaml`, `src/`, `tests/`, `docs/Rapport_Tache3.pdf`, `rapport_tache3.pdf` |
+| **4** | **Implémentation et entraînement des modèles multimodaux** | `src/data`, `src/models`, `src/training`, `reports/results.md`, `rapport_tache4.pdf` |
 
 > Ce produit utilise l'API TMDB mais n'est ni approuvé ni certifié par TMDB.
 > (*This product uses the TMDB API but is not endorsed or certified by TMDB.*)
@@ -20,9 +21,9 @@ Recommander des films, y compris des films **jamais notés** (démarrage à froi
 ## 1. Démarrage rapide
 
 ```bash
-python -m venv .venv && source .venv/bin/activate      # Windows : .venv\Scripts\activate
+python3.13 -m venv .venv && source .venv/bin/activate  # Windows : py -3.13 -m venv .venv ; .venv\Scripts\activate
 pip install -r requirements.txt                         # pipeline de données (figé)
-pip install -r requirements-ml.txt                      # PyTorch (prototype de fusion)
+pip install -r requirements-ml.txt                      # PyTorch, Sentence-BERT, MLflow (Tâche 4)
 cp .env.example .env                                    # TMDB_READ_TOKEN, seulement pour collecter
 
 dvc pull          # récupère les données versionnées (voir §3)…
@@ -65,10 +66,12 @@ src/preprocessing/  catalog · text · image · tabular · ratings · normalize 
 src/alignment/      appariement movie_id ↔ tmdb_id, masques de modalités
 src/splitting/      découpage chronologique + démarrage à froid strict, sans fuite ; gel (freeze) de la spécification
 src/features/       représentations par modalité mises en cache (backend light / pretrained)
-src/fusion/         prototype PyTorch : GMU masqué à 4 voies, baselines concat / attention
-src/training/       suivi d'expériences (MLflow, repli JSON)
+src/data/           Dataset multimodal, collate, augmentations (Tâche 4)
+src/models/         encodeurs, fusions (single, concat, late, gmu, attention), tête, tour utilisateur (Tâche 4)
+src/evaluation/     RMSE, MAE, NDCG@K, Recall@K
+src/training/       entraînement, évaluation, comparaison, matrice parallèle, suivi MLflow (Tâche 4)
 src/reporting/      rapport HTML + tableau de bord, profil, dérive (PSI), data card
-tests/              62 tests : unitaires, tests de données (défauts injectés), faux serveur TMDB, fusion
+tests/              78 tests : unitaires, données (défauts injectés), faux serveur TMDB, modèles (Tâche 4)
 dvc.yaml · dvc.lock · .github/workflows/ · Dockerfile · Makefile
 ```
 
@@ -178,19 +181,40 @@ publié comme artefact. MovieLens et TMDB interdisant la redistribution, la CI n
 `.github/workflows/scheduled-collect.yml` (bonus) : collecte mensuelle planifiée, `dvc repro`, dérive, `dvc push`.
 Il nécessite les secrets `TMDB_READ_TOKEN` et ceux du remote.
 
-## 8. Fusion multimodale (Partie B)
+## 8. Entraînement et suivi des expériences (Tâche 4)
+
+```bash
+dvc repro                                   # extract_features → train → evaluate → compare (tout ce qui est périmé)
+dvc repro compare                           # idem, seulement jusqu'au tableau comparatif
+python -m src.training.run_matrix --workers 3   # option : la matrice train/evaluate en parallèle, puis dvc commit
+python -m src.training.train --model gmu --seed 42   # un seul entraînement (hors DVC)
+mlflow ui --backend-store-uri sqlite:///mlruns.db     # comparer les exécutions : http://127.0.0.1:5000
+```
+
+- **Données** : `src/data/dataset.py` — `MultimodalRatingDataset` (modalités, masque de présence, note, historique
+  de l'utilisateur), `Collator` (empilement, padding, modalités absentes), augmentations à l'entraînement seulement.
+  Aucun nouveau découpage : les ensembles viennent de `data/processed/ratings.parquet` (Tâche 3).
+- **Modèles** : `src/models/` — `encoders/`, `fusion/` (`single`, `concat`, `late`, `gmu`, `attention`), `heads/`,
+  `user.py`, `multimodal.py`. Les 8 variantes sont définies dans `params.yaml` (`models:`) ; changer de fusion =
+  changer une ligne.
+- **Entraînement** : matrice DVC 8 modèles × 3 graines ; sélection et arrêt anticipé sur la validation ; test évalué
+  une seule fois ; MLflow : configuration, commit, empreinte de `dvc.lock`, courbes, métriques, modèle, graphiques.
+- **Résultats** : `reports/results.md` (tableau, significativité, masquage d'une modalité), `reports/metrics.json`
+  (métriques DVC, `dvc metrics show`), `reports/plots/` ; rapport : `rapport_tache4.pdf`.
+- **Python 3.13** recommandé (comme la CI et Docker). Sous Windows avec Smart App Control, certaines roues binaires
+  récentes peuvent être bloquées au premier chargement ; si `sqlalchemy` est bloqué, définir
+  `DISABLE_SQLALCHEMY_CEXT_RUNTIME=1` (version pure Python, sans effet sur les résultats).
+
+## 9. Fusion multimodale (Partie B de la Tâche 3)
 
 Approche retenue : **fusion intermédiaire par unité à porte (GMU) masquée à quatre voies** (texte, image, méta, et
 identifiant collaboratif traité comme une modalité absente pour les films froids), sur des encodeurs pré-entraînés
 **figés** dont les représentations sont mises en cache par `extract_features`. Pertes : MSE + têtes unimodales +
 alignement contrastif texte ↔ image. Justification, équations et protocole : `docs/Rapport_Tache3.pdf`.
 
-```bash
-python -m src.fusion.smoke --fusion gmu            # passe avant + rétropropagation sur un batch réel
-pytest tests/test_fusion.py                        # dimensions, modalités absentes, gradients
-```
+Implémentation : `src/models/` (voir §8) ; tests : `tests/test_models.py`.
 
-## 9. Commandes utiles
+## 10. Commandes utiles
 
 | But | Commande |
 |---|---|
@@ -203,7 +227,7 @@ pytest tests/test_fusion.py                        # dimensions, modalités abse
 | Tests / lint | `pytest -q` · `ruff check src tests` |
 | Conteneur | `docker build -t movies-pipeline . && docker run --rm movies-pipeline` |
 
-## 10. Conditions d'utilisation des données
+## 11. Conditions d'utilisation des données
 
 Les conditions d'API de TMDB réservent l'usage commercial à un accord écrit, et l'entraînement d'un modèle de ML sur
 du contenu TMDB peut être assimilé à un usage commercial : **à valider avec l'encadrant** avant l'entraînement.

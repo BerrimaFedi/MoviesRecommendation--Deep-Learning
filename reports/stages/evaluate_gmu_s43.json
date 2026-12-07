@@ -1,0 +1,17 @@
+{
+  "stage": "evaluate_gmu_s43",
+  "status": "ok",
+  "error": null,
+  "started_at": "2026-12-07T00:06:24+00:00",
+  "duration_s": 36.243,
+  "git_commit": "23eef42",
+  "params_hash": "cf1e012db00f",
+  "python": "3.13.17",
+  "ingestion_mode": "remote",
+  "metrics": {
+    "test_rmse": 0.8872674703598022,
+    "test_ndcg@10": 0.7186548008315328,
+    "cold_item_test_rmse": 0.8642758131027222,
+    "cold_item_test_ndcg@10": 0.8707411061428016
+  }
+}

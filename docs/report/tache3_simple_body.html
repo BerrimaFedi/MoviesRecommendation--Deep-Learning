@@ -1,0 +1,295 @@
+<div class="print-bar">
+  <button class="btn-print" onclick="window.print()">🖨️ Enregistrer ce rapport en PDF (Ctrl+P)</button>
+</div>
+
+<div class="container">
+
+  <!-- EN-TÊTE -->
+  <div class="header">
+    <div class="header-left">
+      <h1>Projet 10 — Système de Recommandation Multimédia</h1>
+      <p class="sub">Tâche 3 : Pipeline DataOps automatisé &amp; Étude de la fusion multimodale</p>
+    </div>
+    <div class="header-right">
+      <strong>Membres :</strong> Fedi Berrima &amp; Nadia Akhsay<br>
+      <strong>Classe :</strong> ING5 DS-A<br>
+      <strong>Module :</strong> Deep Learning (2026–2027)
+    </div>
+  </div>
+
+  <!-- KPI -->
+  <div class="kpi-grid">
+    <div class="kpi-card"><div class="val">1</div><div class="lbl">Commande : dvc repro</div></div>
+    <div class="kpi-card"><div class="val">16</div><div class="lbl">Étapes automatisées</div></div>
+    <div class="kpi-card"><div class="val">213</div><div class="lbl">Contrôles qualité</div></div>
+    <div class="kpi-card"><div class="val">62</div><div class="lbl">Tests automatiques</div></div>
+  </div>
+
+  <p>En Tâche 2, nos scripts collectaient et préparaient les données, mais il fallait les lancer à la main. En
+  Tâche 3, on a fait deux choses : <strong>(A)</strong> transformer ces scripts en un <strong>pipeline
+  automatique, testé et versionné</strong>, qu'on relance avec une seule commande ; <strong>(B)</strong> étudier
+  les façons de <strong>fusionner</strong> l'affiche, le synopsis et les métadonnées, et choisir celle qui convient
+  à nos données.</p>
+
+  <!-- SECTION 1 -->
+  <h2><span class="badge">1</span> Le pipeline automatique (Partie A)</h2>
+
+  <p>Chaque étape est un petit script avec une entrée et une sortie claires. L'outil <strong>DVC</strong> les
+  enchaîne dans le bon ordre et ne relance <strong>que les étapes qui ont changé</strong> : si on modifie un
+  paramètre du texte, seules l'étape texte et les suivantes se relancent.</p>
+
+  <div class="diagram-box">
+    <svg viewBox="0 0 760 210" xmlns="http://www.w3.org/2000/svg" style="font-family: inherit;">
+      <defs><marker id="ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#94a3b8"/></marker></defs>
+      <!-- colonne 1 : sources -->
+      <rect x="10" y="10" width="130" height="190" rx="6" fill="#f1f5f9" stroke="#cbd5e1" stroke-dasharray="2 2"/>
+      <text x="75" y="27" text-anchor="middle" font-size="9" font-weight="700" fill="#475569">1. COLLECTE</text>
+      <rect x="20" y="38" width="110" height="28" rx="4" fill="#eff6ff" stroke="#3b82f6"/><text x="75" y="56" text-anchor="middle" font-size="8" font-weight="700" fill="#1e40af">MovieLens</text>
+      <rect x="20" y="72" width="110" height="28" rx="4" fill="#ecfdf5" stroke="#10b981"/><text x="75" y="90" text-anchor="middle" font-size="8" font-weight="700" fill="#065f46">TMDB + affiches</text>
+      <rect x="20" y="106" width="110" height="28" rx="4" fill="#fffbeb" stroke="#f59e0b"/><text x="75" y="124" text-anchor="middle" font-size="8" font-weight="700" fill="#92400e">Kaggle (secours)</text>
+      <rect x="20" y="140" width="110" height="28" rx="4" fill="#fdf2f8" stroke="#db2777"/><text x="75" y="158" text-anchor="middle" font-size="8" font-weight="700" fill="#9d174d">inbox/ (vos données)</text>
+      <text x="75" y="186" text-anchor="middle" font-size="7" fill="#64748b">4 étapes « ingest_* »</text>
+
+      <!-- vérif 1 -->
+      <rect x="160" y="78" width="85" height="50" rx="5" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5"/>
+      <text x="202" y="98" text-anchor="middle" font-size="8.5" font-weight="700" fill="#b91c1c">Vérification</text>
+      <text x="202" y="111" text-anchor="middle" font-size="7" fill="#b91c1c">des sources</text>
+      <text x="202" y="122" text-anchor="middle" font-size="6.5" fill="#64748b">45 contrôles</text>
+
+      <!-- colonne 3 : préparation -->
+      <rect x="265" y="10" width="140" height="190" rx="6" fill="#f8fafc" stroke="#cbd5e1"/>
+      <text x="335" y="27" text-anchor="middle" font-size="9" font-weight="700" fill="#1e293b">2. PRÉPARATION</text>
+      <rect x="275" y="38" width="120" height="26" rx="4" fill="#fff" stroke="#94a3b8"/><text x="335" y="55" text-anchor="middle" font-size="8" fill="#0f172a">Texte (synopsis)</text>
+      <rect x="275" y="70" width="120" height="26" rx="4" fill="#fff" stroke="#94a3b8"/><text x="335" y="87" text-anchor="middle" font-size="8" fill="#0f172a">Image (affiches)</text>
+      <rect x="275" y="102" width="120" height="26" rx="4" fill="#fff" stroke="#94a3b8"/><text x="335" y="119" text-anchor="middle" font-size="8" fill="#0f172a">Métadonnées</text>
+      <rect x="275" y="134" width="120" height="26" rx="4" fill="#fff" stroke="#94a3b8"/><text x="335" y="151" text-anchor="middle" font-size="8" fill="#0f172a">Notes</text>
+      <text x="335" y="186" text-anchor="middle" font-size="7" fill="#64748b">une étape par modalité</text>
+
+      <!-- colonne 4 : alignement + découpage -->
+      <rect x="425" y="40" width="105" height="40" rx="5" fill="#eff6ff" stroke="#2563eb"/>
+      <text x="477" y="57" text-anchor="middle" font-size="8.5" font-weight="700" fill="#1d4ed8">Alignement</text>
+      <text x="477" y="70" text-anchor="middle" font-size="6.5" fill="#64748b">film ↔ affiche ↔ texte</text>
+      <rect x="425" y="98" width="105" height="40" rx="5" fill="#eff6ff" stroke="#2563eb"/>
+      <text x="477" y="115" text-anchor="middle" font-size="8.5" font-weight="700" fill="#1d4ed8">Découpage</text>
+      <text x="477" y="128" text-anchor="middle" font-size="6.5" fill="#64748b">train / val / test / froid</text>
+
+      <!-- vérif 2 -->
+      <rect x="550" y="78" width="90" height="50" rx="5" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5"/>
+      <text x="595" y="98" text-anchor="middle" font-size="8.5" font-weight="700" fill="#b91c1c">Vérification</text>
+      <text x="595" y="111" text-anchor="middle" font-size="7" fill="#b91c1c">finale</text>
+      <text x="595" y="122" text-anchor="middle" font-size="6.5" fill="#64748b">168 contrôles</text>
+
+      <!-- colonne 6 -->
+      <rect x="660" y="40" width="90" height="40" rx="5" fill="#ecfdf5" stroke="#059669"/>
+      <text x="705" y="57" text-anchor="middle" font-size="8" font-weight="700" fill="#047857">Features</text>
+      <text x="705" y="70" text-anchor="middle" font-size="6.5" fill="#64748b">vecteurs par modalité</text>
+      <rect x="660" y="98" width="90" height="40" rx="5" fill="#1e3a8a"/>
+      <text x="705" y="115" text-anchor="middle" font-size="8" font-weight="700" fill="#fff">Rapport HTML</text>
+      <text x="705" y="128" text-anchor="middle" font-size="6.5" fill="#bfdbfe">tableau de bord</text>
+      <rect x="660" y="156" width="90" height="34" rx="5" fill="#fff" stroke="#94a3b8" stroke-dasharray="4 3"/>
+      <text x="705" y="171" text-anchor="middle" font-size="7.5" fill="#64748b">Entraînement</text>
+      <text x="705" y="182" text-anchor="middle" font-size="6.5" fill="#64748b">(Tâche 4)</text>
+
+      <g stroke="#94a3b8" stroke-width="1.4" fill="none" marker-end="url(#ar)">
+        <path d="M140,103 L160,103"/><path d="M245,103 L265,103"/>
+        <path d="M405,80 L425,62"/><path d="M405,125 L425,118"/><path d="M477,80 L477,98"/>
+        <path d="M530,118 L550,108"/><path d="M640,98 L660,64"/><path d="M640,110 L660,116"/><path d="M705,138 L705,156"/>
+      </g>
+    </svg>
+  </div>
+
+  <table>
+    <tr><th style="width:22%">Outil</th><th style="width:30%">Rôle</th><th>Pourquoi ce choix</th></tr>
+    <tr><td><strong>DVC</strong></td><td>Pipeline + versions des données</td><td>Les affiches pèsent ≈ 0,6 Go : trop lourd pour Git. DVC garde chaque version des données et relance seulement ce qui a changé.</td></tr>
+    <tr><td><strong>params.yaml</strong></td><td>Tous les réglages</td><td>Chemins, seuils et graine aléatoire au même endroit : aucun chiffre caché dans le code.</td></tr>
+    <tr><td><strong>pytest</strong></td><td>62 tests automatiques</td><td>Simple et suffisant pour notre volume (≈ 10 000 films).</td></tr>
+    <tr><td><strong>GitHub Actions</strong></td><td>Intégration continue</td><td>À chaque push : lint, tests et pipeline complet sur un petit jeu d'exemple.</td></tr>
+    <tr><td><strong>Docker</strong></td><td>Environnement identique partout</td><td>Le pipeline tourne pareil sur n'importe quelle machine (image publiée sur GitHub).</td></tr>
+    <tr><td><strong>MLflow</strong></td><td>Suivi des expériences</td><td>Déjà branché pour la Tâche 4 : chaque entraînement sera relié à sa version des données.</td></tr>
+  </table>
+
+  <div class="page-break"></div>
+
+  <!-- SECTION 2 -->
+  <h2><span class="badge">2</span> Les contrôles de qualité</h2>
+
+  <p>Le pipeline contient deux <strong>portes de qualité</strong> (plus une troisième pour les données déposées dans
+  <code>inbox/</code>). Si un contrôle important échoue, <strong>tout s'arrête</strong> avant que des données
+  fausses arrivent au modèle.</p>
+
+  <table>
+    <tr><th style="width:26%">Type de contrôle</th><th>Exemples concrets dans notre projet</th></tr>
+    <tr><td><strong>Format de chaque modalité</strong></td><td>Texte bien encodé (UTF-8, sans caractère bizarre) ; affiche JPEG lisible de 342 px de large ; note entre 0,5 et 5 ; codes de langue valides.</td></tr>
+    <tr><td><strong>Valeurs manquantes</strong></td><td>Au plus 2 % de films sans synopsis ou sans affiche (mesuré : 0,5 % et 1,0 %).</td></tr>
+    <tr><td><strong>Doublons et valeurs aberrantes</strong></td><td>Pas deux fois la même note (utilisateur, film) ; durée ≤ 600 min ; année plausible.</td></tr>
+    <tr><td><strong>Cohérence entre modalités</strong></td><td>Si un film dit « j'ai une affiche », le fichier doit exister ; chaque note pointe vers un film connu ; 99 % des films ont les 3 modalités.</td></tr>
+    <tr><td><strong>Cohérence dans le temps</strong></td><td>Un film ne peut pas être noté avant sa sortie (sinon l'appariement film ↔ TMDB est faux).</td></tr>
+    <tr><td><strong>Pas de fuite</strong></td><td>Les 182 films « froids » n'apparaissent jamais en entraînement ; le train est toujours plus ancien que le test.</td></tr>
+  </table>
+
+  <div class="note-box">
+    <strong>Démonstration d'un échec contrôlé :</strong> <code>python -m src.validation.demo_fail</code> copie les
+    données, y glisse une note à 7 étoiles et un film inconnu, puis lance la vraie vérification : elle s'arrête avec
+    une erreur claire. Les vraies données ne sont jamais touchées.
+  </div>
+
+  <!-- SECTION 3 -->
+  <h2><span class="badge">3</span> Versions, traçabilité et bonus</h2>
+
+  <table>
+    <tr><th style="width:26%">Ce qu'on voulait</th><th>Comment c'est fait</th></tr>
+    <tr><td><strong>Reproductible</strong></td><td>Mêmes données + même code + même configuration = mêmes fichiers, à l'octet près (vérifié par un test). On a aussi vérifié que le nouveau pipeline redonne exactement les données de la Tâche 2.</td></tr>
+    <tr><td><strong>Versionné</strong></td><td>Code dans Git (étiquette <code>task3</code>), données dans DVC. Pour récupérer les données : <code>dvc pull</code> ; pour revenir à une ancienne version : <code>git checkout</code> puis <code>dvc checkout</code>.</td></tr>
+    <tr><td><strong>Observable</strong></td><td>Chaque étape écrit sa durée, ses volumes et ses rejets ; un <strong>rapport HTML</strong> (tableau de bord) est régénéré à chaque exécution, avec une <strong>fiche de données</strong> (sources, licences, biais).</td></tr>
+    <tr><td><strong>Bonus réalisés</strong></td><td>Docker ✓ · rapport HTML automatique ✓ · détection de dérive entre deux versions ✓ · collecte planifiée chaque mois ✓ · tableau de bord ✓</td></tr>
+  </table>
+
+  <p>On a aussi corrigé deux défauts de la Tâche 2 : le secours Kaggle téléchargeait les affiches de films hors
+  catalogue (4 761 affiches inutiles, 270 Mo supprimés) et un réglage SSL non sécurisé.</p>
+
+  <!-- SECTION 4 -->
+  <h2><span class="badge">4</span> Ajouter ses propres données</h2>
+
+  <p>N'importe qui peut déposer des films (<code>movies.csv</code> + affiches) ou des notes
+  (<code>ratings.csv</code>) dans le dossier <code>inbox/</code>, puis lancer <code>dvc repro</code>. Les fichiers
+  sont vérifiés (identifiants, notes, affiches…), puis les nouveaux films suivent le même chemin que les autres.</p>
+
+  <div class="note-box">
+    <strong>Pourquoi un « découpage figé » ?</strong> Si on refaisait le découpage à chaque ajout, le jeu de test
+    changerait et on ne pourrait plus comparer les résultats. On a donc <strong>figé</strong> le découpage
+    (<code>configs/split_spec.json</code>) : les nouvelles notes vont dans un groupe à part, <code>new</code>, et
+    train / val / test restent identiques. Un nouveau film pourra être recommandé grâce à son seul contenu, sans
+    réentraîner le modèle.
+  </div>
+
+  <div class="page-break"></div>
+
+  <!-- SECTION 5 -->
+  <h2><span class="badge">5</span> Comment fusionner les modalités ? (Partie B)</h2>
+
+  <p>Il existe trois grandes familles, selon le <strong>moment</strong> où l'on combine les informations :</p>
+
+  <table>
+    <tr><th style="width:18%">Famille</th><th style="width:32%">Principe</th><th style="width:25%">Avantage</th><th>Limite</th></tr>
+    <tr><td><strong>Précoce</strong></td><td>On colle toutes les données brutes ensemble, puis un seul modèle.</td><td>Très simple.</td><td>Gère mal une modalité manquante ; échelles mélangées.</td></tr>
+    <tr><td><strong>Tardive</strong></td><td>Un modèle par modalité, puis on moyenne leurs notes.</td><td>Robuste, facile à expliquer.</td><td>Ne voit pas comment les modalités se complètent.</td></tr>
+    <tr><td><strong>Intermédiaire</strong></td><td>Un encodeur par modalité, on fusionne leurs vecteurs dans le réseau.</td><td>Le meilleur des deux ; profite des modèles pré-entraînés.</td><td>Il faut choisir le bon mécanisme de fusion.</td></tr>
+  </table>
+
+  <p>Pour la fusion intermédiaire, on a comparé les principaux mécanismes :</p>
+
+  <table>
+    <tr><th style="width:24%">Mécanisme</th><th>En une phrase</th></tr>
+    <tr><td>Concaténation</td><td>On met les vecteurs bout à bout (notre idée de la Tâche 1) : simple, mais une modalité peut dominer.</td></tr>
+    <tr><td><strong>GMU (porte apprise)</strong></td><td>Le réseau apprend, <em>pour chaque film</em>, quelle modalité écouter le plus. Léger et facile à interpréter.</td></tr>
+    <tr><td>FiLM</td><td>Une modalité « règle » l'autre (comme un bouton de volume). Utile quand une modalité sert de contexte.</td></tr>
+    <tr><td>TFN / LMF</td><td>Combine toutes les paires et triplets de modalités. Très puissant mais très gros (LMF est la version allégée).</td></tr>
+    <tr><td>Attention croisée</td><td>Chaque mot regarde chaque zone de l'image. Excellent mais demande énormément de données et de calcul.</td></tr>
+    <tr><td>CLIP (contrastif)</td><td>Apprend à rapprocher l'image et le texte d'un même film. Sert d'alignement, pas de fusion.</td></tr>
+  </table>
+
+  <!-- SECTION 6 -->
+  <h2><span class="badge">6</span> Notre choix : une GMU « masquée » à 4 entrées</h2>
+
+  <p>On a choisi à partir de <strong>nos chiffres réels</strong>, pas au hasard :</p>
+  <table>
+    <tr><th style="width:42%">Ce qu'on a mesuré</th><th>Ce que ça implique</th></tr>
+    <tr><td>Une seule affiche et un synopsis court par film (43 mots en médiane)</td><td>Un vecteur par modalité suffit : pas besoin d'attention mot à mot.</td></tr>
+    <tr><td>Seulement 77 000 notes d'entraînement</td><td>On garde ResNet-50 et Sentence-BERT <strong>gelés</strong> (pré-entraînés) ; on n'entraîne que la fusion.</td></tr>
+    <tr><td>Les 3 modalités donnent en partie la même info (le genre)</td><td>Il faut un réseau qui <strong>choisit</strong> la bonne modalité par film : c'est la GMU.</td></tr>
+    <tr><td>182 films « froids » sans aucune note</td><td>L'identifiant du film devient une 4ᵉ entrée, marquée « absente » pour ces films.</td></tr>
+    <tr><td>Carte graphique de 4 Go (GTX 1650)</td><td>Modèle léger : ≈ 3,8 millions de paramètres, entraînement en minutes.</td></tr>
+  </table>
+
+  <div class="diagram-box">
+    <svg viewBox="0 0 760 200" xmlns="http://www.w3.org/2000/svg" style="font-family: inherit;">
+      <defs><marker id="ar2" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#94a3b8"/></marker></defs>
+      <rect x="10" y="10" width="185" height="36" rx="5" fill="#eff6ff" stroke="#3b82f6"/>
+      <text x="102" y="25" text-anchor="middle" font-size="8.5" font-weight="700" fill="#1e40af">Affiche → ResNet-50 (gelé)</text>
+      <text x="102" y="38" text-anchor="middle" font-size="7" fill="#2563eb">vecteur de 256 valeurs</text>
+      <rect x="10" y="56" width="185" height="36" rx="5" fill="#ecfdf5" stroke="#10b981"/>
+      <text x="102" y="71" text-anchor="middle" font-size="8.5" font-weight="700" fill="#065f46">Synopsis → Sentence-BERT (gelé)</text>
+      <text x="102" y="84" text-anchor="middle" font-size="7" fill="#059669">vecteur de 256 valeurs</text>
+      <rect x="10" y="102" width="185" height="36" rx="5" fill="#fffbeb" stroke="#f59e0b"/>
+      <text x="102" y="117" text-anchor="middle" font-size="8.5" font-weight="700" fill="#92400e">Métadonnées → petit MLP</text>
+      <text x="102" y="130" text-anchor="middle" font-size="7" fill="#d97706">genres, année, durée, langue</text>
+      <rect x="10" y="148" width="185" height="36" rx="5" fill="#f5f3ff" stroke="#7c3aed"/>
+      <text x="102" y="163" text-anchor="middle" font-size="8.5" font-weight="700" fill="#5b21b6">Identifiant du film</text>
+      <text x="102" y="176" text-anchor="middle" font-size="7" fill="#7c3aed">« absent » si film froid</text>
+
+      <rect x="245" y="55" width="170" height="85" rx="6" fill="#fdf2f8" stroke="#db2777" stroke-width="1.5"/>
+      <text x="330" y="78" text-anchor="middle" font-size="9.5" font-weight="700" fill="#9d174d">FUSION GMU masquée</text>
+      <text x="330" y="96" text-anchor="middle" font-size="7.5" fill="#be185d">la porte donne un poids à chaque entrée</text>
+      <text x="330" y="110" text-anchor="middle" font-size="7.5" fill="#be185d">une entrée absente a un poids de 0</text>
+      <text x="330" y="126" text-anchor="middle" font-size="7.5" fill="#64748b">→ vecteur du film (256)</text>
+
+      <rect x="465" y="140" width="130" height="42" rx="5" fill="#fff1f2" stroke="#e11d48"/>
+      <text x="530" y="158" text-anchor="middle" font-size="8.5" font-weight="700" fill="#9f1239">Profil utilisateur</text>
+      <text x="530" y="171" text-anchor="middle" font-size="7" fill="#be123c">embedding + historique</text>
+
+      <rect x="465" y="75" width="130" height="45" rx="5" fill="#f8fafc" stroke="#475569"/>
+      <text x="530" y="93" text-anchor="middle" font-size="8.5" font-weight="700" fill="#0f172a">Comparaison</text>
+      <text x="530" y="107" text-anchor="middle" font-size="7" fill="#64748b">film × utilisateur + biais</text>
+
+      <circle cx="680" cy="97" r="40" fill="#2563eb"/>
+      <text x="680" y="94" text-anchor="middle" font-size="9" font-weight="700" fill="#fff">Note prédite</text>
+      <text x="680" y="107" text-anchor="middle" font-size="7.5" fill="#bfdbfe">de 0,5 à 5 ★</text>
+
+      <g stroke="#94a3b8" stroke-width="1.4" fill="none" marker-end="url(#ar2)">
+        <path d="M195,28 L245,75"/><path d="M195,74 L245,90"/><path d="M195,120 L245,110"/><path d="M195,166 L245,125"/>
+        <path d="M415,97 L465,97"/><path d="M530,140 L530,120"/><path d="M595,97 L640,97"/>
+      </g>
+    </svg>
+  </div>
+
+  <p><strong>Deux astuces pour les films froids et l'équilibre :</strong></p>
+  <ul>
+    <li><strong>On cache l'identifiant au hasard</strong> pendant l'entraînement (une fois sur deux) : le modèle
+    apprend à recommander à partir du seul contenu, exactement comme pour un nouveau film. On cache aussi parfois
+    l'affiche ou le synopsis, pour qu'il sache se débrouiller quand une modalité manque.</li>
+    <li><strong>Chaque modalité doit aussi prédire seule</strong> (perte « unimodale ») : ça empêche une modalité
+    d'écraser les autres. Une petite perte de type CLIP rapproche l'affiche et le synopsis d'un même film.</li>
+  </ul>
+
+  <div class="page-break"></div>
+
+  <!-- SECTION 7 -->
+  <h2><span class="badge">7</span> Comment on va l'évaluer</h2>
+
+  <table>
+    <tr><th style="width:26%">Élément</th><th>Détail</th></tr>
+    <tr><td><strong>Métriques</strong></td><td>RMSE (erreur sur la note), NDCG@5/10 et Recall@5/10 (qualité du Top 5 / Top 10), séparément sur les films connus et sur les 182 films froids.</td></tr>
+    <tr><td><strong>Modèles de comparaison</strong></td><td>Popularité, SVD (Tâche 1), un modèle par modalité seule, la concaténation simple (notre idée de la Tâche 1) et la fusion tardive.</td></tr>
+    <tr><td><strong>Ablations</strong></td><td>On retire une modalité à la fois, on remplace la GMU par la concaténation ou l'attention, on enlève les deux astuces : on mesure ce que chaque morceau apporte.</td></tr>
+    <tr><td><strong>Prototype</strong></td><td>Déjà codé en PyTorch (<code>src/fusion/</code>) et testé sur un vrai lot de notes sortant du pipeline : les dimensions sont bonnes, et pour un film froid le poids de l'identifiant vaut bien 0.</td></tr>
+  </table>
+
+  <!-- SECTION 8 -->
+  <h2><span class="badge">8</span> Ce qui a changé depuis la Tâche 1</h2>
+
+  <table>
+    <tr><th style="width:34%">Tâche 1</th><th style="width:30%">Tâche 3</th><th>Pourquoi</th></tr>
+    <tr><td>Fusion par concaténation (128 + 128 + 64)</td><td>GMU, toutes les modalités en 256</td><td>La GMU choisit la modalité utile par film ; la concaténation reste comme point de comparaison.</td></tr>
+    <tr><td>Popularité dans les métadonnées</td><td>Retirée</td><td>C'est une valeur de 2026 alors que les notes datent de 1996–2018 : ce serait « tricher » avec le futur.</td></tr>
+    <tr><td>Film = affiche + synopsis + méta</td><td>+ identifiant du film</td><td>Améliore les films connus, sans gêner les films froids (marqué absent).</td></tr>
+    <tr><td>Utilisateur = embedding appris</td><td>+ historique de ses notes</td><td>Seulement 9,4 % des notes de test viennent d'utilisateurs vus en entraînement.</td></tr>
+  </table>
+
+  <!-- SECTION 9 -->
+  <h2><span class="badge">9</span> Prochaines étapes (Tâche 4)</h2>
+  <ul>
+    <li>Calculer les vrais vecteurs ResNet-50 et Sentence-BERT (une seule fois, puis mis en cache par DVC).</li>
+    <li>Activer les étapes <code>train</code> et <code>evaluate</code> déjà prévues dans le pipeline, avec MLflow.</li>
+    <li>Entraîner les modèles de comparaison, puis la GMU, et comparer sur les films connus et froids.</li>
+    <li>Valider avec l'encadrant les conditions d'utilisation de TMDB pour l'entraînement.</li>
+  </ul>
+
+  <div class="note-box">
+    <strong>Rapport détaillé :</strong> <code>docs/Rapport_Tache3.pdf</code> (15 pages : état de l'art complet,
+    équations, pseudo-algorithme). <strong>Code :</strong> dépôt GitHub, étiquette <code>task3</code>.
+    <strong>Références principales :</strong> Baltrušaitis et al. 2019 (survey), Arevalo et al. 2017 (GMU),
+    Zadeh et al. 2017 (TFN), Liu et al. 2018 (LMF), Perez et al. 2018 (FiLM), Tsai et al. 2019 (MulT),
+    Radford et al. 2021 (CLIP), Volkovs et al. 2017 (DropoutNet, films froids).
+  </div>
+
+</div>

@@ -1,0 +1,17 @@
+{
+  "stage": "evaluate_bias_s44",
+  "status": "ok",
+  "error": null,
+  "started_at": "2026-12-07T00:35:59+00:00",
+  "duration_s": 19.357,
+  "git_commit": "23eef42",
+  "params_hash": "cf1e012db00f",
+  "python": "3.13.17",
+  "ingestion_mode": "remote",
+  "metrics": {
+    "test_rmse": 0.8351203799247742,
+    "test_ndcg@10": 0.716476344902159,
+    "cold_item_test_rmse": 0.9082028865814209,
+    "cold_item_test_ndcg@10": 0.838135463236393
+  }
+}

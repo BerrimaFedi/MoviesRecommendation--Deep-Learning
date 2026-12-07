@@ -257,19 +257,74 @@ stages:
       - ${paths.reports}/data_card.md:
           cache: false
 
-  # ---------------------------------------------------------------- 9. Tâche 4 et suivantes (réservé)
-  # Les étapes ci-dessous seront activées dans les tâches suivantes ; le suivi d'expériences
-  # (MLflow) est déjà câblé : src/training/tracking.py. Prototype de fusion : src/fusion/.
-  #
-  # train:
-  #   cmd: python -m src.training.train --fusion ${train.fusion}
-  #   deps: [src/fusion, src/training, ${paths.features}, ${paths.processed}/ratings.parquet]
-  #   params: [configs/params.yaml: [fusion, train]]
-  #   outs: [models/model.pt]
-  #   metrics: [reports/train_metrics.json: {cache: false}]
-  #
-  # evaluate:
-  #   cmd: python -m src.training.evaluate
-  #   deps: [src/training, models/model.pt, ${paths.features}, ${paths.processed}/ratings.parquet]
-  #   metrics: [reports/eval_metrics.json: {cache: false}]   # RMSE, NDCG@10, Recall@10 par split
-  #   plots: [reports/eval_by_modality.csv]                 # ablations : retrait de chaque modalité
+  # ---------------------------------------------------------------- 9. Tâche 4 : entraînement et évaluation
+  # Matrice modèle × graine (params.yaml : train.models, train.seeds) : un entraînement par combinaison,
+  # ré-exécuté seulement si son code, ses données ou sa configuration changent. MLflow trace chaque run.
+  train:
+    matrix:
+      model: ${train.models}
+      seed: ${train.seeds}
+    cmd: python -m src.training.train --model ${item.model} --seed ${item.seed}
+    deps:
+      - src/data
+      - src/models
+      - src/training/train.py
+      - src/training/common.py
+      - src/evaluation
+      - ${paths.features}
+      - ${paths.processed}/ratings.parquet
+    params:
+      - configs/params.yaml:
+          - train
+          - fusion
+          - models
+    outs:
+      - ${paths.models}/${item.model}/s${item.seed}
+
+  evaluate:
+    matrix:
+      model: ${train.models}
+      seed: ${train.seeds}
+    cmd: python -m src.training.evaluate --model ${item.model} --seed ${item.seed}
+    deps:
+      - src/training/evaluate.py
+      - src/evaluation
+      - ${paths.models}/${item.model}/s${item.seed}
+      - ${paths.features}
+      - ${paths.processed}/ratings.parquet
+    params:
+      - configs/params.yaml:
+          - train.relevance_threshold
+    outs:
+      - ${paths.models}/eval/${item.model}_s${item.seed}
+    metrics:
+      - ${paths.reports}/metrics/${item.model}_s${item.seed}.json:
+          cache: false
+
+  compare:
+    cmd: python -m src.training.compare
+    deps:
+      - src/training/compare.py
+      - ${paths.models}/eval
+      - ${paths.reports}/metrics
+    params:
+      - configs/params.yaml:
+          - train.models
+          - train.seeds
+    metrics:
+      - ${paths.reports}/metrics.json:
+          cache: false
+    outs:
+      - ${paths.reports}/results.json:
+          cache: false
+      - ${paths.reports}/results.md:
+          cache: false
+      - ${paths.reports}/plots/learning_curves.png:
+          cache: false
+      - ${paths.reports}/plots/results_rmse.png:
+          cache: false
+    plots:
+      - ${paths.reports}/plots/learning_curves.csv:
+          x: epoch
+          y: val_rmse
+          cache: false

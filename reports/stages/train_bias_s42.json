@@ -1,0 +1,19 @@
+{
+  "stage": "train_bias_s42",
+  "status": "ok",
+  "error": null,
+  "started_at": "2026-12-07T00:30:54+00:00",
+  "duration_s": 281.939,
+  "git_commit": "23eef42",
+  "params_hash": "cf1e012db00f",
+  "python": "3.13.17",
+  "ingestion_mode": "remote",
+  "metrics": {
+    "best_epoch": 25,
+    "epochs_run": 25,
+    "n_params": 142362,
+    "sec_per_epoch": 10.28253818799887,
+    "device": "cuda",
+    "val_rmse": 0.8829275965690613
+  }
+}

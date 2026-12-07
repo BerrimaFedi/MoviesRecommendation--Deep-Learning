@@ -1,0 +1,270 @@
+<div class="print-bar">
+  <button class="btn-print" onclick="window.print()">🖨️ Enregistrer ce rapport en PDF (Ctrl+P)</button>
+</div>
+
+<div class="container">
+
+  <div class="header">
+    <div class="header-left">
+      <h1>Projet 10 — Système de Recommandation Multimédia</h1>
+      <p class="sub">Tâche 4 : Implémentation et entraînement des modèles multimodaux</p>
+    </div>
+    <div class="header-right">
+      <strong>Membres :</strong> Fedi Berrima &amp; Nadia Akhsay<br>
+      <strong>Classe :</strong> ING5 DS-A<br>
+      <strong>Module :</strong> Deep Learning (2026–2027)
+    </div>
+  </div>
+
+  <div class="kpi-grid">
+    <div class="kpi-card"><div class="val">8</div><div class="lbl">Modèles comparés</div></div>
+    <div class="kpi-card"><div class="val">{{N_RUNS}}</div><div class="lbl">Entraînements tracés (MLflow)</div></div>
+    <div class="kpi-card"><div class="val">{{gmu_T_RMSE}}</div><div class="lbl">RMSE test — fusion retenue</div></div>
+    <div class="kpi-card"><div class="val">{{gmu_C_RMSE}}</div><div class="lbl">RMSE films froids — fusion retenue</div></div>
+  </div>
+
+  <p>En Tâche 3, on avait un pipeline de données automatique et un choix de fusion argumenté (une <strong>GMU
+  masquée à 4 entrées</strong> : texte, image, métadonnées et identifiant du film). En Tâche 4, on passe à
+  l'implémentation : charger les données pour l'apprentissage, entraîner des <strong>modèles de référence</strong>
+  et le <strong>modèle de fusion retenu</strong>, tout tracer dans <strong>MLflow</strong>, et comparer honnêtement
+  sur le même ensemble de test. Une seule commande, <code>dvc repro</code>, entraîne les 8 modèles sur
+  {{N_SEEDS}} graines ({{SEEDS}}), les évalue et produit le tableau comparatif.</p>
+
+  <!-- ============================================================== 1 -->
+  <h2><span class="badge">1</span> Chargement des données (Partie A)</h2>
+
+  <p>Un <strong>échantillon</strong> = une note (utilisateur, film). La classe
+  <code>MultimodalRatingDataset</code> (<code>src/data/dataset.py</code>) lit uniquement les sorties du pipeline :
+  l'index <code>data/processed/ratings.parquet</code> (avec la colonne <code>split</code> de la Tâche 3) et les
+  représentations figées <code>data/features/items.npz</code>. Aucun prétraitement n'est refait et
+  <strong>aucun nouveau découpage</strong> n'est créé dans le code d'entraînement.</p>
+
+  <table>
+    <tr><th style="width:20%">Clé renvoyée</th><th>Contenu</th></tr>
+    <tr><td><code>inputs</code></td><td>texte (384), image (2 048), métadonnées (42) — ou <code>None</code> si la modalité est absente — et l'indice appris du film (0 = film inconnu ou froid).</td></tr>
+    <tr><td><code>mask</code></td><td>un booléen de présence par modalité (texte, image, méta, identifiant).</td></tr>
+    <tr><td><code>y</code></td><td>la note réelle (0,5 à 5).</td></tr>
+    <tr><td><code>user</code> + <code>history</code></td><td>l'utilisateur et ses 30 dernières notes <strong>strictement antérieures</strong> (films + notes), prises dans train/val/test, jamais parmi les films froids.</td></tr>
+  </table>
+
+  <p><strong>Fonction collate.</strong> Elle empile chaque modalité (une modalité absente devient un vecteur nul
+  avec un masque à 0), et complète les historiques de longueur variable (padding à la plus longue du lot + masque).
+  Les films de l'historique sont dédoublonnés pour n'être projetés qu'une fois par lot.</p>
+
+  <div class="note-box">
+    <strong>Pourquoi un historique ?</strong> En Tâche 3 on a mesuré que seulement <strong>9,4 %</strong> des notes
+    de test viennent d'un utilisateur déjà vu à l'entraînement. Un simple embedding d'utilisateur ne suffit donc pas :
+    l'utilisateur est aussi décrit par les films qu'il a notés avant (c'est ce qu'on avait annoncé en Tâche 3).
+  </div>
+
+  <p><strong>Augmentations (entraînement seulement).</strong> Les encodeurs étant figés, l'augmentation se fait
+  <em>avant</em> l'encodeur, une fois, dans l'étape <code>extract_features</code> : une vue augmentée par film
+  (affiche <strong>retournée et recadrée</strong> à 80–100 % ; synopsis avec <strong>15 % des mots retirés</strong>).
+  À l'entraînement, chaque film prend la vue augmentée avec une probabilité de 0,5, plus un léger bruit sur l'année
+  et la durée normalisées. <strong>Cohérence entre modalités :</strong> les deux vues décrivent le même film ; on
+  n'a volontairement pas modifié les couleurs (l'ambiance sombre d'une affiche d'horreur doit rester cohérente avec
+  le genre et le synopsis) ni les genres. Validation et test utilisent toujours la vue originale (vérifié par un
+  test).</p>
+
+  <p><strong>Mise en cache des représentations.</strong> L'étape DVC <code>extract_features</code> calcule une fois
+  ResNet-50 (2 048 valeurs par affiche) et Sentence-BERT MiniLM (384 par synopsis) et les versionne : un
+  entraînement ne relit jamais une image.</p>
+
+  <div class="page-break"></div>
+  <!-- ============================================================== 2 -->
+  <h2><span class="badge">2</span> Modèles de référence (Partie B)</h2>
+
+  <p>Tous les modèles partagent <strong>exactement</strong> le même protocole : mêmes données, même tour utilisateur
+  (identifiant + historique), même tête de prédiction, même perte, même arrêt anticipé. Seule la partie « film »
+  change, par configuration (<code>models.&lt;nom&gt;</code> dans <code>params.yaml</code>).</p>
+
+  <table>
+    <tr><th style="width:24%">Modèle</th><th style="width:22%">Entrées du film</th><th>Rôle</th></tr>
+    <tr><td><strong>Biais</strong></td><td>aucune</td><td>ŷ = μ + b_u + b_i : le plancher (proche de la popularité, Tâche 1).</td></tr>
+    <tr><td><strong>Unimodal texte</strong></td><td>synopsis</td><td>Sentence-BERT figé + adaptateur → tête.</td></tr>
+    <tr><td><strong>Unimodal image</strong></td><td>affiche</td><td>ResNet-50 figé + adaptateur → tête.</td></tr>
+    <tr><td><strong>Unimodal méta</strong></td><td>métadonnées</td><td>MLP sur genres, langue, année, durée → tête.</td></tr>
+    <tr><td><strong>Collaboratif</strong></td><td>identifiant</td><td>Embedding du film (type SVD, Tâche 1) ; inutilisable pour un film froid.</td></tr>
+    <tr><td><strong>Fusion simple — concaténation</strong></td><td>les 4</td><td>Les 4 vecteurs bout à bout puis MLP (l'idée de la Tâche 1).</td></tr>
+    <tr><td><strong>Fusion simple — tardive</strong></td><td>les 4</td><td>Un score par modalité, moyenne pondérée apprise.</td></tr>
+    <tr><td><strong>Fusion retenue — GMU</strong></td><td>les 4</td><td>Porte apprise, masquée (Tâche 3).</td></tr>
+  </table>
+
+  <!-- ============================================================== 3 -->
+  <h2><span class="badge">3</span> Implémentation du modèle de fusion (Partie C)</h2>
+
+  <h3>Architecture modulaire</h3>
+<pre>src/models/
+├── encoders/      adaptateurs sur encodeurs figés (texte, image), MLP (méta), embedding (identifiant) → d = 256
+├── fusion/        single.py · concat.py · late.py · gmu.py · attention.py   (même interface : (p, masque) → (e, poids))
+├── heads/         tête de régression : ŷ = μ + b_u + w·e + ⟨u, e⟩/√d, bornée à [0,5 ; 5]
+├── user.py        tour utilisateur : identifiant + profil d'historique
+└── multimodal.py  assemble le tout à partir de params.yaml
+
+# params.yaml (extrait) — changer de fusion = changer une ligne
+models:
+  gmu:    {modalities: [text, image, meta, id], fusion: gmu}
+  concat: {modalities: [text, image, meta, id], fusion: concat}
+fusion: {d_model: 256, dropout: 0.2, modality_dropout: 0.3, id_dropout: 0.5, lambda_unimodal: 0.3, lambda_contrastive: 0.1}</pre>
+
+  <h3>Fidélité à la Tâche 3 et écarts</h3>
+  <table>
+    <tr><th style="width:30%">Élément de la Tâche 3</th><th style="width:18%">Implémenté</th><th>Écart / justification</th></tr>
+    <tr><td>Encodeurs figés ResNet-50 + MiniLM, d = 256</td><td>oui</td><td>—</td></tr>
+    <tr><td>GMU à 4 voies, porte softmax masquée, jetons « absent »</td><td>oui</td><td>Équations identiques (<code>fusion/gmu.py</code>).</td></tr>
+    <tr><td>Perte MSE + λ_uni · têtes unimodales + λ_con · InfoNCE</td><td>oui</td><td>λ_uni = 0,3, λ_con = 0,1, τ = 0,07 comme prévu.</td></tr>
+    <tr><td>Modality dropout 0,3 / id dropout 0,5</td><td>oui</td><td>—</td></tr>
+    <tr><td>Score ⟨u, e⟩</td><td>⟨u, e⟩/√d</td><td>Sans ce facteur, les notes initiales étaient aberrantes (perte ≈ 30 au départ).</td></tr>
+    <tr><td>Profil d'historique de l'utilisateur</td><td>simplifié</td><td>Moyenne des projections des films passés (sans repasser par la GMU), pour rester rapide sur CPU.</td></tr>
+  </table>
+
+  <h3>Points techniques</h3>
+  <ul>
+    <li><strong>Encodeurs :</strong> figés (77 000 notes ne suffisent pas pour affiner un ResNet ou un BERT, et
+    pas de GPU utilisable ici) ; taux d'apprentissage différenciés : 5·10⁻⁴ pour les adaptateurs, 10⁻³ pour la
+    fusion, la tête et les embeddings. Le dégel progressif est reporté à la Tâche 5.</li>
+    <li><strong>Modalités manquantes :</strong> masque de présence + jeton appris + porte masquée ; un film froid
+    n'a jamais d'identifiant appris (poids de la porte = 0, vérifié par un test).</li>
+    <li><strong>Déséquilibre entre modalités :</strong> mesuré par les poids de la porte et par le masquage d'une
+    modalité au test (section 5) ; corrigé par les têtes unimodales et le modality dropout.</li>
+    <li><strong>Déséquilibre des classes :</strong> non applicable (régression), mais les notes sont déséquilibrées
+    (4 étoiles = 27 %) : on suit l'erreur par niveau de note (graphique en section 5).</li>
+  </ul>
+
+  <h3>Tests unitaires ajoutés</h3>
+  <p>Dimensions sur un vrai lot du DataLoader (pour les 8 variantes) · passe avant avec chaque modalité absente et
+  avec tout absent · <strong>sur-apprentissage d'un lot</strong> (la perte passe sous 0,05 en 80 itérations) ·
+  <strong>reproductibilité</strong> (deux entraînements de même graine donnent des poids identiques sur CPU) ·
+  historique strictement passé et sans film froid · augmentations seulement à l'entraînement · fusion tardive =
+  moyenne pondérée des scores. Total de la suite : 78 tests.</p>
+
+  <div class="page-break"></div>
+  <!-- ============================================================== 4 -->
+  <h2><span class="badge">4</span> Entraînement reproductible et suivi (Partie D)</h2>
+
+<pre>dvc repro            # = extract_features → train (8 modèles × {{N_SEEDS}} graines) → evaluate → compare
+stages:
+  train:    matrix: {model: ${train.models}, seed: ${train.seeds}}   → models/&lt;modèle&gt;/s&lt;graine&gt;/model.pt
+  evaluate: matrix: idem                                            → reports/metrics/&lt;modèle&gt;_s&lt;graine&gt;.json
+  compare:  tableau, significativité, masquage, courbes            → reports/metrics.json, results.md, plots/</pre>
+
+  <table>
+    <tr><th style="width:26%">Bonne pratique</th><th>Comment</th></tr>
+    <tr><td>Graines et déterminisme</td><td>Python, NumPy et PyTorch fixés ; <code>torch.use_deterministic_algorithms</code> ; DataLoader sans processus parallèles ; augmentations tirées par (graine, époque).</td></tr>
+    <tr><td>Sélection sur la validation</td><td>Arrêt anticipé (patience 3) sur la RMSE de validation, meilleur point de contrôle sauvegardé. Le test est évalué <strong>une seule fois</strong> par modèle final, dans une étape séparée.</td></tr>
+    <tr><td>Optimisation</td><td>AdamW, ReduceLROnPlateau (×0,5), écrêtage du gradient à 1 ; précision mixte activée automatiquement si un GPU est présent (ici CPU).</td></tr>
+    <tr><td>Logs</td><td>Par époque : pertes, RMSE et NDCG de validation, temps, mémoire (RAM/GPU), dans MLflow et <code>history.csv</code>.</td></tr>
+    <tr><td>MLflow</td><td>Un run par (modèle, graine) : configuration complète, <strong>commit Git</strong>, <strong>empreinte de <code>dvc.lock</code></strong> (version des données), courbes, métriques de test, artefacts (meilleur modèle, graphique d'erreurs, configuration), tags (type de modèle, auteur). Interface : <code>mlflow ui --backend-store-uri sqlite:///mlruns.db</code>.</td></tr>
+    <tr><td>Intégration continue</td><td>À chaque push : tests du modèle + <strong>entraînement de fumée</strong> des 8 variantes (1 époque, petit échantillon, CPU) dans <code>dvc repro</code>.</td></tr>
+  </table>
+
+  <div class="page-break"></div>
+
+  <!-- ============================================================== 5 -->
+  <h2><span class="badge">5</span> Premiers résultats et analyse (Partie E)</h2>
+
+  <p><strong>Métrique principale : RMSE</strong> sur la note (tâche de régression fixée en Tâche 1 ; pénalise les
+  grosses erreurs). <strong>Secondaire : NDCG@10</strong> : pour chaque utilisateur, ses films de l'ensemble évalué
+  sont classés par score prédit (pertinent = note ≥ 4). Moyenne ± écart-type sur {{N_SEEDS}} graines ; même test
+  pour tous ; les <strong>films froids</strong> (jamais vus) sont évalués à part.</p>
+
+  {{RESULTS_TABLE}}
+
+  {{IMG_RMSE}}
+
+  <p class="pm">Métriques complémentaires :</p>
+  {{SECONDARY_TABLE}}
+
+  <h3>Le gain est-il significatif ?</h3>
+  <p>Bootstrap apparié (2 000 tirages des mêmes lignes de test) sur les prédictions moyennées sur les graines, et
+  différence de RMSE graine par graine :</p>
+  {{SIGNIFICANCE_TABLE}}
+
+  <h3>Que se passe-t-il quand on masque une modalité au test ?</h3>
+  {{MASK_GMU}}
+  {{MASK_CONCAT}}
+  {{MASK_LATE}}
+
+  <h3>Courbes d'apprentissage</h3>
+  {{IMG_CURVES}}
+
+  
+  <div class="page-break"></div>
+  <h3>Analyse</h3>
+  <p><strong>1. La fusion apporte-t-elle un gain sur le meilleur modèle unimodal ?</strong> Le meilleur unimodal est
+  celui des <strong>métadonnées</strong> (RMSE test {{meta_T_RMSE}}) ; le texte ({{text_T_RMSE}}) et l'image
+  ({{image_T_RMSE}}) font à peine mieux que la baseline des biais ({{bias_T_RMSE}}). La <strong>concaténation</strong>
+  est le meilleur modèle sur les films vus ({{concat_T_RMSE}}) : −0,039 de RMSE par rapport aux métadonnées, gain
+  significatif au bootstrap <em>et</em> stable d'une graine à l'autre (−0,031 ± 0,015). Pour la <strong>GMU</strong>, le
+  gain moyen sur le test (−0,010) n'est pas robuste : graine par graine, l'écart est de −0,001 ± 0,036. On ne le
+  considère donc pas comme établi. Sur les films froids, la GMU ({{gmu_C_RMSE}}) et les métadonnées seules
+  ({{meta_C_RMSE}}) sont à égalité (différence non significative).</p>
+
+  <p><strong>2. La fusion retenue fait-elle mieux que la fusion simple ?</strong> <strong>Non sur les films vus</strong> :
+  la GMU est moins bonne que la concaténation (+0,029, significatif) et beaucoup plus instable (écart-type 0,042 contre
+  0,015). <strong>Oui, légèrement, sur les films froids</strong> — le cas qui motive le projet — où elle est la meilleure de
+  tous les modèles : −0,008 face à la concaténation et face à la fusion tardive, significatif dans les deux cas. Ce gain
+  est faible pour un surcoût de +32 % de paramètres ({{gmu_PARAMS}} contre {{concat_PARAMS}}) et +30 % de temps par
+  époque ({{gmu_SEC}} s contre {{concat_SEC}} s). <strong>Conclusion honnête à ce stade :</strong> le choix de la Tâche 3 n'est
+  pas validé sur les films vus ; il n'est justifié que si l'on privilégie le démarrage à froid, et demande d'être réglé
+  (Tâche 5) avant d'être confirmé.</p>
+
+  <p><strong>3. Que se passe-t-il quand on masque une modalité ?</strong> Les trois fusions dépendent surtout des
+  <strong>métadonnées</strong> : les retirer coûte +0,009 à +0,031 de RMSE, et jusqu'à +0,047 sur les films froids pour la
+  fusion tardive. Retirer le texte ou l'image change peu — et retirer l'image <em>améliore</em> même les films froids. Le
+  point le plus instructif est le <strong>déséquilibre dans la GMU</strong> : sur les films vus, la porte donne le plus de
+  poids à l'<strong>identifiant</strong> (0,35, contre 0,16 pour l'image), alors que masquer l'identifiant
+  <em>améliore</em> la RMSE (0,838 contre 0,843). La porte fait trop confiance à la modalité collaborative, qui
+  sur-apprend (le modèle identifiant seul est le pire sur le test, {{id_T_RMSE}}). Pour les films froids, la porte
+  reporte bien tout le poids sur le contenu (identifiant = 0,00), comme prévu.</p>
+
+  <p><strong>4. Courbes d'apprentissage.</strong> Elles montrent un <strong>sur-apprentissage rapide</strong> : la perte
+  d'entraînement baisse à chaque époque, mais la RMSE de validation est au plus bas vers l'époque 3 pour les fusions,
+  puis remonte. L'arrêt anticipé garde le bon point de contrôle, mais la grande variance entre graines (surtout la GMU)
+  indique un apprentissage sensible à l'initialisation. Il n'y a pas de sous-apprentissage : même le modèle des biais
+  atteint une RMSE correcte. L'erreur par niveau de note (ci-dessous) montre le biais classique vers la moyenne : les
+  notes extrêmes sont mal prédites (graine 42 : biais de +1,8 pour les notes de 0,5 et de −0,9 pour les notes de 5, contre ≈ 0 autour de 3,5) — une piste pour la Tâche 5 (perte pondérée par niveau de note).</p>
+
+  <div class="note-box">
+    <strong>À retenir :</strong> la fusion apporte un gain réel et significatif (concaténation : −0,039 de RMSE sur les
+    films vus par rapport au meilleur unimodal). La GMU n'est meilleure que sur les films froids, de peu. Les métadonnées
+    sont la modalité la plus utile ; l'identifiant sur-apprend et la porte de la GMU lui fait trop confiance. C'est un
+    résultat en partie négatif pour notre choix de Tâche 3, mais il est établi avec 3 graines, un bootstrap apparié et
+    des masquages au test.
+  </div>
+
+
+  <div style="text-align:center">{{IMG_ERRORS}}</div>
+
+  <div class="page-break"></div>
+  <!-- ============================================================== 6 -->
+  <h2><span class="badge">6</span> Pistes pour la Tâche 5</h2>
+  
+  <ul>
+    <li><strong>Régularisation de la GMU :</strong> id dropout plus fort (0,7–0,8), weight decay plus élevé sur les
+    embeddings, taux d'apprentissage plus faible : la porte doit moins s'appuyer sur l'identifiant.</li>
+    <li><strong>Équilibre des modalités :</strong> tester OGM-GE (modulation des gradients, Peng et al. 2022) et un poids
+    λ_uni plus grand, puisque l'identifiant domine la porte sans être fiable.</li>
+    <li><strong>Recherche d'hyperparamètres</strong> (d, dropout, λ, taux) avec <code>dvc exp run</code> et MLflow, sur la
+    validation uniquement.</li>
+    <li><strong>Ablations complètes</strong> (avec réentraînement sans chaque modalité), et l'encodeur image de CLIP à la
+    place de ResNet-50, puisque l'image apporte peu aujourd'hui.</li>
+    <li><strong>Profil utilisateur</strong> : faire passer l'historique par la GMU, et comparer avec un découpage
+    chronologique par utilisateur.</li>
+    <li><strong>Explicabilité :</strong> analyser les poids de la porte par genre et par film froid.</li>
+  </ul>
+  <p class="pm">Note technique : les entraînements ont été faits sur la GTX 1650 (3 en parallèle ; temps par époque
+  mesurés dans ces conditions), avec Python 3.13 : la politique Windows Application Control bloquait des bibliothèques
+  compilées pour Python 3.15 après une mise à jour du système.</p>
+
+
+  <div class="note-box">
+    <strong>Reproduire :</strong> <code>pip install -r requirements.txt -r requirements-ml.txt</code> (Python 3.13)
+    puis <code>dvc repro</code> ; comparer les exécutions : <code>mlflow ui --backend-store-uri sqlite:///mlruns.db</code>.
+    Tableau brut : <code>reports/results.md</code>. Code : dépôt GitHub, étiquette <code>task4</code>.
+    <strong>Références :</strong> Arevalo et al. 2017 (GMU) ; Wang et al. 2020 (déséquilibre multimodal) ; Peng et
+    al. 2022 (OGM-GE) ; Neverova et al. 2016 (ModDrop) ; He et al. 2016 (ResNet) ; Reimers &amp; Gurevych 2019
+    (Sentence-BERT) ; Volkovs et al. 2017 (DropoutNet) ; documentation PyTorch, MLflow, DVC.
+  </div>
+
+</div>

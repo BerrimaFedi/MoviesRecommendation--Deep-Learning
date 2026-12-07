@@ -2,18 +2,18 @@
   "stage": "extract_features",
   "status": "ok",
   "error": null,
-  "started_at": "2026-11-23T15:58:48+00:00",
-  "duration_s": 35.079,
-  "git_commit": "d01742a",
-  "params_hash": "7970496ad9df",
-  "python": "3.15.1",
+  "started_at": "2026-12-06T23:13:22+00:00",
+  "duration_s": 2255.754,
+  "git_commit": "23eef42",
+  "params_hash": "e0edd30fbe60",
+  "python": "3.13.17",
   "ingestion_mode": "remote",
   "metrics": {
-    "backend": "light",
+    "backend": "pretrained",
     "n_items": 9742,
     "dims": {
       "text": 384,
-      "image": 768,
+      "image": 2048,
       "meta": 42
     },
     "presence_rate": {

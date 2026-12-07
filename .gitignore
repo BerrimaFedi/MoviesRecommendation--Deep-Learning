@@ -1,14 +1,19 @@
 # Données : versionnées par DVC (dvc.lock + remote), jamais par Git
-data/
-data_sample/
-reports_sample/
+/data/
+/data_sample/
+/reports_sample/
+/models_sample/
 *.zip
 *.tar.gz
 
 # Journaux d'exécution, suivi d'expériences, modèles
-logs/
-mlruns/
-models/
+/logs/
+/mlruns/
+mlruns.db
+/mlartifacts/
+.venv313/
+.venvgpu/
+/models/
 reports/drift_adhoc.json
 
 # Environnement virtuel et caches Python

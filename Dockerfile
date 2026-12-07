@@ -11,7 +11,8 @@ WORKDIR /app
 
 COPY requirements.txt ./
 RUN pip install -r requirements.txt \
- && pip install torch==2.15.0 --index-url https://download.pytorch.org/whl/cpu
+ && pip install torch==2.15.0 torchvision==0.29.2 --index-url https://download.pytorch.org/whl/cpu \
+ && pip install matplotlib==3.11.2
 
 COPY . .
 RUN useradd --create-home runner && chown -R runner /app

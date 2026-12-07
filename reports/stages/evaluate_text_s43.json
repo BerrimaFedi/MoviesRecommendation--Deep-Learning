@@ -1,0 +1,17 @@
+{
+  "stage": "evaluate_text_s43",
+  "status": "ok",
+  "error": null,
+  "started_at": "2026-12-07T00:29:44+00:00",
+  "duration_s": 35.308,
+  "git_commit": "23eef42",
+  "params_hash": "cf1e012db00f",
+  "python": "3.13.17",
+  "ingestion_mode": "remote",
+  "metrics": {
+    "test_rmse": 0.8440422415733337,
+    "test_ndcg@10": 0.7324215205995999,
+    "cold_item_test_rmse": 0.8983386754989624,
+    "cold_item_test_ndcg@10": 0.8545747037093466
+  }
+}

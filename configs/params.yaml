@@ -28,6 +28,7 @@ paths:
   interim: data/interim
   processed: data/processed
   features: data/features
+  models: models                    # points de contrôle (DVC) + prédictions d'évaluation
   reports: reports
   logs: logs
 
@@ -105,15 +106,17 @@ validation:
     min_genre_agreement: 0.5        # Jaccard moyen MovieLens vs TMDB
 
 features:
-  # light      : encodeurs déterministes sans téléchargement (CI, prototype de fusion)
-  # pretrained : ResNet-50 / CLIP + Sentence-BERT figés (Tâche 4, requirements-ml.txt)
-  backend: light
+  # pretrained : ResNet-50 + Sentence-BERT figés (défaut, requirements-ml.txt)
+  # light      : encodeurs déterministes sans téléchargement (CI, tests)
+  backend: pretrained
   text_dim: 384
   image_thumb: 16                   # vignette 16×16×3 = 768 dimensions
   batch_size: 64
   pretrained:
     image_model: resnet50
     text_model: sentence-transformers/all-MiniLM-L6-v2
+  augment:                          # une vue augmentée par film, calculée une fois (encodeurs figés)
+    word_dropout: 0.15              # texte : 15 % des mots retirés
 
 drift:
   reference: reports/reference_profile.json
@@ -133,7 +136,39 @@ fusion:
   lambda_unimodal: 0.3
   temperature: 0.07
 
+# --- Tâche 4 : entraînement -----------------------------------------------------------
+# dvc repro entraîne chaque modèle × graine (matrice DVC), l'évalue une fois sur le test, puis compare.
+train:
+  models: [bias, text, image, meta, id, concat, late, gmu]
+  seeds: [42, 43, 44]
+  epochs: 25
+  batch_size: 1024
+  lr: 0.001                         # fusion, têtes, embeddings
+  lr_encoders: 0.0005               # adaptateurs au-dessus des encodeurs figés (taux différencié)
+  weight_decay: 0.0001
+  patience: 3                       # arrêt anticipé sur la RMSE de validation
+  grad_clip: 1.0
+  amp: true                         # précision mixte si GPU
+  history_len: 30                   # notes passées de l'utilisateur utilisées comme profil
+  augment_prob: 0.5                 # p(vue augmentée) par film et par échantillon, entraînement seul
+  meta_noise: 0.05                  # bruit gaussien sur année / durée standardisées
+  max_rows: null                    # limite de lignes par ensemble (CI : entraînement de fumée)
+  num_threads: 4                    # fils PyTorch par entraînement (résultats identiques en parallèle ou non)
+  relevance_threshold: 4.0          # NDCG / Recall : pertinent si note ≥ 4
+  author: Fedi Berrima & Nadia Akhsay
+
+# Variantes (même code d'entraînement, seule la configuration change)
+models:
+  bias:   {modalities: [], fusion: none, tag: baseline-biais}
+  text:   {modalities: [text], fusion: single, tag: unimodal-texte}
+  image:  {modalities: [image], fusion: single, tag: unimodal-image}
+  meta:   {modalities: [meta], fusion: single, tag: unimodal-meta}
+  id:     {modalities: [id], fusion: single, tag: collaboratif-id}
+  concat: {modalities: [text, image, meta, id], fusion: concat, tag: fusion-simple}
+  late:   {modalities: [text, image, meta, id], fusion: late, tag: fusion-tardive}
+  gmu:    {modalities: [text, image, meta, id], fusion: gmu, tag: fusion-retenue}
+
 tracking:
   backend: mlflow
-  tracking_uri: mlruns
+  tracking_uri: sqlite:///mlruns.db  # interface : mlflow ui --backend-store-uri sqlite:///mlruns.db
   experiment: movies-multimodal

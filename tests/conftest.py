@@ -14,11 +14,12 @@ def params_for(tmp: Path, base: str = "configs/params.yaml", raw_movielens: str 
     p = load_params(ROOT / base)
     for key, sub in {"raw_movielens": f"raw/{raw_movielens}", "raw_tmdb": "raw/tmdb", "raw_posters": "raw/posters",
                      "raw_kaggle": "raw/kaggle", "interim": "interim", "processed": "processed",
-                     "features": "features", "reports": "reports", "logs": "logs"}.items():
+                     "features": "features", "models": "models", "reports": "reports", "logs": "logs"}.items():
         set_path(p, f"paths.{key}", str(tmp / sub))
     set_path(p, "paths.inbox", str(tmp / "inbox"))
     (tmp / "inbox").mkdir(parents=True, exist_ok=True)
     set_path(p, "split.mode", "recompute")
+    set_path(p, "features.backend", "light")          # pas de téléchargement de modèles dans les tests
     set_path(p, "split.frozen_spec", str(tmp / "split_spec.json"))
     set_path(p, "drift.reference", str(tmp / "reports" / "reference_profile.json"))
     set_path(p, "tracking.backend", "json")

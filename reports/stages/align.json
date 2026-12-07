@@ -2,28 +2,27 @@
   "stage": "align",
   "status": "ok",
   "error": null,
-  "started_at": "2026-11-23T15:40:50+00:00",
-  "duration_s": 0.297,
-  "git_commit": "d01742a",
-  "params_hash": "7970496ad9df",
-  "python": "3.15.1",
+  "started_at": "2026-12-06T23:13:16+00:00",
+  "duration_s": 0.362,
+  "git_commit": "23eef42",
+  "params_hash": "e0edd30fbe60",
+  "python": "3.13.17",
   "ingestion_mode": "remote",
   "metrics": {
-    "movies": 9744,
-    "join_rate_tmdb_key": 0.9989737274220033,
-    "join_rate_text": 0.9950738916256158,
-    "join_rate_image": 0.9902504105090312,
-    "join_rate_meta": 0.9952791461412152,
+    "movies": 9742,
+    "join_rate_tmdb_key": 0.9991788133853419,
+    "join_rate_text": 0.9950728803120509,
+    "join_rate_image": 0.9902484089509341,
+    "join_rate_meta": 0.9952781769657154,
     "modality_masks": {
-      "TIM": 9648,
+      "TIM": 9646,
       "T-M": 48,
       "---": 46,
       "-IM": 1,
       "--M": 1
     },
     "movies_by_source": {
-      "movielens": 9742,
-      "external": 2
+      "movielens": 9742
     },
     "genre_mean_jaccard": 0.7067279288679019
   }

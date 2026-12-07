@@ -17,6 +17,7 @@ paths:
   interim: data_sample/interim
   processed: data_sample/processed
   features: data_sample/features
+  models: models_sample
   reports: reports_sample
   logs: logs
 
@@ -39,6 +40,20 @@ validation:
       runtime_min: 0.02
       original_language: 0.0
     min_all_modalities_rate: 0.95
+
+features:
+  backend: light                    # pas de téléchargement de modèles en CI
+
+# Entraînement de fumée : 1 époque, une graine, petit échantillon, CPU
+train:
+  models: [bias, text, image, meta, id, concat, late, gmu]
+  seeds: [42]
+  epochs: 1
+  batch_size: 256
+  max_rows: 600
+
+tracking:
+  backend: json                     # pas de serveur MLflow en CI : repli JSON
 
 drift:
   reference: reports_sample/reference_profile.json

@@ -5,8 +5,8 @@ stages:
     deps:
     - path: src/ingestion/movielens.py
       hash: md5
-      md5: dbb7f393bd38072e791d99aaa3fb5138
-      size: 4361
+      md5: 06dd138d0a53221cdae587bc3cef0bf5
+      size: 4472
     - path: src/ingestion/synthetic.py
       hash: md5
       md5: ef4b3ca07934fa5f7d982a7a4a3fe144
@@ -33,8 +33,8 @@ stages:
     deps:
     - path: src/ingestion/kaggle.py
       hash: md5
-      md5: f0cfe5384698877b45a194fbe6e04ed0
-      size: 4144
+      md5: ed61b1b0960310ff037f58dc2643fa1f
+      size: 4239
     params:
       configs/params.yaml:
         ingestion.mode: remote
@@ -57,8 +57,8 @@ stages:
       size: 197979
     - path: src/ingestion/tmdb.py
       hash: md5
-      md5: 23617b72e0a7f11b5054eb8303c5f695
-      size: 10566
+      md5: 4970e1c3dff0489b89701423199c7eba
+      size: 10841
     params:
       configs/params.yaml:
         ingestion.mode: remote
@@ -132,8 +132,8 @@ stages:
       nfiles: 2
     - path: src/validation
       hash: md5
-      md5: 29719aed27cc58e5533d82efa04e8953.dir
-      size: 34621
+      md5: 97ef5d58567e9679246afaff9531d956.dir
+      size: 34894
       nfiles: 6
     params:
       configs/params.yaml:
@@ -170,12 +170,12 @@ stages:
       size: 12957
     - path: src/preprocessing/catalog.py
       hash: md5
-      md5: 6349831defb2bf0a036d7bb5609060a0
-      size: 2288
+      md5: 23ec8548ee8d8b248012b1a5ad941db9
+      size: 2341
     - path: src/preprocessing/normalize.py
       hash: md5
-      md5: dbc735fb55834750acd6fbfe564f4914
-      size: 5463
+      md5: 81e8fe228ba1020c8f1d311fe1f6fad9
+      size: 5616
     outs:
     - path: data/interim/catalog.parquet
       hash: md5
@@ -200,12 +200,12 @@ stages:
       nfiles: 2
     - path: src/preprocessing/sources.py
       hash: md5
-      md5: 1dd83985b15b4111cb9f38342425aaf1
-      size: 3393
+      md5: 2ba16c346fb6e7b55106b9d9775604c8
+      size: 3464
     - path: src/preprocessing/text.py
       hash: md5
-      md5: 4c5825b601adc17de3e6b89a044058c6
-      size: 3713
+      md5: 13f8ba06b4a8fb5117632b96027d72bd
+      size: 3788
     params:
       configs/params.yaml:
         kaggle.enabled: true
@@ -237,12 +237,12 @@ stages:
       nfiles: 2
     - path: src/preprocessing/image.py
       hash: md5
-      md5: 295eedd9d49aa5f4c101a8074e733abc
-      size: 4184
+      md5: 6388930fa009bcd99a83e2908b089386
+      size: 4271
     - path: src/preprocessing/sources.py
       hash: md5
-      md5: 1dd83985b15b4111cb9f38342425aaf1
-      size: 3393
+      md5: 2ba16c346fb6e7b55106b9d9775604c8
+      size: 3464
     params:
       configs/params.yaml:
         preprocessing.image:
@@ -273,12 +273,12 @@ stages:
       nfiles: 2
     - path: src/preprocessing/sources.py
       hash: md5
-      md5: 1dd83985b15b4111cb9f38342425aaf1
-      size: 3393
+      md5: 2ba16c346fb6e7b55106b9d9775604c8
+      size: 3464
     - path: src/preprocessing/tabular.py
       hash: md5
-      md5: 3cc2dd2de91db363d04339ee4b7f3c42
-      size: 3638
+      md5: 75812d060a9239bfae8ddb85888aa15f
+      size: 3711
     params:
       configs/params.yaml:
         preprocessing.meta:
@@ -347,8 +347,8 @@ stages:
       size: 2378173
     - path: src/alignment
       hash: md5
-      md5: 5d9220c1cf0428f44b4a696502e8ffdc.dir
-      size: 8843
+      md5: 6f89209183d3f43aab4af341ec246c10.dir
+      size: 8844
       nfiles: 2
     params:
       configs/params.yaml:
@@ -376,8 +376,8 @@ stages:
       size: 833239
     - path: src/splitting
       hash: md5
-      md5: 1b2666464856cefb947b3264b07cb96a.dir
-      size: 9906
+      md5: 8c4c820d231a314ce28f7cd9cdb593d1.dir
+      size: 9951
       nfiles: 3
     params:
       configs/params.yaml:
@@ -392,21 +392,21 @@ stages:
     outs:
     - path: data/processed
       hash: md5
-      md5: 25bcccf007dabd0cf79ecaf7a8b6496a.dir
-      size: 5000688
+      md5: 8a313b0d441fac132569384a4237448e.dir
+      size: 5000689
       nfiles: 3
   validate_processed:
     cmd: python -m src.validation.processed
     deps:
     - path: data/processed
       hash: md5
-      md5: 25bcccf007dabd0cf79ecaf7a8b6496a.dir
-      size: 5000688
+      md5: 8a313b0d441fac132569384a4237448e.dir
+      size: 5000689
       nfiles: 3
     - path: src/validation
       hash: md5
-      md5: 29719aed27cc58e5533d82efa04e8953.dir
-      size: 34621
+      md5: 97ef5d58567e9679246afaff9531d956.dir
+      size: 34894
       nfiles: 6
     params:
       configs/params.yaml:
@@ -468,8 +468,8 @@ stages:
       nfiles: 2
     - path: data/processed
       hash: md5
-      md5: 25bcccf007dabd0cf79ecaf7a8b6496a.dir
-      size: 5000688
+      md5: 8a313b0d441fac132569384a4237448e.dir
+      size: 5000689
       nfiles: 3
     - path: data/raw/posters
       hash: md5
@@ -482,36 +482,38 @@ stages:
       size: 46444
     - path: src/features
       hash: md5
-      md5: 6a5b8c9c752f71f8cae9e7acde6c7b3e.dir
-      size: 7596
+      md5: a35e7b94cf31d6ed9e27f95da37fa1ea.dir
+      size: 10211
       nfiles: 2
     params:
       configs/params.yaml:
         features:
-          backend: light
+          backend: pretrained
           text_dim: 384
           image_thumb: 16
           batch_size: 64
           pretrained:
             image_model: resnet50
             text_model: sentence-transformers/all-MiniLM-L6-v2
+          augment:
+            word_dropout: 0.15
     outs:
     - path: data/features
       hash: md5
-      md5: 40f9490c760eab8a4a44b260cceb57f9.dir
-      size: 15008319
+      md5: 65ddfb96b0873e3e6d64852672c114ba.dir
+      size: 123660193
       nfiles: 2
   report:
     cmd: python -m src.reporting.report
     deps:
     - path: data/features/features.json
       hash: md5
-      md5: da9d0ca3781c52c766a696d4102e7cc7
-      size: 993
+      md5: 407108189f5a00e97601ac77eda0c538
+      size: 999
     - path: data/processed
       hash: md5
-      md5: 25bcccf007dabd0cf79ecaf7a8b6496a.dir
-      size: 5000688
+      md5: 8a313b0d441fac132569384a4237448e.dir
+      size: 5000689
       nfiles: 3
     - path: reports/validation/external.json
       hash: md5
@@ -527,8 +529,8 @@ stages:
       size: 12957
     - path: src/reporting
       hash: md5
-      md5: ccdeb04032e5e0d7cf35cd7ff4fd5ed6.dir
-      size: 30209
+      md5: 91ce227322e46ed713368e6b7e3591d1.dir
+      size: 30210
       nfiles: 4
     params:
       configs/params.yaml:
@@ -553,15 +555,15 @@ stages:
       size: 6082
     - path: reports/quality_report.html
       hash: md5
-      md5: bab9af1f14428bbb614b58e729495564
-      size: 59858
+      md5: 9d62f91537970ecef24678fc76ce6346
+      size: 59859
     - path: reports/quality_report.json
       hash: md5
-      md5: dea9a7d3aee9f1cd8fd7ecc3627703a9
+      md5: 74a8bd65ab73ce5441c0bd2d90ea000c
       size: 3264
     - path: reports/quality_report.md
       hash: md5
-      md5: 3e19d8784b78b2fa26bd6f30f9b2e09a
+      md5: c357a4840d866283d3df953d2ecfdc6d
       size: 1056
   ingest_external:
     cmd: python -m src.ingestion.external
@@ -576,13 +578,13 @@ stages:
       size: 2483723
     - path: inbox
       hash: md5
-      md5: 7a6924c468fcce942a2cb2f73fc903a6.dir
-      size: 2404
+      md5: 9205206d4948a5555fa6238766d3f08f.dir
+      size: 2456
       nfiles: 1
     - path: src/ingestion/external.py
       hash: md5
-      md5: 80a3b29b246c221adf1a89ecba0651bc
-      size: 16255
+      md5: e4812e5f2fe7db9cc0a9e4362d962414
+      size: 16539
     params:
       configs/params.yaml:
         preprocessing:
@@ -614,3 +616,4140 @@ stages:
       hash: md5
       md5: 62325a7042841a8ca4b17898047b7b97
       size: 198
+  train@bias-42:
+    cmd: python -m src.training.train --model bias --seed 42
+    deps:
+    - path: data/features
+      hash: md5
+      md5: 65ddfb96b0873e3e6d64852672c114ba.dir
+      size: 123660193
+      nfiles: 2
+    - path: data/processed/ratings.parquet
+      hash: md5
+      md5: b4149f1d88799cbea5853f7135d3a31d
+      size: 854650
+    - path: src/data
+      hash: md5
+      md5: 96a31f85c289512b548544236b23c423.dir
+      size: 9367
+      nfiles: 2
+    - path: src/evaluation
+      hash: md5
+      md5: 3a94ba41213f20e61a9653a7913f51e2.dir
+      size: 2044
+      nfiles: 2
+    - path: src/models
+      hash: md5
+      md5: 24571de71929c806868a9aea52298d9d.dir
+      size: 20719
+      nfiles: 11
+    - path: src/training/common.py
+      hash: md5
+      md5: c108608a3c3ad9f20f14e6cc71479506
+      size: 3729
+    - path: src/training/train.py
+      hash: md5
+      md5: 61099605dc0e730a0f4484249f6e4092
+      size: 6962
+    params:
+      configs/params.yaml:
+        fusion:
+          d_model: 256
+          meta_hidden: 128
+          dropout: 0.2
+          modality_dropout: 0.3
+          id_dropout: 0.5
+          n_heads: 4
+          lambda_contrastive: 0.1
+          lambda_unimodal: 0.3
+          temperature: 0.07
+        models:
+          bias:
+            modalities: []
+            fusion: none
+            tag: baseline-biais
+          text:
+            modalities:
+            - text
+            fusion: single
+            tag: unimodal-texte
+          image:
+            modalities:
+            - image
+            fusion: single
+            tag: unimodal-image
+          meta:
+            modalities:
+            - meta
+            fusion: single
+            tag: unimodal-meta
+          id:
+            modalities:
+            - id
+            fusion: single
+            tag: collaboratif-id
+          concat:
+            modalities:
+            - text
+            - image
+            - meta
+            - id
+            fusion: concat
+            tag: fusion-simple
+          late:
+            modalities:
+            - text
+            - image
+            - meta
+            - id
+            fusion: late
+            tag: fusion-tardive
+          gmu:
+            modalities:
+            - text
+            - image
+            - meta
+            - id
+            fusion: gmu
+            tag: fusion-retenue
+        train:
+          models:
+          - bias
+          - text
+          - image
+          - meta
+          - id
+          - concat
+          - late
+          - gmu
+          seeds:
+          - 42
+          - 43
+          - 44
+          epochs: 25
+          batch_size: 1024
+          lr: 0.001
+          lr_encoders: 0.0005
+          weight_decay: 0.0001
+          patience: 3
+          grad_clip: 1.0
+          amp: true
+          history_len: 30
+          augment_prob: 0.5
+          meta_noise: 0.05
+          max_rows:
+          num_threads: 4
+          relevance_threshold: 4.0
+          author: Fedi Berrima & Nadia Akhsay
+    outs:
+    - path: models/bias/s42
+      hash: md5
+      md5: 70a5c2498669f1add01e6719043702a4.dir
+      size: 578585
+      nfiles: 3
+  train@bias-43:
+    cmd: python -m src.training.train --model bias --seed 43
+    deps:
+    - path: data/features
+      hash: md5
+      md5: 65ddfb96b0873e3e6d64852672c114ba.dir
+      size: 123660193
+      nfiles: 2
+    - path: data/processed/ratings.parquet
+      hash: md5
+      md5: b4149f1d88799cbea5853f7135d3a31d
+      size: 854650
+    - path: src/data
+      hash: md5
+      md5: 96a31f85c289512b548544236b23c423.dir
+      size: 9367
+      nfiles: 2
+    - path: src/evaluation
+      hash: md5
+      md5: 3a94ba41213f20e61a9653a7913f51e2.dir
+      size: 2044
+      nfiles: 2
+    - path: src/models
+      hash: md5
+      md5: 24571de71929c806868a9aea52298d9d.dir
+      size: 20719
+      nfiles: 11
+    - path: src/training/common.py
+      hash: md5
+      md5: c108608a3c3ad9f20f14e6cc71479506
+      size: 3729
+    - path: src/training/train.py
+      hash: md5
+      md5: 61099605dc0e730a0f4484249f6e4092
+      size: 6962
+    params:
+      configs/params.yaml:
+        fusion:
+          d_model: 256
+          meta_hidden: 128
+          dropout: 0.2
+          modality_dropout: 0.3
+          id_dropout: 0.5
+          n_heads: 4
+          lambda_contrastive: 0.1
+          lambda_unimodal: 0.3
+          temperature: 0.07
+        models:
+          bias:
+            modalities: []
+            fusion: none
+            tag: baseline-biais
+          text:
+            modalities:
+            - text
+            fusion: single
+            tag: unimodal-texte
+          image:
+            modalities:
+            - image
+            fusion: single
+            tag: unimodal-image
+          meta:
+            modalities:
+            - meta
+            fusion: single
+            tag: unimodal-meta
+          id:
+            modalities:
+            - id
+            fusion: single
+            tag: collaboratif-id
+          concat:
+            modalities:
+            - text
+            - image
+            - meta
+            - id
+            fusion: concat
+            tag: fusion-simple
+          late:
+            modalities:
+            - text
+            - image
+            - meta
+            - id
+            fusion: late
+            tag: fusion-tardive
+          gmu:
+            modalities:
+            - text
+            - image
+            - meta
+            - id
+            fusion: gmu
+            tag: fusion-retenue
+        train:
+          models:
+          - bias
+          - text
+          - image
+          - meta
+          - id
+          - concat
+          - late
+          - gmu
+          seeds:
+          - 42
+          - 43
+          - 44
+          epochs: 25
+          batch_size: 1024
+          lr: 0.001
+          lr_encoders: 0.0005
+          weight_decay: 0.0001
+          patience: 3
+          grad_clip: 1.0
+          amp: true
+          history_len: 30
+          augment_prob: 0.5
+          meta_noise: 0.05
+          max_rows:
+          num_threads: 4
+          relevance_threshold: 4.0
+          author: Fedi Berrima & Nadia Akhsay
+    outs:
+    - path: models/bias/s43
+      hash: md5
+      md5: c90a4381d2c16f5c65bc122983454c4a.dir
+      size: 577672
+      nfiles: 3
+  train@bias-44:
+    cmd: python -m src.training.train --model bias --seed 44
+    deps:
+    - path: data/features
+      hash: md5
+      md5: 65ddfb96b0873e3e6d64852672c114ba.dir
+      size: 123660193
+      nfiles: 2
+    - path: data/processed/ratings.parquet
+      hash: md5
+      md5: b4149f1d88799cbea5853f7135d3a31d
+      size: 854650
+    - path: src/data
+      hash: md5
+      md5: 96a31f85c289512b548544236b23c423.dir
+      size: 9367
+      nfiles: 2
+    - path: src/evaluation
+      hash: md5
+      md5: 3a94ba41213f20e61a9653a7913f51e2.dir
+      size: 2044
+      nfiles: 2
+    - path: src/models
+      hash: md5
+      md5: 24571de71929c806868a9aea52298d9d.dir
+      size: 20719
+      nfiles: 11
+    - path: src/training/common.py
+      hash: md5
+      md5: c108608a3c3ad9f20f14e6cc71479506
+      size: 3729
+    - path: src/training/train.py
+      hash: md5
+      md5: 61099605dc0e730a0f4484249f6e4092
+      size: 6962
+    params:
+      configs/params.yaml:
+        fusion:
+          d_model: 256
+          meta_hidden: 128
+          dropout: 0.2
+          modality_dropout: 0.3
+          id_dropout: 0.5
+          n_heads: 4
+          lambda_contrastive: 0.1
+          lambda_unimodal: 0.3
+          temperature: 0.07
+        models:
+          bias:
+            modalities: []
+            fusion: none
+            tag: baseline-biais
+          text:
+            modalities:
+            - text
+            fusion: single
+            tag: unimodal-texte
+          image:
+            modalities:
+            - image
+            fusion: single
+            tag: unimodal-image
+          meta:
+            modalities:
+            - meta
+            fusion: single
+            tag: unimodal-meta
+          id:
+            modalities:
+            - id
+            fusion: single
+            tag: collaboratif-id
+          concat:
+            modalities:
+            - text
+            - image
+            - meta
+            - id
+            fusion: concat
+            tag: fusion-simple
+          late:
+            modalities:
+            - text
+            - image
+            - meta
+            - id
+            fusion: late
+            tag: fusion-tardive
+          gmu:
+            modalities:
+            - text
+            - image
+            - meta
+            - id
+            fusion: gmu
+            tag: fusion-retenue
+        train:
+          models:
+          - bias
+          - text
+          - image
+          - meta
+          - id
+          - concat
+          - late
+          - gmu
+          seeds:
+          - 42
+          - 43
+          - 44
+          epochs: 25
+          batch_size: 1024
+          lr: 0.001
+          lr_encoders: 0.0005
+          weight_decay: 0.0001
+          patience: 3
+          grad_clip: 1.0
+          amp: true
+          history_len: 30
+          augment_prob: 0.5
+          meta_noise: 0.05
+          max_rows:
+          num_threads: 4
+          relevance_threshold: 4.0
+          author: Fedi Berrima & Nadia Akhsay
+    outs:
+    - path: models/bias/s44
+      hash: md5
+      md5: de63430dd6cb44fff9c5b0060d10f19d.dir
+      size: 576608
+      nfiles: 3
+  train@text-42:
+    cmd: python -m src.training.train --model text --seed 42
+    deps:
+    - path: data/features
+      hash: md5
+      md5: 65ddfb96b0873e3e6d64852672c114ba.dir
+      size: 123660193
+      nfiles: 2
+    - path: data/processed/ratings.parquet
+      hash: md5
+      md5: b4149f1d88799cbea5853f7135d3a31d
+      size: 854650
+    - path: src/data
+      hash: md5
+      md5: 96a31f85c289512b548544236b23c423.dir
+      size: 9367
+      nfiles: 2
+    - path: src/evaluation
+      hash: md5
+      md5: 3a94ba41213f20e61a9653a7913f51e2.dir
+      size: 2044
+      nfiles: 2
+    - path: src/models
+      hash: md5
+      md5: 24571de71929c806868a9aea52298d9d.dir
+      size: 20719
+      nfiles: 11
+    - path: src/training/common.py
+      hash: md5
+      md5: c108608a3c3ad9f20f14e6cc71479506
+      size: 3729
+    - path: src/training/train.py
+      hash: md5
+      md5: 61099605dc0e730a0f4484249f6e4092
+      size: 6962
+    params:
+      configs/params.yaml:
+        fusion:
+          d_model: 256
+          meta_hidden: 128
+          dropout: 0.2
+          modality_dropout: 0.3
+          id_dropout: 0.5
+          n_heads: 4
+          lambda_contrastive: 0.1
+          lambda_unimodal: 0.3
+          temperature: 0.07
+        models:
+          bias:
+            modalities: []
+            fusion: none
+            tag: baseline-biais
+          text:
+            modalities:
+            - text
+            fusion: single
+            tag: unimodal-texte
+          image:
+            modalities:
+            - image
+            fusion: single
+            tag: unimodal-image
+          meta:
+            modalities:
+            - meta
+            fusion: single
+            tag: unimodal-meta
+          id:
+            modalities:
+            - id
+            fusion: single
+            tag: collaboratif-id
+          concat:
+            modalities:
+            - text
+            - image
+            - meta
+            - id
+            fusion: concat
+            tag: fusion-simple
+          late:
+            modalities:
+            - text
+            - image
+            - meta
+            - id
+            fusion: late
+            tag: fusion-tardive
+          gmu:
+            modalities:
+            - text
+            - image
+            - meta
+            - id
+            fusion: gmu
+            tag: fusion-retenue
+        train:
+          models:
+          - bias
+          - text
+          - image
+          - meta
+          - id
+          - concat
+          - late
+          - gmu
+          seeds:
+          - 42
+          - 43
+          - 44
+          epochs: 25
+          batch_size: 1024
+          lr: 0.001
+          lr_encoders: 0.0005
+          weight_decay: 0.0001
+          patience: 3
+          grad_clip: 1.0
+          amp: true
+          history_len: 30
+          augment_prob: 0.5
+          meta_noise: 0.05
+          max_rows:
+          num_threads: 4
+          relevance_threshold: 4.0
+          author: Fedi Berrima & Nadia Akhsay
+    outs:
+    - path: models/text/s42
+      hash: md5
+      md5: bb69be59f8b943d1e3db06979aaded1e.dir
+      size: 1736942
+      nfiles: 3
+  train@text-43:
+    cmd: python -m src.training.train --model text --seed 43
+    deps:
+    - path: data/features
+      hash: md5
+      md5: 65ddfb96b0873e3e6d64852672c114ba.dir
+      size: 123660193
+      nfiles: 2
+    - path: data/processed/ratings.parquet
+      hash: md5
+      md5: b4149f1d88799cbea5853f7135d3a31d
+      size: 854650
+    - path: src/data
+      hash: md5
+      md5: 96a31f85c289512b548544236b23c423.dir
+      size: 9367
+      nfiles: 2
+    - path: src/evaluation
+      hash: md5
+      md5: 3a94ba41213f20e61a9653a7913f51e2.dir
+      size: 2044
+      nfiles: 2
+    - path: src/models
+      hash: md5
+      md5: 24571de71929c806868a9aea52298d9d.dir
+      size: 20719
+      nfiles: 11
+    - path: src/training/common.py
+      hash: md5
+      md5: c108608a3c3ad9f20f14e6cc71479506
+      size: 3729
+    - path: src/training/train.py
+      hash: md5
+      md5: 61099605dc0e730a0f4484249f6e4092
+      size: 6962
+    params:
+      configs/params.yaml:
+        fusion:
+          d_model: 256
+          meta_hidden: 128
+          dropout: 0.2
+          modality_dropout: 0.3
+          id_dropout: 0.5
+          n_heads: 4
+          lambda_contrastive: 0.1
+          lambda_unimodal: 0.3
+          temperature: 0.07
+        models:
+          bias:
+            modalities: []
+            fusion: none
+            tag: baseline-biais
+          text:
+            modalities:
+            - text
+            fusion: single
+            tag: unimodal-texte
+          image:
+            modalities:
+            - image
+            fusion: single
+            tag: unimodal-image
+          meta:
+            modalities:
+            - meta
+            fusion: single
+            tag: unimodal-meta
+          id:
+            modalities:
+            - id
+            fusion: single
+            tag: collaboratif-id
+          concat:
+            modalities:
+            - text
+            - image
+            - meta
+            - id
+            fusion: concat
+            tag: fusion-simple
+          late:
+            modalities:
+            - text
+            - image
+            - meta
+            - id
+            fusion: late
+            tag: fusion-tardive
+          gmu:
+            modalities:
+            - text
+            - image
+            - meta
+            - id
+            fusion: gmu
+            tag: fusion-retenue
+        train:
+          models:
+          - bias
+          - text
+          - image
+          - meta
+          - id
+          - concat
+          - late
+          - gmu
+          seeds:
+          - 42
+          - 43
+          - 44
+          epochs: 25
+          batch_size: 1024
+          lr: 0.001
+          lr_encoders: 0.0005
+          weight_decay: 0.0001
+          patience: 3
+          grad_clip: 1.0
+          amp: true
+          history_len: 30
+          augment_prob: 0.5
+          meta_noise: 0.05
+          max_rows:
+          num_threads: 4
+          relevance_threshold: 4.0
+          author: Fedi Berrima & Nadia Akhsay
+    outs:
+    - path: models/text/s43
+      hash: md5
+      md5: bc2bbd1ffdbbdccd269f2c00db525563.dir
+      size: 1736950
+      nfiles: 3
+  train@text-44:
+    cmd: python -m src.training.train --model text --seed 44
+    deps:
+    - path: data/features
+      hash: md5
+      md5: 65ddfb96b0873e3e6d64852672c114ba.dir
+      size: 123660193
+      nfiles: 2
+    - path: data/processed/ratings.parquet
+      hash: md5
+      md5: b4149f1d88799cbea5853f7135d3a31d
+      size: 854650
+    - path: src/data
+      hash: md5
+      md5: 96a31f85c289512b548544236b23c423.dir
+      size: 9367
+      nfiles: 2
+    - path: src/evaluation
+      hash: md5
+      md5: 3a94ba41213f20e61a9653a7913f51e2.dir
+      size: 2044
+      nfiles: 2
+    - path: src/models
+      hash: md5
+      md5: 24571de71929c806868a9aea52298d9d.dir
+      size: 20719
+      nfiles: 11
+    - path: src/training/common.py
+      hash: md5
+      md5: c108608a3c3ad9f20f14e6cc71479506
+      size: 3729
+    - path: src/training/train.py
+      hash: md5
+      md5: 61099605dc0e730a0f4484249f6e4092
+      size: 6962
+    params:
+      configs/params.yaml:
+        fusion:
+          d_model: 256
+          meta_hidden: 128
+          dropout: 0.2
+          modality_dropout: 0.3
+          id_dropout: 0.5
+          n_heads: 4
+          lambda_contrastive: 0.1
+          lambda_unimodal: 0.3
+          temperature: 0.07
+        models:
+          bias:
+            modalities: []
+            fusion: none
+            tag: baseline-biais
+          text:
+            modalities:
+            - text
+            fusion: single
+            tag: unimodal-texte
+          image:
+            modalities:
+            - image
+            fusion: single
+            tag: unimodal-image
+          meta:
+            modalities:
+            - meta
+            fusion: single
+            tag: unimodal-meta
+          id:
+            modalities:
+            - id
+            fusion: single
+            tag: collaboratif-id
+          concat:
+            modalities:
+            - text
+            - image
+            - meta
+            - id
+            fusion: concat
+            tag: fusion-simple
+          late:
+            modalities:
+            - text
+            - image
+            - meta
+            - id
+            fusion: late
+            tag: fusion-tardive
+          gmu:
+            modalities:
+            - text
+            - image
+            - meta
+            - id
+            fusion: gmu
+            tag: fusion-retenue
+        train:
+          models:
+          - bias
+          - text
+          - image
+          - meta
+          - id
+          - concat
+          - late
+          - gmu
+          seeds:
+          - 42
+          - 43
+          - 44
+          epochs: 25
+          batch_size: 1024
+          lr: 0.001
+          lr_encoders: 0.0005
+          weight_decay: 0.0001
+          patience: 3
+          grad_clip: 1.0
+          amp: true
+          history_len: 30
+          augment_prob: 0.5
+          meta_noise: 0.05
+          max_rows:
+          num_threads: 4
+          relevance_threshold: 4.0
+          author: Fedi Berrima & Nadia Akhsay
+    outs:
+    - path: models/text/s44
+      hash: md5
+      md5: c7faeb4f3af1e7f53633b44aa6095a2c.dir
+      size: 1737135
+      nfiles: 3
+  train@image-42:
+    cmd: python -m src.training.train --model image --seed 42
+    deps:
+    - path: data/features
+      hash: md5
+      md5: 65ddfb96b0873e3e6d64852672c114ba.dir
+      size: 123660193
+      nfiles: 2
+    - path: data/processed/ratings.parquet
+      hash: md5
+      md5: b4149f1d88799cbea5853f7135d3a31d
+      size: 854650
+    - path: src/data
+      hash: md5
+      md5: 96a31f85c289512b548544236b23c423.dir
+      size: 9367
+      nfiles: 2
+    - path: src/evaluation
+      hash: md5
+      md5: 3a94ba41213f20e61a9653a7913f51e2.dir
+      size: 2044
+      nfiles: 2
+    - path: src/models
+      hash: md5
+      md5: 24571de71929c806868a9aea52298d9d.dir
+      size: 20719
+      nfiles: 11
+    - path: src/training/common.py
+      hash: md5
+      md5: c108608a3c3ad9f20f14e6cc71479506
+      size: 3729
+    - path: src/training/train.py
+      hash: md5
+      md5: 61099605dc0e730a0f4484249f6e4092
+      size: 6962
+    params:
+      configs/params.yaml:
+        fusion:
+          d_model: 256
+          meta_hidden: 128
+          dropout: 0.2
+          modality_dropout: 0.3
+          id_dropout: 0.5
+          n_heads: 4
+          lambda_contrastive: 0.1
+          lambda_unimodal: 0.3
+          temperature: 0.07
+        models:
+          bias:
+            modalities: []
+            fusion: none
+            tag: baseline-biais
+          text:
+            modalities:
+            - text
+            fusion: single
+            tag: unimodal-texte
+          image:
+            modalities:
+            - image
+            fusion: single
+            tag: unimodal-image
+          meta:
+            modalities:
+            - meta
+            fusion: single
+            tag: unimodal-meta
+          id:
+            modalities:
+            - id
+            fusion: single
+            tag: collaboratif-id
+          concat:
+            modalities:
+            - text
+            - image
+            - meta
+            - id
+            fusion: concat
+            tag: fusion-simple
+          late:
+            modalities:
+            - text
+            - image
+            - meta
+            - id
+            fusion: late
+            tag: fusion-tardive
+          gmu:
+            modalities:
+            - text
+            - image
+            - meta
+            - id
+            fusion: gmu
+            tag: fusion-retenue
+        train:
+          models:
+          - bias
+          - text
+          - image
+          - meta
+          - id
+          - concat
+          - late
+          - gmu
+          seeds:
+          - 42
+          - 43
+          - 44
+          epochs: 25
+          batch_size: 1024
+          lr: 0.001
+          lr_encoders: 0.0005
+          weight_decay: 0.0001
+          patience: 3
+          grad_clip: 1.0
+          amp: true
+          history_len: 30
+          augment_prob: 0.5
+          meta_noise: 0.05
+          max_rows:
+          num_threads: 4
+          relevance_threshold: 4.0
+          author: Fedi Berrima & Nadia Akhsay
+    outs:
+    - path: models/image/s42
+      hash: md5
+      md5: 010c685f20f3a9925c8fcfa166f1cce9.dir
+      size: 3453724
+      nfiles: 3
+  train@image-43:
+    cmd: python -m src.training.train --model image --seed 43
+    deps:
+    - path: data/features
+      hash: md5
+      md5: 65ddfb96b0873e3e6d64852672c114ba.dir
+      size: 123660193
+      nfiles: 2
+    - path: data/processed/ratings.parquet
+      hash: md5
+      md5: b4149f1d88799cbea5853f7135d3a31d
+      size: 854650
+    - path: src/data
+      hash: md5
+      md5: 96a31f85c289512b548544236b23c423.dir
+      size: 9367
+      nfiles: 2
+    - path: src/evaluation
+      hash: md5
+      md5: 3a94ba41213f20e61a9653a7913f51e2.dir
+      size: 2044
+      nfiles: 2
+    - path: src/models
+      hash: md5
+      md5: 24571de71929c806868a9aea52298d9d.dir
+      size: 20719
+      nfiles: 11
+    - path: src/training/common.py
+      hash: md5
+      md5: c108608a3c3ad9f20f14e6cc71479506
+      size: 3729
+    - path: src/training/train.py
+      hash: md5
+      md5: 61099605dc0e730a0f4484249f6e4092
+      size: 6962
+    params:
+      configs/params.yaml:
+        fusion:
+          d_model: 256
+          meta_hidden: 128
+          dropout: 0.2
+          modality_dropout: 0.3
+          id_dropout: 0.5
+          n_heads: 4
+          lambda_contrastive: 0.1
+          lambda_unimodal: 0.3
+          temperature: 0.07
+        models:
+          bias:
+            modalities: []
+            fusion: none
+            tag: baseline-biais
+          text:
+            modalities:
+            - text
+            fusion: single
+            tag: unimodal-texte
+          image:
+            modalities:
+            - image
+            fusion: single
+            tag: unimodal-image
+          meta:
+            modalities:
+            - meta
+            fusion: single
+            tag: unimodal-meta
+          id:
+            modalities:
+            - id
+            fusion: single
+            tag: collaboratif-id
+          concat:
+            modalities:
+            - text
+            - image
+            - meta
+            - id
+            fusion: concat
+            tag: fusion-simple
+          late:
+            modalities:
+            - text
+            - image
+            - meta
+            - id
+            fusion: late
+            tag: fusion-tardive
+          gmu:
+            modalities:
+            - text
+            - image
+            - meta
+            - id
+            fusion: gmu
+            tag: fusion-retenue
+        train:
+          models:
+          - bias
+          - text
+          - image
+          - meta
+          - id
+          - concat
+          - late
+          - gmu
+          seeds:
+          - 42
+          - 43
+          - 44
+          epochs: 25
+          batch_size: 1024
+          lr: 0.001
+          lr_encoders: 0.0005
+          weight_decay: 0.0001
+          patience: 3
+          grad_clip: 1.0
+          amp: true
+          history_len: 30
+          augment_prob: 0.5
+          meta_noise: 0.05
+          max_rows:
+          num_threads: 4
+          relevance_threshold: 4.0
+          author: Fedi Berrima & Nadia Akhsay
+    outs:
+    - path: models/image/s43
+      hash: md5
+      md5: e22aedfc382b87a0e4176d284a951834.dir
+      size: 3454076
+      nfiles: 3
+  train@image-44:
+    cmd: python -m src.training.train --model image --seed 44
+    deps:
+    - path: data/features
+      hash: md5
+      md5: 65ddfb96b0873e3e6d64852672c114ba.dir
+      size: 123660193
+      nfiles: 2
+    - path: data/processed/ratings.parquet
+      hash: md5
+      md5: b4149f1d88799cbea5853f7135d3a31d
+      size: 854650
+    - path: src/data
+      hash: md5
+      md5: 96a31f85c289512b548544236b23c423.dir
+      size: 9367
+      nfiles: 2
+    - path: src/evaluation
+      hash: md5
+      md5: 3a94ba41213f20e61a9653a7913f51e2.dir
+      size: 2044
+      nfiles: 2
+    - path: src/models
+      hash: md5
+      md5: 24571de71929c806868a9aea52298d9d.dir
+      size: 20719
+      nfiles: 11
+    - path: src/training/common.py
+      hash: md5
+      md5: c108608a3c3ad9f20f14e6cc71479506
+      size: 3729
+    - path: src/training/train.py
+      hash: md5
+      md5: 61099605dc0e730a0f4484249f6e4092
+      size: 6962
+    params:
+      configs/params.yaml:
+        fusion:
+          d_model: 256
+          meta_hidden: 128
+          dropout: 0.2
+          modality_dropout: 0.3
+          id_dropout: 0.5
+          n_heads: 4
+          lambda_contrastive: 0.1
+          lambda_unimodal: 0.3
+          temperature: 0.07
+        models:
+          bias:
+            modalities: []
+            fusion: none
+            tag: baseline-biais
+          text:
+            modalities:
+            - text
+            fusion: single
+            tag: unimodal-texte
+          image:
+            modalities:
+            - image
+            fusion: single
+            tag: unimodal-image
+          meta:
+            modalities:
+            - meta
+            fusion: single
+            tag: unimodal-meta
+          id:
+            modalities:
+            - id
+            fusion: single
+            tag: collaboratif-id
+          concat:
+            modalities:
+            - text
+            - image
+            - meta
+            - id
+            fusion: concat
+            tag: fusion-simple
+          late:
+            modalities:
+            - text
+            - image
+            - meta
+            - id
+            fusion: late
+            tag: fusion-tardive
+          gmu:
+            modalities:
+            - text
+            - image
+            - meta
+            - id
+            fusion: gmu
+            tag: fusion-retenue
+        train:
+          models:
+          - bias
+          - text
+          - image
+          - meta
+          - id
+          - concat
+          - late
+          - gmu
+          seeds:
+          - 42
+          - 43
+          - 44
+          epochs: 25
+          batch_size: 1024
+          lr: 0.001
+          lr_encoders: 0.0005
+          weight_decay: 0.0001
+          patience: 3
+          grad_clip: 1.0
+          amp: true
+          history_len: 30
+          augment_prob: 0.5
+          meta_noise: 0.05
+          max_rows:
+          num_threads: 4
+          relevance_threshold: 4.0
+          author: Fedi Berrima & Nadia Akhsay
+    outs:
+    - path: models/image/s44
+      hash: md5
+      md5: 37e66b7adeb308e7707ce7ef2b0b5c34.dir
+      size: 3453721
+      nfiles: 3
+  train@meta-42:
+    cmd: python -m src.training.train --model meta --seed 42
+    deps:
+    - path: data/features
+      hash: md5
+      md5: 65ddfb96b0873e3e6d64852672c114ba.dir
+      size: 123660193
+      nfiles: 2
+    - path: data/processed/ratings.parquet
+      hash: md5
+      md5: b4149f1d88799cbea5853f7135d3a31d
+      size: 854650
+    - path: src/data
+      hash: md5
+      md5: 96a31f85c289512b548544236b23c423.dir
+      size: 9367
+      nfiles: 2
+    - path: src/evaluation
+      hash: md5
+      md5: 3a94ba41213f20e61a9653a7913f51e2.dir
+      size: 2044
+      nfiles: 2
+    - path: src/models
+      hash: md5
+      md5: 24571de71929c806868a9aea52298d9d.dir
+      size: 20719
+      nfiles: 11
+    - path: src/training/common.py
+      hash: md5
+      md5: c108608a3c3ad9f20f14e6cc71479506
+      size: 3729
+    - path: src/training/train.py
+      hash: md5
+      md5: 61099605dc0e730a0f4484249f6e4092
+      size: 6962
+    params:
+      configs/params.yaml:
+        fusion:
+          d_model: 256
+          meta_hidden: 128
+          dropout: 0.2
+          modality_dropout: 0.3
+          id_dropout: 0.5
+          n_heads: 4
+          lambda_contrastive: 0.1
+          lambda_unimodal: 0.3
+          temperature: 0.07
+        models:
+          bias:
+            modalities: []
+            fusion: none
+            tag: baseline-biais
+          text:
+            modalities:
+            - text
+            fusion: single
+            tag: unimodal-texte
+          image:
+            modalities:
+            - image
+            fusion: single
+            tag: unimodal-image
+          meta:
+            modalities:
+            - meta
+            fusion: single
+            tag: unimodal-meta
+          id:
+            modalities:
+            - id
+            fusion: single
+            tag: collaboratif-id
+          concat:
+            modalities:
+            - text
+            - image
+            - meta
+            - id
+            fusion: concat
+            tag: fusion-simple
+          late:
+            modalities:
+            - text
+            - image
+            - meta
+            - id
+            fusion: late
+            tag: fusion-tardive
+          gmu:
+            modalities:
+            - text
+            - image
+            - meta
+            - id
+            fusion: gmu
+            tag: fusion-retenue
+        train:
+          models:
+          - bias
+          - text
+          - image
+          - meta
+          - id
+          - concat
+          - late
+          - gmu
+          seeds:
+          - 42
+          - 43
+          - 44
+          epochs: 25
+          batch_size: 1024
+          lr: 0.001
+          lr_encoders: 0.0005
+          weight_decay: 0.0001
+          patience: 3
+          grad_clip: 1.0
+          amp: true
+          history_len: 30
+          augment_prob: 0.5
+          meta_noise: 0.05
+          max_rows:
+          num_threads: 4
+          relevance_threshold: 4.0
+          author: Fedi Berrima & Nadia Akhsay
+    outs:
+    - path: models/meta/s42
+      hash: md5
+      md5: 48d24f36ba148b2681873d3534e20e11.dir
+      size: 1494335
+      nfiles: 3
+  train@meta-43:
+    cmd: python -m src.training.train --model meta --seed 43
+    deps:
+    - path: data/features
+      hash: md5
+      md5: 65ddfb96b0873e3e6d64852672c114ba.dir
+      size: 123660193
+      nfiles: 2
+    - path: data/processed/ratings.parquet
+      hash: md5
+      md5: b4149f1d88799cbea5853f7135d3a31d
+      size: 854650
+    - path: src/data
+      hash: md5
+      md5: 96a31f85c289512b548544236b23c423.dir
+      size: 9367
+      nfiles: 2
+    - path: src/evaluation
+      hash: md5
+      md5: 3a94ba41213f20e61a9653a7913f51e2.dir
+      size: 2044
+      nfiles: 2
+    - path: src/models
+      hash: md5
+      md5: 24571de71929c806868a9aea52298d9d.dir
+      size: 20719
+      nfiles: 11
+    - path: src/training/common.py
+      hash: md5
+      md5: c108608a3c3ad9f20f14e6cc71479506
+      size: 3729
+    - path: src/training/train.py
+      hash: md5
+      md5: 61099605dc0e730a0f4484249f6e4092
+      size: 6962
+    params:
+      configs/params.yaml:
+        fusion:
+          d_model: 256
+          meta_hidden: 128
+          dropout: 0.2
+          modality_dropout: 0.3
+          id_dropout: 0.5
+          n_heads: 4
+          lambda_contrastive: 0.1
+          lambda_unimodal: 0.3
+          temperature: 0.07
+        models:
+          bias:
+            modalities: []
+            fusion: none
+            tag: baseline-biais
+          text:
+            modalities:
+            - text
+            fusion: single
+            tag: unimodal-texte
+          image:
+            modalities:
+            - image
+            fusion: single
+            tag: unimodal-image
+          meta:
+            modalities:
+            - meta
+            fusion: single
+            tag: unimodal-meta
+          id:
+            modalities:
+            - id
+            fusion: single
+            tag: collaboratif-id
+          concat:
+            modalities:
+            - text
+            - image
+            - meta
+            - id
+            fusion: concat
+            tag: fusion-simple
+          late:
+            modalities:
+            - text
+            - image
+            - meta
+            - id
+            fusion: late
+            tag: fusion-tardive
+          gmu:
+            modalities:
+            - text
+            - image
+            - meta
+            - id
+            fusion: gmu
+            tag: fusion-retenue
+        train:
+          models:
+          - bias
+          - text
+          - image
+          - meta
+          - id
+          - concat
+          - late
+          - gmu
+          seeds:
+          - 42
+          - 43
+          - 44
+          epochs: 25
+          batch_size: 1024
+          lr: 0.001
+          lr_encoders: 0.0005
+          weight_decay: 0.0001
+          patience: 3
+          grad_clip: 1.0
+          amp: true
+          history_len: 30
+          augment_prob: 0.5
+          meta_noise: 0.05
+          max_rows:
+          num_threads: 4
+          relevance_threshold: 4.0
+          author: Fedi Berrima & Nadia Akhsay
+    outs:
+    - path: models/meta/s43
+      hash: md5
+      md5: 8cbe03c1f2f7a501209195b437722439.dir
+      size: 1495050
+      nfiles: 3
+  train@meta-44:
+    cmd: python -m src.training.train --model meta --seed 44
+    deps:
+    - path: data/features
+      hash: md5
+      md5: 65ddfb96b0873e3e6d64852672c114ba.dir
+      size: 123660193
+      nfiles: 2
+    - path: data/processed/ratings.parquet
+      hash: md5
+      md5: b4149f1d88799cbea5853f7135d3a31d
+      size: 854650
+    - path: src/data
+      hash: md5
+      md5: 96a31f85c289512b548544236b23c423.dir
+      size: 9367
+      nfiles: 2
+    - path: src/evaluation
+      hash: md5
+      md5: 3a94ba41213f20e61a9653a7913f51e2.dir
+      size: 2044
+      nfiles: 2
+    - path: src/models
+      hash: md5
+      md5: 24571de71929c806868a9aea52298d9d.dir
+      size: 20719
+      nfiles: 11
+    - path: src/training/common.py
+      hash: md5
+      md5: c108608a3c3ad9f20f14e6cc71479506
+      size: 3729
+    - path: src/training/train.py
+      hash: md5
+      md5: 61099605dc0e730a0f4484249f6e4092
+      size: 6962
+    params:
+      configs/params.yaml:
+        fusion:
+          d_model: 256
+          meta_hidden: 128
+          dropout: 0.2
+          modality_dropout: 0.3
+          id_dropout: 0.5
+          n_heads: 4
+          lambda_contrastive: 0.1
+          lambda_unimodal: 0.3
+          temperature: 0.07
+        models:
+          bias:
+            modalities: []
+            fusion: none
+            tag: baseline-biais
+          text:
+            modalities:
+            - text
+            fusion: single
+            tag: unimodal-texte
+          image:
+            modalities:
+            - image
+            fusion: single
+            tag: unimodal-image
+          meta:
+            modalities:
+            - meta
+            fusion: single
+            tag: unimodal-meta
+          id:
+            modalities:
+            - id
+            fusion: single
+            tag: collaboratif-id
+          concat:
+            modalities:
+            - text
+            - image
+            - meta
+            - id
+            fusion: concat
+            tag: fusion-simple
+          late:
+            modalities:
+            - text
+            - image
+            - meta
+            - id
+            fusion: late
+            tag: fusion-tardive
+          gmu:
+            modalities:
+            - text
+            - image
+            - meta
+            - id
+            fusion: gmu
+            tag: fusion-retenue
+        train:
+          models:
+          - bias
+          - text
+          - image
+          - meta
+          - id
+          - concat
+          - late
+          - gmu
+          seeds:
+          - 42
+          - 43
+          - 44
+          epochs: 25
+          batch_size: 1024
+          lr: 0.001
+          lr_encoders: 0.0005
+          weight_decay: 0.0001
+          patience: 3
+          grad_clip: 1.0
+          amp: true
+          history_len: 30
+          augment_prob: 0.5
+          meta_noise: 0.05
+          max_rows:
+          num_threads: 4
+          relevance_threshold: 4.0
+          author: Fedi Berrima & Nadia Akhsay
+    outs:
+    - path: models/meta/s44
+      hash: md5
+      md5: 817085f13828ed580c864de69deefa63.dir
+      size: 1494868
+      nfiles: 3
+  train@id-42:
+    cmd: python -m src.training.train --model id --seed 42
+    deps:
+    - path: data/features
+      hash: md5
+      md5: 65ddfb96b0873e3e6d64852672c114ba.dir
+      size: 123660193
+      nfiles: 2
+    - path: data/processed/ratings.parquet
+      hash: md5
+      md5: b4149f1d88799cbea5853f7135d3a31d
+      size: 854650
+    - path: src/data
+      hash: md5
+      md5: 96a31f85c289512b548544236b23c423.dir
+      size: 9367
+      nfiles: 2
+    - path: src/evaluation
+      hash: md5
+      md5: 3a94ba41213f20e61a9653a7913f51e2.dir
+      size: 2044
+      nfiles: 2
+    - path: src/models
+      hash: md5
+      md5: 24571de71929c806868a9aea52298d9d.dir
+      size: 20719
+      nfiles: 11
+    - path: src/training/common.py
+      hash: md5
+      md5: c108608a3c3ad9f20f14e6cc71479506
+      size: 3729
+    - path: src/training/train.py
+      hash: md5
+      md5: 61099605dc0e730a0f4484249f6e4092
+      size: 6962
+    params:
+      configs/params.yaml:
+        fusion:
+          d_model: 256
+          meta_hidden: 128
+          dropout: 0.2
+          modality_dropout: 0.3
+          id_dropout: 0.5
+          n_heads: 4
+          lambda_contrastive: 0.1
+          lambda_unimodal: 0.3
+          temperature: 0.07
+        models:
+          bias:
+            modalities: []
+            fusion: none
+            tag: baseline-biais
+          text:
+            modalities:
+            - text
+            fusion: single
+            tag: unimodal-texte
+          image:
+            modalities:
+            - image
+            fusion: single
+            tag: unimodal-image
+          meta:
+            modalities:
+            - meta
+            fusion: single
+            tag: unimodal-meta
+          id:
+            modalities:
+            - id
+            fusion: single
+            tag: collaboratif-id
+          concat:
+            modalities:
+            - text
+            - image
+            - meta
+            - id
+            fusion: concat
+            tag: fusion-simple
+          late:
+            modalities:
+            - text
+            - image
+            - meta
+            - id
+            fusion: late
+            tag: fusion-tardive
+          gmu:
+            modalities:
+            - text
+            - image
+            - meta
+            - id
+            fusion: gmu
+            tag: fusion-retenue
+        train:
+          models:
+          - bias
+          - text
+          - image
+          - meta
+          - id
+          - concat
+          - late
+          - gmu
+          seeds:
+          - 42
+          - 43
+          - 44
+          epochs: 25
+          batch_size: 1024
+          lr: 0.001
+          lr_encoders: 0.0005
+          weight_decay: 0.0001
+          patience: 3
+          grad_clip: 1.0
+          amp: true
+          history_len: 30
+          augment_prob: 0.5
+          meta_noise: 0.05
+          max_rows:
+          num_threads: 4
+          relevance_threshold: 4.0
+          author: Fedi Berrima & Nadia Akhsay
+    outs:
+    - path: models/id/s42
+      hash: md5
+      md5: a94abedc14cbed570b1c869bb35f0876.dir
+      size: 9210778
+      nfiles: 3
+  train@id-43:
+    cmd: python -m src.training.train --model id --seed 43
+    deps:
+    - path: data/features
+      hash: md5
+      md5: 65ddfb96b0873e3e6d64852672c114ba.dir
+      size: 123660193
+      nfiles: 2
+    - path: data/processed/ratings.parquet
+      hash: md5
+      md5: b4149f1d88799cbea5853f7135d3a31d
+      size: 854650
+    - path: src/data
+      hash: md5
+      md5: 96a31f85c289512b548544236b23c423.dir
+      size: 9367
+      nfiles: 2
+    - path: src/evaluation
+      hash: md5
+      md5: 3a94ba41213f20e61a9653a7913f51e2.dir
+      size: 2044
+      nfiles: 2
+    - path: src/models
+      hash: md5
+      md5: 24571de71929c806868a9aea52298d9d.dir
+      size: 20719
+      nfiles: 11
+    - path: src/training/common.py
+      hash: md5
+      md5: c108608a3c3ad9f20f14e6cc71479506
+      size: 3729
+    - path: src/training/train.py
+      hash: md5
+      md5: 61099605dc0e730a0f4484249f6e4092
+      size: 6962
+    params:
+      configs/params.yaml:
+        fusion:
+          d_model: 256
+          meta_hidden: 128
+          dropout: 0.2
+          modality_dropout: 0.3
+          id_dropout: 0.5
+          n_heads: 4
+          lambda_contrastive: 0.1
+          lambda_unimodal: 0.3
+          temperature: 0.07
+        models:
+          bias:
+            modalities: []
+            fusion: none
+            tag: baseline-biais
+          text:
+            modalities:
+            - text
+            fusion: single
+            tag: unimodal-texte
+          image:
+            modalities:
+            - image
+            fusion: single
+            tag: unimodal-image
+          meta:
+            modalities:
+            - meta
+            fusion: single
+            tag: unimodal-meta
+          id:
+            modalities:
+            - id
+            fusion: single
+            tag: collaboratif-id
+          concat:
+            modalities:
+            - text
+            - image
+            - meta
+            - id
+            fusion: concat
+            tag: fusion-simple
+          late:
+            modalities:
+            - text
+            - image
+            - meta
+            - id
+            fusion: late
+            tag: fusion-tardive
+          gmu:
+            modalities:
+            - text
+            - image
+            - meta
+            - id
+            fusion: gmu
+            tag: fusion-retenue
+        train:
+          models:
+          - bias
+          - text
+          - image
+          - meta
+          - id
+          - concat
+          - late
+          - gmu
+          seeds:
+          - 42
+          - 43
+          - 44
+          epochs: 25
+          batch_size: 1024
+          lr: 0.001
+          lr_encoders: 0.0005
+          weight_decay: 0.0001
+          patience: 3
+          grad_clip: 1.0
+          amp: true
+          history_len: 30
+          augment_prob: 0.5
+          meta_noise: 0.05
+          max_rows:
+          num_threads: 4
+          relevance_threshold: 4.0
+          author: Fedi Berrima & Nadia Akhsay
+    outs:
+    - path: models/id/s43
+      hash: md5
+      md5: bbbf781e76ef02f4e61015de20766b6e.dir
+      size: 9211664
+      nfiles: 3
+  train@id-44:
+    cmd: python -m src.training.train --model id --seed 44
+    deps:
+    - path: data/features
+      hash: md5
+      md5: 65ddfb96b0873e3e6d64852672c114ba.dir
+      size: 123660193
+      nfiles: 2
+    - path: data/processed/ratings.parquet
+      hash: md5
+      md5: b4149f1d88799cbea5853f7135d3a31d
+      size: 854650
+    - path: src/data
+      hash: md5
+      md5: 96a31f85c289512b548544236b23c423.dir
+      size: 9367
+      nfiles: 2
+    - path: src/evaluation
+      hash: md5
+      md5: 3a94ba41213f20e61a9653a7913f51e2.dir
+      size: 2044
+      nfiles: 2
+    - path: src/models
+      hash: md5
+      md5: 24571de71929c806868a9aea52298d9d.dir
+      size: 20719
+      nfiles: 11
+    - path: src/training/common.py
+      hash: md5
+      md5: c108608a3c3ad9f20f14e6cc71479506
+      size: 3729
+    - path: src/training/train.py
+      hash: md5
+      md5: 61099605dc0e730a0f4484249f6e4092
+      size: 6962
+    params:
+      configs/params.yaml:
+        fusion:
+          d_model: 256
+          meta_hidden: 128
+          dropout: 0.2
+          modality_dropout: 0.3
+          id_dropout: 0.5
+          n_heads: 4
+          lambda_contrastive: 0.1
+          lambda_unimodal: 0.3
+          temperature: 0.07
+        models:
+          bias:
+            modalities: []
+            fusion: none
+            tag: baseline-biais
+          text:
+            modalities:
+            - text
+            fusion: single
+            tag: unimodal-texte
+          image:
+            modalities:
+            - image
+            fusion: single
+            tag: unimodal-image
+          meta:
+            modalities:
+            - meta
+            fusion: single
+            tag: unimodal-meta
+          id:
+            modalities:
+            - id
+            fusion: single
+            tag: collaboratif-id
+          concat:
+            modalities:
+            - text
+            - image
+            - meta
+            - id
+            fusion: concat
+            tag: fusion-simple
+          late:
+            modalities:
+            - text
+            - image
+            - meta
+            - id
+            fusion: late
+            tag: fusion-tardive
+          gmu:
+            modalities:
+            - text
+            - image
+            - meta
+            - id
+            fusion: gmu
+            tag: fusion-retenue
+        train:
+          models:
+          - bias
+          - text
+          - image
+          - meta
+          - id
+          - concat
+          - late
+          - gmu
+          seeds:
+          - 42
+          - 43
+          - 44
+          epochs: 25
+          batch_size: 1024
+          lr: 0.001
+          lr_encoders: 0.0005
+          weight_decay: 0.0001
+          patience: 3
+          grad_clip: 1.0
+          amp: true
+          history_len: 30
+          augment_prob: 0.5
+          meta_noise: 0.05
+          max_rows:
+          num_threads: 4
+          relevance_threshold: 4.0
+          author: Fedi Berrima & Nadia Akhsay
+    outs:
+    - path: models/id/s44
+      hash: md5
+      md5: f0807bbb92be1ab809bf4910bed08c2e.dir
+      size: 9211306
+      nfiles: 3
+  train@concat-42:
+    cmd: python -m src.training.train --model concat --seed 42
+    deps:
+    - path: data/features
+      hash: md5
+      md5: 65ddfb96b0873e3e6d64852672c114ba.dir
+      size: 123660193
+      nfiles: 2
+    - path: data/processed/ratings.parquet
+      hash: md5
+      md5: b4149f1d88799cbea5853f7135d3a31d
+      size: 854650
+    - path: src/data
+      hash: md5
+      md5: 96a31f85c289512b548544236b23c423.dir
+      size: 9367
+      nfiles: 2
+    - path: src/evaluation
+      hash: md5
+      md5: 3a94ba41213f20e61a9653a7913f51e2.dir
+      size: 2044
+      nfiles: 2
+    - path: src/models
+      hash: md5
+      md5: 24571de71929c806868a9aea52298d9d.dir
+      size: 20719
+      nfiles: 11
+    - path: src/training/common.py
+      hash: md5
+      md5: c108608a3c3ad9f20f14e6cc71479506
+      size: 3729
+    - path: src/training/train.py
+      hash: md5
+      md5: 61099605dc0e730a0f4484249f6e4092
+      size: 6962
+    params:
+      configs/params.yaml:
+        fusion:
+          d_model: 256
+          meta_hidden: 128
+          dropout: 0.2
+          modality_dropout: 0.3
+          id_dropout: 0.5
+          n_heads: 4
+          lambda_contrastive: 0.1
+          lambda_unimodal: 0.3
+          temperature: 0.07
+        models:
+          bias:
+            modalities: []
+            fusion: none
+            tag: baseline-biais
+          text:
+            modalities:
+            - text
+            fusion: single
+            tag: unimodal-texte
+          image:
+            modalities:
+            - image
+            fusion: single
+            tag: unimodal-image
+          meta:
+            modalities:
+            - meta
+            fusion: single
+            tag: unimodal-meta
+          id:
+            modalities:
+            - id
+            fusion: single
+            tag: collaboratif-id
+          concat:
+            modalities:
+            - text
+            - image
+            - meta
+            - id
+            fusion: concat
+            tag: fusion-simple
+          late:
+            modalities:
+            - text
+            - image
+            - meta
+            - id
+            fusion: late
+            tag: fusion-tardive
+          gmu:
+            modalities:
+            - text
+            - image
+            - meta
+            - id
+            fusion: gmu
+            tag: fusion-retenue
+        train:
+          models:
+          - bias
+          - text
+          - image
+          - meta
+          - id
+          - concat
+          - late
+          - gmu
+          seeds:
+          - 42
+          - 43
+          - 44
+          epochs: 25
+          batch_size: 1024
+          lr: 0.001
+          lr_encoders: 0.0005
+          weight_decay: 0.0001
+          patience: 3
+          grad_clip: 1.0
+          amp: true
+          history_len: 30
+          augment_prob: 0.5
+          meta_noise: 0.05
+          max_rows:
+          num_threads: 4
+          relevance_threshold: 4.0
+          author: Fedi Berrima & Nadia Akhsay
+    outs:
+    - path: models/concat/s42
+      hash: md5
+      md5: 6be6905527a837e25c60516dcbfd3ec6.dir
+      size: 13209098
+      nfiles: 3
+  train@concat-43:
+    cmd: python -m src.training.train --model concat --seed 43
+    deps:
+    - path: data/features
+      hash: md5
+      md5: 65ddfb96b0873e3e6d64852672c114ba.dir
+      size: 123660193
+      nfiles: 2
+    - path: data/processed/ratings.parquet
+      hash: md5
+      md5: b4149f1d88799cbea5853f7135d3a31d
+      size: 854650
+    - path: src/data
+      hash: md5
+      md5: 96a31f85c289512b548544236b23c423.dir
+      size: 9367
+      nfiles: 2
+    - path: src/evaluation
+      hash: md5
+      md5: 3a94ba41213f20e61a9653a7913f51e2.dir
+      size: 2044
+      nfiles: 2
+    - path: src/models
+      hash: md5
+      md5: 24571de71929c806868a9aea52298d9d.dir
+      size: 20719
+      nfiles: 11
+    - path: src/training/common.py
+      hash: md5
+      md5: c108608a3c3ad9f20f14e6cc71479506
+      size: 3729
+    - path: src/training/train.py
+      hash: md5
+      md5: 61099605dc0e730a0f4484249f6e4092
+      size: 6962
+    params:
+      configs/params.yaml:
+        fusion:
+          d_model: 256
+          meta_hidden: 128
+          dropout: 0.2
+          modality_dropout: 0.3
+          id_dropout: 0.5
+          n_heads: 4
+          lambda_contrastive: 0.1
+          lambda_unimodal: 0.3
+          temperature: 0.07
+        models:
+          bias:
+            modalities: []
+            fusion: none
+            tag: baseline-biais
+          text:
+            modalities:
+            - text
+            fusion: single
+            tag: unimodal-texte
+          image:
+            modalities:
+            - image
+            fusion: single
+            tag: unimodal-image
+          meta:
+            modalities:
+            - meta
+            fusion: single
+            tag: unimodal-meta
+          id:
+            modalities:
+            - id
+            fusion: single
+            tag: collaboratif-id
+          concat:
+            modalities:
+            - text
+            - image
+            - meta
+            - id
+            fusion: concat
+            tag: fusion-simple
+          late:
+            modalities:
+            - text
+            - image
+            - meta
+            - id
+            fusion: late
+            tag: fusion-tardive
+          gmu:
+            modalities:
+            - text
+            - image
+            - meta
+            - id
+            fusion: gmu
+            tag: fusion-retenue
+        train:
+          models:
+          - bias
+          - text
+          - image
+          - meta
+          - id
+          - concat
+          - late
+          - gmu
+          seeds:
+          - 42
+          - 43
+          - 44
+          epochs: 25
+          batch_size: 1024
+          lr: 0.001
+          lr_encoders: 0.0005
+          weight_decay: 0.0001
+          patience: 3
+          grad_clip: 1.0
+          amp: true
+          history_len: 30
+          augment_prob: 0.5
+          meta_noise: 0.05
+          max_rows:
+          num_threads: 4
+          relevance_threshold: 4.0
+          author: Fedi Berrima & Nadia Akhsay
+    outs:
+    - path: models/concat/s43
+      hash: md5
+      md5: 51d009ca5cacc59d8ef93e550ad67136.dir
+      size: 13208894
+      nfiles: 3
+  train@concat-44:
+    cmd: python -m src.training.train --model concat --seed 44
+    deps:
+    - path: data/features
+      hash: md5
+      md5: 65ddfb96b0873e3e6d64852672c114ba.dir
+      size: 123660193
+      nfiles: 2
+    - path: data/processed/ratings.parquet
+      hash: md5
+      md5: b4149f1d88799cbea5853f7135d3a31d
+      size: 854650
+    - path: src/data
+      hash: md5
+      md5: 96a31f85c289512b548544236b23c423.dir
+      size: 9367
+      nfiles: 2
+    - path: src/evaluation
+      hash: md5
+      md5: 3a94ba41213f20e61a9653a7913f51e2.dir
+      size: 2044
+      nfiles: 2
+    - path: src/models
+      hash: md5
+      md5: 24571de71929c806868a9aea52298d9d.dir
+      size: 20719
+      nfiles: 11
+    - path: src/training/common.py
+      hash: md5
+      md5: c108608a3c3ad9f20f14e6cc71479506
+      size: 3729
+    - path: src/training/train.py
+      hash: md5
+      md5: 61099605dc0e730a0f4484249f6e4092
+      size: 6962
+    params:
+      configs/params.yaml:
+        fusion:
+          d_model: 256
+          meta_hidden: 128
+          dropout: 0.2
+          modality_dropout: 0.3
+          id_dropout: 0.5
+          n_heads: 4
+          lambda_contrastive: 0.1
+          lambda_unimodal: 0.3
+          temperature: 0.07
+        models:
+          bias:
+            modalities: []
+            fusion: none
+            tag: baseline-biais
+          text:
+            modalities:
+            - text
+            fusion: single
+            tag: unimodal-texte
+          image:
+            modalities:
+            - image
+            fusion: single
+            tag: unimodal-image
+          meta:
+            modalities:
+            - meta
+            fusion: single
+            tag: unimodal-meta
+          id:
+            modalities:
+            - id
+            fusion: single
+            tag: collaboratif-id
+          concat:
+            modalities:
+            - text
+            - image
+            - meta
+            - id
+            fusion: concat
+            tag: fusion-simple
+          late:
+            modalities:
+            - text
+            - image
+            - meta
+            - id
+            fusion: late
+            tag: fusion-tardive
+          gmu:
+            modalities:
+            - text
+            - image
+            - meta
+            - id
+            fusion: gmu
+            tag: fusion-retenue
+        train:
+          models:
+          - bias
+          - text
+          - image
+          - meta
+          - id
+          - concat
+          - late
+          - gmu
+          seeds:
+          - 42
+          - 43
+          - 44
+          epochs: 25
+          batch_size: 1024
+          lr: 0.001
+          lr_encoders: 0.0005
+          weight_decay: 0.0001
+          patience: 3
+          grad_clip: 1.0
+          amp: true
+          history_len: 30
+          augment_prob: 0.5
+          meta_noise: 0.05
+          max_rows:
+          num_threads: 4
+          relevance_threshold: 4.0
+          author: Fedi Berrima & Nadia Akhsay
+    outs:
+    - path: models/concat/s44
+      hash: md5
+      md5: 1be1821d3afb78a58ff0ce32ec675299.dir
+      size: 13208277
+      nfiles: 3
+  train@late-42:
+    cmd: python -m src.training.train --model late --seed 42
+    deps:
+    - path: data/features
+      hash: md5
+      md5: 65ddfb96b0873e3e6d64852672c114ba.dir
+      size: 123660193
+      nfiles: 2
+    - path: data/processed/ratings.parquet
+      hash: md5
+      md5: b4149f1d88799cbea5853f7135d3a31d
+      size: 854650
+    - path: src/data
+      hash: md5
+      md5: 96a31f85c289512b548544236b23c423.dir
+      size: 9367
+      nfiles: 2
+    - path: src/evaluation
+      hash: md5
+      md5: 3a94ba41213f20e61a9653a7913f51e2.dir
+      size: 2044
+      nfiles: 2
+    - path: src/models
+      hash: md5
+      md5: 24571de71929c806868a9aea52298d9d.dir
+      size: 20719
+      nfiles: 11
+    - path: src/training/common.py
+      hash: md5
+      md5: c108608a3c3ad9f20f14e6cc71479506
+      size: 3729
+    - path: src/training/train.py
+      hash: md5
+      md5: 61099605dc0e730a0f4484249f6e4092
+      size: 6962
+    params:
+      configs/params.yaml:
+        fusion:
+          d_model: 256
+          meta_hidden: 128
+          dropout: 0.2
+          modality_dropout: 0.3
+          id_dropout: 0.5
+          n_heads: 4
+          lambda_contrastive: 0.1
+          lambda_unimodal: 0.3
+          temperature: 0.07
+        models:
+          bias:
+            modalities: []
+            fusion: none
+            tag: baseline-biais
+          text:
+            modalities:
+            - text
+            fusion: single
+            tag: unimodal-texte
+          image:
+            modalities:
+            - image
+            fusion: single
+            tag: unimodal-image
+          meta:
+            modalities:
+            - meta
+            fusion: single
+            tag: unimodal-meta
+          id:
+            modalities:
+            - id
+            fusion: single
+            tag: collaboratif-id
+          concat:
+            modalities:
+            - text
+            - image
+            - meta
+            - id
+            fusion: concat
+            tag: fusion-simple
+          late:
+            modalities:
+            - text
+            - image
+            - meta
+            - id
+            fusion: late
+            tag: fusion-tardive
+          gmu:
+            modalities:
+            - text
+            - image
+            - meta
+            - id
+            fusion: gmu
+            tag: fusion-retenue
+        train:
+          models:
+          - bias
+          - text
+          - image
+          - meta
+          - id
+          - concat
+          - late
+          - gmu
+          seeds:
+          - 42
+          - 43
+          - 44
+          epochs: 25
+          batch_size: 1024
+          lr: 0.001
+          lr_encoders: 0.0005
+          weight_decay: 0.0001
+          patience: 3
+          grad_clip: 1.0
+          amp: true
+          history_len: 30
+          augment_prob: 0.5
+          meta_noise: 0.05
+          max_rows:
+          num_threads: 4
+          relevance_threshold: 4.0
+          author: Fedi Berrima & Nadia Akhsay
+    outs:
+    - path: models/late/s42
+      hash: md5
+      md5: b9c5714f30097e35fdea0eb8c4219a99.dir
+      size: 11892700
+      nfiles: 3
+  train@late-43:
+    cmd: python -m src.training.train --model late --seed 43
+    deps:
+    - path: data/features
+      hash: md5
+      md5: 65ddfb96b0873e3e6d64852672c114ba.dir
+      size: 123660193
+      nfiles: 2
+    - path: data/processed/ratings.parquet
+      hash: md5
+      md5: b4149f1d88799cbea5853f7135d3a31d
+      size: 854650
+    - path: src/data
+      hash: md5
+      md5: 96a31f85c289512b548544236b23c423.dir
+      size: 9367
+      nfiles: 2
+    - path: src/evaluation
+      hash: md5
+      md5: 3a94ba41213f20e61a9653a7913f51e2.dir
+      size: 2044
+      nfiles: 2
+    - path: src/models
+      hash: md5
+      md5: 24571de71929c806868a9aea52298d9d.dir
+      size: 20719
+      nfiles: 11
+    - path: src/training/common.py
+      hash: md5
+      md5: c108608a3c3ad9f20f14e6cc71479506
+      size: 3729
+    - path: src/training/train.py
+      hash: md5
+      md5: 61099605dc0e730a0f4484249f6e4092
+      size: 6962
+    params:
+      configs/params.yaml:
+        fusion:
+          d_model: 256
+          meta_hidden: 128
+          dropout: 0.2
+          modality_dropout: 0.3
+          id_dropout: 0.5
+          n_heads: 4
+          lambda_contrastive: 0.1
+          lambda_unimodal: 0.3
+          temperature: 0.07
+        models:
+          bias:
+            modalities: []
+            fusion: none
+            tag: baseline-biais
+          text:
+            modalities:
+            - text
+            fusion: single
+            tag: unimodal-texte
+          image:
+            modalities:
+            - image
+            fusion: single
+            tag: unimodal-image
+          meta:
+            modalities:
+            - meta
+            fusion: single
+            tag: unimodal-meta
+          id:
+            modalities:
+            - id
+            fusion: single
+            tag: collaboratif-id
+          concat:
+            modalities:
+            - text
+            - image
+            - meta
+            - id
+            fusion: concat
+            tag: fusion-simple
+          late:
+            modalities:
+            - text
+            - image
+            - meta
+            - id
+            fusion: late
+            tag: fusion-tardive
+          gmu:
+            modalities:
+            - text
+            - image
+            - meta
+            - id
+            fusion: gmu
+            tag: fusion-retenue
+        train:
+          models:
+          - bias
+          - text
+          - image
+          - meta
+          - id
+          - concat
+          - late
+          - gmu
+          seeds:
+          - 42
+          - 43
+          - 44
+          epochs: 25
+          batch_size: 1024
+          lr: 0.001
+          lr_encoders: 0.0005
+          weight_decay: 0.0001
+          patience: 3
+          grad_clip: 1.0
+          amp: true
+          history_len: 30
+          augment_prob: 0.5
+          meta_noise: 0.05
+          max_rows:
+          num_threads: 4
+          relevance_threshold: 4.0
+          author: Fedi Berrima & Nadia Akhsay
+    outs:
+    - path: models/late/s43
+      hash: md5
+      md5: 19573f066d437cf5c4d58af0f06dd082.dir
+      size: 11893109
+      nfiles: 3
+  train@late-44:
+    cmd: python -m src.training.train --model late --seed 44
+    deps:
+    - path: data/features
+      hash: md5
+      md5: 65ddfb96b0873e3e6d64852672c114ba.dir
+      size: 123660193
+      nfiles: 2
+    - path: data/processed/ratings.parquet
+      hash: md5
+      md5: b4149f1d88799cbea5853f7135d3a31d
+      size: 854650
+    - path: src/data
+      hash: md5
+      md5: 96a31f85c289512b548544236b23c423.dir
+      size: 9367
+      nfiles: 2
+    - path: src/evaluation
+      hash: md5
+      md5: 3a94ba41213f20e61a9653a7913f51e2.dir
+      size: 2044
+      nfiles: 2
+    - path: src/models
+      hash: md5
+      md5: 24571de71929c806868a9aea52298d9d.dir
+      size: 20719
+      nfiles: 11
+    - path: src/training/common.py
+      hash: md5
+      md5: c108608a3c3ad9f20f14e6cc71479506
+      size: 3729
+    - path: src/training/train.py
+      hash: md5
+      md5: 61099605dc0e730a0f4484249f6e4092
+      size: 6962
+    params:
+      configs/params.yaml:
+        fusion:
+          d_model: 256
+          meta_hidden: 128
+          dropout: 0.2
+          modality_dropout: 0.3
+          id_dropout: 0.5
+          n_heads: 4
+          lambda_contrastive: 0.1
+          lambda_unimodal: 0.3
+          temperature: 0.07
+        models:
+          bias:
+            modalities: []
+            fusion: none
+            tag: baseline-biais
+          text:
+            modalities:
+            - text
+            fusion: single
+            tag: unimodal-texte
+          image:
+            modalities:
+            - image
+            fusion: single
+            tag: unimodal-image
+          meta:
+            modalities:
+            - meta
+            fusion: single
+            tag: unimodal-meta
+          id:
+            modalities:
+            - id
+            fusion: single
+            tag: collaboratif-id
+          concat:
+            modalities:
+            - text
+            - image
+            - meta
+            - id
+            fusion: concat
+            tag: fusion-simple
+          late:
+            modalities:
+            - text
+            - image
+            - meta
+            - id
+            fusion: late
+            tag: fusion-tardive
+          gmu:
+            modalities:
+            - text
+            - image
+            - meta
+            - id
+            fusion: gmu
+            tag: fusion-retenue
+        train:
+          models:
+          - bias
+          - text
+          - image
+          - meta
+          - id
+          - concat
+          - late
+          - gmu
+          seeds:
+          - 42
+          - 43
+          - 44
+          epochs: 25
+          batch_size: 1024
+          lr: 0.001
+          lr_encoders: 0.0005
+          weight_decay: 0.0001
+          patience: 3
+          grad_clip: 1.0
+          amp: true
+          history_len: 30
+          augment_prob: 0.5
+          meta_noise: 0.05
+          max_rows:
+          num_threads: 4
+          relevance_threshold: 4.0
+          author: Fedi Berrima & Nadia Akhsay
+    outs:
+    - path: models/late/s44
+      hash: md5
+      md5: c82b756429764a0a0db4025a430bcf22.dir
+      size: 11892893
+      nfiles: 3
+  train@gmu-42:
+    cmd: python -m src.training.train --model gmu --seed 42
+    deps:
+    - path: data/features
+      hash: md5
+      md5: 65ddfb96b0873e3e6d64852672c114ba.dir
+      size: 123660193
+      nfiles: 2
+    - path: data/processed/ratings.parquet
+      hash: md5
+      md5: b4149f1d88799cbea5853f7135d3a31d
+      size: 854650
+    - path: src/data
+      hash: md5
+      md5: 96a31f85c289512b548544236b23c423.dir
+      size: 9367
+      nfiles: 2
+    - path: src/evaluation
+      hash: md5
+      md5: 3a94ba41213f20e61a9653a7913f51e2.dir
+      size: 2044
+      nfiles: 2
+    - path: src/models
+      hash: md5
+      md5: 24571de71929c806868a9aea52298d9d.dir
+      size: 20719
+      nfiles: 11
+    - path: src/training/common.py
+      hash: md5
+      md5: c108608a3c3ad9f20f14e6cc71479506
+      size: 3729
+    - path: src/training/train.py
+      hash: md5
+      md5: 61099605dc0e730a0f4484249f6e4092
+      size: 6962
+    params:
+      configs/params.yaml:
+        fusion:
+          d_model: 256
+          meta_hidden: 128
+          dropout: 0.2
+          modality_dropout: 0.3
+          id_dropout: 0.5
+          n_heads: 4
+          lambda_contrastive: 0.1
+          lambda_unimodal: 0.3
+          temperature: 0.07
+        models:
+          bias:
+            modalities: []
+            fusion: none
+            tag: baseline-biais
+          text:
+            modalities:
+            - text
+            fusion: single
+            tag: unimodal-texte
+          image:
+            modalities:
+            - image
+            fusion: single
+            tag: unimodal-image
+          meta:
+            modalities:
+            - meta
+            fusion: single
+            tag: unimodal-meta
+          id:
+            modalities:
+            - id
+            fusion: single
+            tag: collaboratif-id
+          concat:
+            modalities:
+            - text
+            - image
+            - meta
+            - id
+            fusion: concat
+            tag: fusion-simple
+          late:
+            modalities:
+            - text
+            - image
+            - meta
+            - id
+            fusion: late
+            tag: fusion-tardive
+          gmu:
+            modalities:
+            - text
+            - image
+            - meta
+            - id
+            fusion: gmu
+            tag: fusion-retenue
+        train:
+          models:
+          - bias
+          - text
+          - image
+          - meta
+          - id
+          - concat
+          - late
+          - gmu
+          seeds:
+          - 42
+          - 43
+          - 44
+          epochs: 25
+          batch_size: 1024
+          lr: 0.001
+          lr_encoders: 0.0005
+          weight_decay: 0.0001
+          patience: 3
+          grad_clip: 1.0
+          amp: true
+          history_len: 30
+          augment_prob: 0.5
+          meta_noise: 0.05
+          max_rows:
+          num_threads: 4
+          relevance_threshold: 4.0
+          author: Fedi Berrima & Nadia Akhsay
+    outs:
+    - path: models/gmu/s42
+      hash: md5
+      md5: 83a660489e1760d6379f9eb7aadc2539.dir
+      size: 17411755
+      nfiles: 3
+  train@gmu-43:
+    cmd: python -m src.training.train --model gmu --seed 43
+    deps:
+    - path: data/features
+      hash: md5
+      md5: 65ddfb96b0873e3e6d64852672c114ba.dir
+      size: 123660193
+      nfiles: 2
+    - path: data/processed/ratings.parquet
+      hash: md5
+      md5: b4149f1d88799cbea5853f7135d3a31d
+      size: 854650
+    - path: src/data
+      hash: md5
+      md5: 96a31f85c289512b548544236b23c423.dir
+      size: 9367
+      nfiles: 2
+    - path: src/evaluation
+      hash: md5
+      md5: 3a94ba41213f20e61a9653a7913f51e2.dir
+      size: 2044
+      nfiles: 2
+    - path: src/models
+      hash: md5
+      md5: 24571de71929c806868a9aea52298d9d.dir
+      size: 20719
+      nfiles: 11
+    - path: src/training/common.py
+      hash: md5
+      md5: c108608a3c3ad9f20f14e6cc71479506
+      size: 3729
+    - path: src/training/train.py
+      hash: md5
+      md5: 61099605dc0e730a0f4484249f6e4092
+      size: 6962
+    params:
+      configs/params.yaml:
+        fusion:
+          d_model: 256
+          meta_hidden: 128
+          dropout: 0.2
+          modality_dropout: 0.3
+          id_dropout: 0.5
+          n_heads: 4
+          lambda_contrastive: 0.1
+          lambda_unimodal: 0.3
+          temperature: 0.07
+        models:
+          bias:
+            modalities: []
+            fusion: none
+            tag: baseline-biais
+          text:
+            modalities:
+            - text
+            fusion: single
+            tag: unimodal-texte
+          image:
+            modalities:
+            - image
+            fusion: single
+            tag: unimodal-image
+          meta:
+            modalities:
+            - meta
+            fusion: single
+            tag: unimodal-meta
+          id:
+            modalities:
+            - id
+            fusion: single
+            tag: collaboratif-id
+          concat:
+            modalities:
+            - text
+            - image
+            - meta
+            - id
+            fusion: concat
+            tag: fusion-simple
+          late:
+            modalities:
+            - text
+            - image
+            - meta
+            - id
+            fusion: late
+            tag: fusion-tardive
+          gmu:
+            modalities:
+            - text
+            - image
+            - meta
+            - id
+            fusion: gmu
+            tag: fusion-retenue
+        train:
+          models:
+          - bias
+          - text
+          - image
+          - meta
+          - id
+          - concat
+          - late
+          - gmu
+          seeds:
+          - 42
+          - 43
+          - 44
+          epochs: 25
+          batch_size: 1024
+          lr: 0.001
+          lr_encoders: 0.0005
+          weight_decay: 0.0001
+          patience: 3
+          grad_clip: 1.0
+          amp: true
+          history_len: 30
+          augment_prob: 0.5
+          meta_noise: 0.05
+          max_rows:
+          num_threads: 4
+          relevance_threshold: 4.0
+          author: Fedi Berrima & Nadia Akhsay
+    outs:
+    - path: models/gmu/s43
+      hash: md5
+      md5: ab2a8d3b87a58c4080c8bef8e7165c24.dir
+      size: 17412164
+      nfiles: 3
+  train@gmu-44:
+    cmd: python -m src.training.train --model gmu --seed 44
+    deps:
+    - path: data/features
+      hash: md5
+      md5: 65ddfb96b0873e3e6d64852672c114ba.dir
+      size: 123660193
+      nfiles: 2
+    - path: data/processed/ratings.parquet
+      hash: md5
+      md5: b4149f1d88799cbea5853f7135d3a31d
+      size: 854650
+    - path: src/data
+      hash: md5
+      md5: 96a31f85c289512b548544236b23c423.dir
+      size: 9367
+      nfiles: 2
+    - path: src/evaluation
+      hash: md5
+      md5: 3a94ba41213f20e61a9653a7913f51e2.dir
+      size: 2044
+      nfiles: 2
+    - path: src/models
+      hash: md5
+      md5: 24571de71929c806868a9aea52298d9d.dir
+      size: 20719
+      nfiles: 11
+    - path: src/training/common.py
+      hash: md5
+      md5: c108608a3c3ad9f20f14e6cc71479506
+      size: 3729
+    - path: src/training/train.py
+      hash: md5
+      md5: 61099605dc0e730a0f4484249f6e4092
+      size: 6962
+    params:
+      configs/params.yaml:
+        fusion:
+          d_model: 256
+          meta_hidden: 128
+          dropout: 0.2
+          modality_dropout: 0.3
+          id_dropout: 0.5
+          n_heads: 4
+          lambda_contrastive: 0.1
+          lambda_unimodal: 0.3
+          temperature: 0.07
+        models:
+          bias:
+            modalities: []
+            fusion: none
+            tag: baseline-biais
+          text:
+            modalities:
+            - text
+            fusion: single
+            tag: unimodal-texte
+          image:
+            modalities:
+            - image
+            fusion: single
+            tag: unimodal-image
+          meta:
+            modalities:
+            - meta
+            fusion: single
+            tag: unimodal-meta
+          id:
+            modalities:
+            - id
+            fusion: single
+            tag: collaboratif-id
+          concat:
+            modalities:
+            - text
+            - image
+            - meta
+            - id
+            fusion: concat
+            tag: fusion-simple
+          late:
+            modalities:
+            - text
+            - image
+            - meta
+            - id
+            fusion: late
+            tag: fusion-tardive
+          gmu:
+            modalities:
+            - text
+            - image
+            - meta
+            - id
+            fusion: gmu
+            tag: fusion-retenue
+        train:
+          models:
+          - bias
+          - text
+          - image
+          - meta
+          - id
+          - concat
+          - late
+          - gmu
+          seeds:
+          - 42
+          - 43
+          - 44
+          epochs: 25
+          batch_size: 1024
+          lr: 0.001
+          lr_encoders: 0.0005
+          weight_decay: 0.0001
+          patience: 3
+          grad_clip: 1.0
+          amp: true
+          history_len: 30
+          augment_prob: 0.5
+          meta_noise: 0.05
+          max_rows:
+          num_threads: 4
+          relevance_threshold: 4.0
+          author: Fedi Berrima & Nadia Akhsay
+    outs:
+    - path: models/gmu/s44
+      hash: md5
+      md5: b85e80574f554983b66acc00e5d89518.dir
+      size: 17412588
+      nfiles: 3
+  evaluate@bias-42:
+    cmd: python -m src.training.evaluate --model bias --seed 42
+    deps:
+    - path: data/features
+      hash: md5
+      md5: 65ddfb96b0873e3e6d64852672c114ba.dir
+      size: 123660193
+      nfiles: 2
+    - path: data/processed/ratings.parquet
+      hash: md5
+      md5: b4149f1d88799cbea5853f7135d3a31d
+      size: 854650
+    - path: models/bias/s42
+      hash: md5
+      md5: 70a5c2498669f1add01e6719043702a4.dir
+      size: 578585
+      nfiles: 3
+    - path: src/evaluation
+      hash: md5
+      md5: 3a94ba41213f20e61a9653a7913f51e2.dir
+      size: 2044
+      nfiles: 2
+    - path: src/training/evaluate.py
+      hash: md5
+      md5: c14585a6b0a55101b8f03b69ccd03efe
+      size: 5291
+    params:
+      configs/params.yaml:
+        train.relevance_threshold: 4.0
+    outs:
+    - path: models/eval/bias_s42
+      hash: md5
+      md5: 76f23fc2c57e0e7f889babc9ab8ddb81.dir
+      size: 76401
+      nfiles: 2
+    - path: reports/metrics/bias_s42.json
+      hash: md5
+      md5: 9cdb3b3bebad8f4a5c32a72f9d6bab96
+      size: 975
+  evaluate@bias-43:
+    cmd: python -m src.training.evaluate --model bias --seed 43
+    deps:
+    - path: data/features
+      hash: md5
+      md5: 65ddfb96b0873e3e6d64852672c114ba.dir
+      size: 123660193
+      nfiles: 2
+    - path: data/processed/ratings.parquet
+      hash: md5
+      md5: b4149f1d88799cbea5853f7135d3a31d
+      size: 854650
+    - path: models/bias/s43
+      hash: md5
+      md5: c90a4381d2c16f5c65bc122983454c4a.dir
+      size: 577672
+      nfiles: 3
+    - path: src/evaluation
+      hash: md5
+      md5: 3a94ba41213f20e61a9653a7913f51e2.dir
+      size: 2044
+      nfiles: 2
+    - path: src/training/evaluate.py
+      hash: md5
+      md5: c14585a6b0a55101b8f03b69ccd03efe
+      size: 5291
+    params:
+      configs/params.yaml:
+        train.relevance_threshold: 4.0
+    outs:
+    - path: models/eval/bias_s43
+      hash: md5
+      md5: d8110053a7bfc48f828f4d81ba62e95f.dir
+      size: 76425
+      nfiles: 2
+    - path: reports/metrics/bias_s43.json
+      hash: md5
+      md5: d9ad3e699b437fadcd8a4407045dc291
+      size: 976
+  evaluate@bias-44:
+    cmd: python -m src.training.evaluate --model bias --seed 44
+    deps:
+    - path: data/features
+      hash: md5
+      md5: 65ddfb96b0873e3e6d64852672c114ba.dir
+      size: 123660193
+      nfiles: 2
+    - path: data/processed/ratings.parquet
+      hash: md5
+      md5: b4149f1d88799cbea5853f7135d3a31d
+      size: 854650
+    - path: models/bias/s44
+      hash: md5
+      md5: de63430dd6cb44fff9c5b0060d10f19d.dir
+      size: 576608
+      nfiles: 3
+    - path: src/evaluation
+      hash: md5
+      md5: 3a94ba41213f20e61a9653a7913f51e2.dir
+      size: 2044
+      nfiles: 2
+    - path: src/training/evaluate.py
+      hash: md5
+      md5: c14585a6b0a55101b8f03b69ccd03efe
+      size: 5291
+    params:
+      configs/params.yaml:
+        train.relevance_threshold: 4.0
+    outs:
+    - path: models/eval/bias_s44
+      hash: md5
+      md5: a80dd04fca9a1003881b6938584e24ae.dir
+      size: 76518
+      nfiles: 2
+    - path: reports/metrics/bias_s44.json
+      hash: md5
+      md5: c90354c7a7ea9c49e6f60a7c15ccd2f2
+      size: 975
+  evaluate@text-42:
+    cmd: python -m src.training.evaluate --model text --seed 42
+    deps:
+    - path: data/features
+      hash: md5
+      md5: 65ddfb96b0873e3e6d64852672c114ba.dir
+      size: 123660193
+      nfiles: 2
+    - path: data/processed/ratings.parquet
+      hash: md5
+      md5: b4149f1d88799cbea5853f7135d3a31d
+      size: 854650
+    - path: models/text/s42
+      hash: md5
+      md5: bb69be59f8b943d1e3db06979aaded1e.dir
+      size: 1736942
+      nfiles: 3
+    - path: src/evaluation
+      hash: md5
+      md5: 3a94ba41213f20e61a9653a7913f51e2.dir
+      size: 2044
+      nfiles: 2
+    - path: src/training/evaluate.py
+      hash: md5
+      md5: c14585a6b0a55101b8f03b69ccd03efe
+      size: 5291
+    params:
+      configs/params.yaml:
+        train.relevance_threshold: 4.0
+    outs:
+    - path: models/eval/text_s42
+      hash: md5
+      md5: 04c3e29c8626bc2e58fa47ae43163801.dir
+      size: 80704
+      nfiles: 2
+    - path: reports/metrics/text_s42.json
+      hash: md5
+      md5: 1cd59849de1b3c37a65feb46d466a716
+      size: 992
+  evaluate@text-43:
+    cmd: python -m src.training.evaluate --model text --seed 43
+    deps:
+    - path: data/features
+      hash: md5
+      md5: 65ddfb96b0873e3e6d64852672c114ba.dir
+      size: 123660193
+      nfiles: 2
+    - path: data/processed/ratings.parquet
+      hash: md5
+      md5: b4149f1d88799cbea5853f7135d3a31d
+      size: 854650
+    - path: models/text/s43
+      hash: md5
+      md5: bc2bbd1ffdbbdccd269f2c00db525563.dir
+      size: 1736950
+      nfiles: 3
+    - path: src/evaluation
+      hash: md5
+      md5: 3a94ba41213f20e61a9653a7913f51e2.dir
+      size: 2044
+      nfiles: 2
+    - path: src/training/evaluate.py
+      hash: md5
+      md5: c14585a6b0a55101b8f03b69ccd03efe
+      size: 5291
+    params:
+      configs/params.yaml:
+        train.relevance_threshold: 4.0
+    outs:
+    - path: models/eval/text_s43
+      hash: md5
+      md5: be97837de59e96b7ca06c3b1a8c3506f.dir
+      size: 80780
+      nfiles: 2
+    - path: reports/metrics/text_s43.json
+      hash: md5
+      md5: 21802021e099ef0927db700325b31d80
+      size: 996
+  evaluate@text-44:
+    cmd: python -m src.training.evaluate --model text --seed 44
+    deps:
+    - path: data/features
+      hash: md5
+      md5: 65ddfb96b0873e3e6d64852672c114ba.dir
+      size: 123660193
+      nfiles: 2
+    - path: data/processed/ratings.parquet
+      hash: md5
+      md5: b4149f1d88799cbea5853f7135d3a31d
+      size: 854650
+    - path: models/text/s44
+      hash: md5
+      md5: c7faeb4f3af1e7f53633b44aa6095a2c.dir
+      size: 1737135
+      nfiles: 3
+    - path: src/evaluation
+      hash: md5
+      md5: 3a94ba41213f20e61a9653a7913f51e2.dir
+      size: 2044
+      nfiles: 2
+    - path: src/training/evaluate.py
+      hash: md5
+      md5: c14585a6b0a55101b8f03b69ccd03efe
+      size: 5291
+    params:
+      configs/params.yaml:
+        train.relevance_threshold: 4.0
+    outs:
+    - path: models/eval/text_s44
+      hash: md5
+      md5: 91e27f1b76af58459409daed1dfd1532.dir
+      size: 80909
+      nfiles: 2
+    - path: reports/metrics/text_s44.json
+      hash: md5
+      md5: 828ba4f1c3659d4bc75e908611360125
+      size: 994
+  evaluate@image-42:
+    cmd: python -m src.training.evaluate --model image --seed 42
+    deps:
+    - path: data/features
+      hash: md5
+      md5: 65ddfb96b0873e3e6d64852672c114ba.dir
+      size: 123660193
+      nfiles: 2
+    - path: data/processed/ratings.parquet
+      hash: md5
+      md5: b4149f1d88799cbea5853f7135d3a31d
+      size: 854650
+    - path: models/image/s42
+      hash: md5
+      md5: 010c685f20f3a9925c8fcfa166f1cce9.dir
+      size: 3453724
+      nfiles: 3
+    - path: src/evaluation
+      hash: md5
+      md5: 3a94ba41213f20e61a9653a7913f51e2.dir
+      size: 2044
+      nfiles: 2
+    - path: src/training/evaluate.py
+      hash: md5
+      md5: c14585a6b0a55101b8f03b69ccd03efe
+      size: 5291
+    params:
+      configs/params.yaml:
+        train.relevance_threshold: 4.0
+    outs:
+    - path: models/eval/image_s42
+      hash: md5
+      md5: d0674e4ab8e9df98514177f42d570c0b.dir
+      size: 81039
+      nfiles: 2
+    - path: reports/metrics/image_s42.json
+      hash: md5
+      md5: 9ba64ce0b0847eadcfa84a36be04ecc2
+      size: 990
+  evaluate@image-43:
+    cmd: python -m src.training.evaluate --model image --seed 43
+    deps:
+    - path: data/features
+      hash: md5
+      md5: 65ddfb96b0873e3e6d64852672c114ba.dir
+      size: 123660193
+      nfiles: 2
+    - path: data/processed/ratings.parquet
+      hash: md5
+      md5: b4149f1d88799cbea5853f7135d3a31d
+      size: 854650
+    - path: models/image/s43
+      hash: md5
+      md5: e22aedfc382b87a0e4176d284a951834.dir
+      size: 3454076
+      nfiles: 3
+    - path: src/evaluation
+      hash: md5
+      md5: 3a94ba41213f20e61a9653a7913f51e2.dir
+      size: 2044
+      nfiles: 2
+    - path: src/training/evaluate.py
+      hash: md5
+      md5: c14585a6b0a55101b8f03b69ccd03efe
+      size: 5291
+    params:
+      configs/params.yaml:
+        train.relevance_threshold: 4.0
+    outs:
+    - path: models/eval/image_s43
+      hash: md5
+      md5: 36acee7eaeef4dbf7f95cb70ba10ec5d.dir
+      size: 81147
+      nfiles: 2
+    - path: reports/metrics/image_s43.json
+      hash: md5
+      md5: 8a6610aa8fba3171d76189a6669bc20f
+      size: 994
+  evaluate@image-44:
+    cmd: python -m src.training.evaluate --model image --seed 44
+    deps:
+    - path: data/features
+      hash: md5
+      md5: 65ddfb96b0873e3e6d64852672c114ba.dir
+      size: 123660193
+      nfiles: 2
+    - path: data/processed/ratings.parquet
+      hash: md5
+      md5: b4149f1d88799cbea5853f7135d3a31d
+      size: 854650
+    - path: models/image/s44
+      hash: md5
+      md5: 37e66b7adeb308e7707ce7ef2b0b5c34.dir
+      size: 3453721
+      nfiles: 3
+    - path: src/evaluation
+      hash: md5
+      md5: 3a94ba41213f20e61a9653a7913f51e2.dir
+      size: 2044
+      nfiles: 2
+    - path: src/training/evaluate.py
+      hash: md5
+      md5: c14585a6b0a55101b8f03b69ccd03efe
+      size: 5291
+    params:
+      configs/params.yaml:
+        train.relevance_threshold: 4.0
+    outs:
+    - path: models/eval/image_s44
+      hash: md5
+      md5: 87639f5ecc2b80558c254ee62c187ffe.dir
+      size: 79650
+      nfiles: 2
+    - path: reports/metrics/image_s44.json
+      hash: md5
+      md5: b9cb01d6a1ea820626883c36ee7e3827
+      size: 996
+  evaluate@meta-42:
+    cmd: python -m src.training.evaluate --model meta --seed 42
+    deps:
+    - path: data/features
+      hash: md5
+      md5: 65ddfb96b0873e3e6d64852672c114ba.dir
+      size: 123660193
+      nfiles: 2
+    - path: data/processed/ratings.parquet
+      hash: md5
+      md5: b4149f1d88799cbea5853f7135d3a31d
+      size: 854650
+    - path: models/meta/s42
+      hash: md5
+      md5: 48d24f36ba148b2681873d3534e20e11.dir
+      size: 1494335
+      nfiles: 3
+    - path: src/evaluation
+      hash: md5
+      md5: 3a94ba41213f20e61a9653a7913f51e2.dir
+      size: 2044
+      nfiles: 2
+    - path: src/training/evaluate.py
+      hash: md5
+      md5: c14585a6b0a55101b8f03b69ccd03efe
+      size: 5291
+    params:
+      configs/params.yaml:
+        train.relevance_threshold: 4.0
+    outs:
+    - path: models/eval/meta_s42
+      hash: md5
+      md5: ce6bae09944d08c57594a835c469dd7d.dir
+      size: 80188
+      nfiles: 2
+    - path: reports/metrics/meta_s42.json
+      hash: md5
+      md5: 921f99a951df27a923f1b20836cc66b3
+      size: 992
+  evaluate@meta-43:
+    cmd: python -m src.training.evaluate --model meta --seed 43
+    deps:
+    - path: data/features
+      hash: md5
+      md5: 65ddfb96b0873e3e6d64852672c114ba.dir
+      size: 123660193
+      nfiles: 2
+    - path: data/processed/ratings.parquet
+      hash: md5
+      md5: b4149f1d88799cbea5853f7135d3a31d
+      size: 854650
+    - path: models/meta/s43
+      hash: md5
+      md5: 8cbe03c1f2f7a501209195b437722439.dir
+      size: 1495050
+      nfiles: 3
+    - path: src/evaluation
+      hash: md5
+      md5: 3a94ba41213f20e61a9653a7913f51e2.dir
+      size: 2044
+      nfiles: 2
+    - path: src/training/evaluate.py
+      hash: md5
+      md5: c14585a6b0a55101b8f03b69ccd03efe
+      size: 5291
+    params:
+      configs/params.yaml:
+        train.relevance_threshold: 4.0
+    outs:
+    - path: models/eval/meta_s43
+      hash: md5
+      md5: 6ec79865dcd8dc1907484c47be3117a7.dir
+      size: 80457
+      nfiles: 2
+    - path: reports/metrics/meta_s43.json
+      hash: md5
+      md5: 53ff8f59a83405daa6e356b4541ca2cc
+      size: 992
+  evaluate@meta-44:
+    cmd: python -m src.training.evaluate --model meta --seed 44
+    deps:
+    - path: data/features
+      hash: md5
+      md5: 65ddfb96b0873e3e6d64852672c114ba.dir
+      size: 123660193
+      nfiles: 2
+    - path: data/processed/ratings.parquet
+      hash: md5
+      md5: b4149f1d88799cbea5853f7135d3a31d
+      size: 854650
+    - path: models/meta/s44
+      hash: md5
+      md5: 817085f13828ed580c864de69deefa63.dir
+      size: 1494868
+      nfiles: 3
+    - path: src/evaluation
+      hash: md5
+      md5: 3a94ba41213f20e61a9653a7913f51e2.dir
+      size: 2044
+      nfiles: 2
+    - path: src/training/evaluate.py
+      hash: md5
+      md5: c14585a6b0a55101b8f03b69ccd03efe
+      size: 5291
+    params:
+      configs/params.yaml:
+        train.relevance_threshold: 4.0
+    outs:
+    - path: models/eval/meta_s44
+      hash: md5
+      md5: 20aff35d8557a6ca5cb009269c781aa7.dir
+      size: 80104
+      nfiles: 2
+    - path: reports/metrics/meta_s44.json
+      hash: md5
+      md5: 50f3d6c566c3c2fb6a9a5c2ea2b86261
+      size: 992
+  evaluate@id-42:
+    cmd: python -m src.training.evaluate --model id --seed 42
+    deps:
+    - path: data/features
+      hash: md5
+      md5: 65ddfb96b0873e3e6d64852672c114ba.dir
+      size: 123660193
+      nfiles: 2
+    - path: data/processed/ratings.parquet
+      hash: md5
+      md5: b4149f1d88799cbea5853f7135d3a31d
+      size: 854650
+    - path: models/id/s42
+      hash: md5
+      md5: a94abedc14cbed570b1c869bb35f0876.dir
+      size: 9210778
+      nfiles: 3
+    - path: src/evaluation
+      hash: md5
+      md5: 3a94ba41213f20e61a9653a7913f51e2.dir
+      size: 2044
+      nfiles: 2
+    - path: src/training/evaluate.py
+      hash: md5
+      md5: c14585a6b0a55101b8f03b69ccd03efe
+      size: 5291
+    params:
+      configs/params.yaml:
+        train.relevance_threshold: 4.0
+    outs:
+    - path: models/eval/id_s42
+      hash: md5
+      md5: b79b7396a67b2fe803f8ad8700fd6db4.dir
+      size: 79119
+      nfiles: 2
+    - path: reports/metrics/id_s42.json
+      hash: md5
+      md5: 08d8d080367e4e84e42fd6b5b4014824
+      size: 991
+  evaluate@id-43:
+    cmd: python -m src.training.evaluate --model id --seed 43
+    deps:
+    - path: data/features
+      hash: md5
+      md5: 65ddfb96b0873e3e6d64852672c114ba.dir
+      size: 123660193
+      nfiles: 2
+    - path: data/processed/ratings.parquet
+      hash: md5
+      md5: b4149f1d88799cbea5853f7135d3a31d
+      size: 854650
+    - path: models/id/s43
+      hash: md5
+      md5: bbbf781e76ef02f4e61015de20766b6e.dir
+      size: 9211664
+      nfiles: 3
+    - path: src/evaluation
+      hash: md5
+      md5: 3a94ba41213f20e61a9653a7913f51e2.dir
+      size: 2044
+      nfiles: 2
+    - path: src/training/evaluate.py
+      hash: md5
+      md5: c14585a6b0a55101b8f03b69ccd03efe
+      size: 5291
+    params:
+      configs/params.yaml:
+        train.relevance_threshold: 4.0
+    outs:
+    - path: models/eval/id_s43
+      hash: md5
+      md5: ead3cba172cb3f22822f53acfc95b37d.dir
+      size: 79739
+      nfiles: 2
+    - path: reports/metrics/id_s43.json
+      hash: md5
+      md5: 70c0b9b502becc89e8adf5606308a503
+      size: 992
+  evaluate@id-44:
+    cmd: python -m src.training.evaluate --model id --seed 44
+    deps:
+    - path: data/features
+      hash: md5
+      md5: 65ddfb96b0873e3e6d64852672c114ba.dir
+      size: 123660193
+      nfiles: 2
+    - path: data/processed/ratings.parquet
+      hash: md5
+      md5: b4149f1d88799cbea5853f7135d3a31d
+      size: 854650
+    - path: models/id/s44
+      hash: md5
+      md5: f0807bbb92be1ab809bf4910bed08c2e.dir
+      size: 9211306
+      nfiles: 3
+    - path: src/evaluation
+      hash: md5
+      md5: 3a94ba41213f20e61a9653a7913f51e2.dir
+      size: 2044
+      nfiles: 2
+    - path: src/training/evaluate.py
+      hash: md5
+      md5: c14585a6b0a55101b8f03b69ccd03efe
+      size: 5291
+    params:
+      configs/params.yaml:
+        train.relevance_threshold: 4.0
+    outs:
+    - path: models/eval/id_s44
+      hash: md5
+      md5: 055fd2cf663812e94f3b53eb5f3a2565.dir
+      size: 76571
+      nfiles: 2
+    - path: reports/metrics/id_s44.json
+      hash: md5
+      md5: bb1dbc7cc8c6f6fd81e0434e68c0b693
+      size: 990
+  evaluate@concat-42:
+    cmd: python -m src.training.evaluate --model concat --seed 42
+    deps:
+    - path: data/features
+      hash: md5
+      md5: 65ddfb96b0873e3e6d64852672c114ba.dir
+      size: 123660193
+      nfiles: 2
+    - path: data/processed/ratings.parquet
+      hash: md5
+      md5: b4149f1d88799cbea5853f7135d3a31d
+      size: 854650
+    - path: models/concat/s42
+      hash: md5
+      md5: 6be6905527a837e25c60516dcbfd3ec6.dir
+      size: 13209098
+      nfiles: 3
+    - path: src/evaluation
+      hash: md5
+      md5: 3a94ba41213f20e61a9653a7913f51e2.dir
+      size: 2044
+      nfiles: 2
+    - path: src/training/evaluate.py
+      hash: md5
+      md5: c14585a6b0a55101b8f03b69ccd03efe
+      size: 5291
+    params:
+      configs/params.yaml:
+        train.relevance_threshold: 4.0
+    outs:
+    - path: models/eval/concat_s42
+      hash: md5
+      md5: 13240ffd6653418b64014d8188436593.dir
+      size: 80444
+      nfiles: 2
+    - path: reports/metrics/concat_s42.json
+      hash: md5
+      md5: b7bd3b0210023453b0254f7f6cf2d12f
+      size: 3655
+  evaluate@concat-43:
+    cmd: python -m src.training.evaluate --model concat --seed 43
+    deps:
+    - path: data/features
+      hash: md5
+      md5: 65ddfb96b0873e3e6d64852672c114ba.dir
+      size: 123660193
+      nfiles: 2
+    - path: data/processed/ratings.parquet
+      hash: md5
+      md5: b4149f1d88799cbea5853f7135d3a31d
+      size: 854650
+    - path: models/concat/s43
+      hash: md5
+      md5: 51d009ca5cacc59d8ef93e550ad67136.dir
+      size: 13208894
+      nfiles: 3
+    - path: src/evaluation
+      hash: md5
+      md5: 3a94ba41213f20e61a9653a7913f51e2.dir
+      size: 2044
+      nfiles: 2
+    - path: src/training/evaluate.py
+      hash: md5
+      md5: c14585a6b0a55101b8f03b69ccd03efe
+      size: 5291
+    params:
+      configs/params.yaml:
+        train.relevance_threshold: 4.0
+    outs:
+    - path: models/eval/concat_s43
+      hash: md5
+      md5: 4d737afb27a8dc270e48190a5d900b92.dir
+      size: 80068
+      nfiles: 2
+    - path: reports/metrics/concat_s43.json
+      hash: md5
+      md5: e06ebb81f81b564c8930a6b03e59cda6
+      size: 3660
+  evaluate@concat-44:
+    cmd: python -m src.training.evaluate --model concat --seed 44
+    deps:
+    - path: data/features
+      hash: md5
+      md5: 65ddfb96b0873e3e6d64852672c114ba.dir
+      size: 123660193
+      nfiles: 2
+    - path: data/processed/ratings.parquet
+      hash: md5
+      md5: b4149f1d88799cbea5853f7135d3a31d
+      size: 854650
+    - path: models/concat/s44
+      hash: md5
+      md5: 1be1821d3afb78a58ff0ce32ec675299.dir
+      size: 13208277
+      nfiles: 3
+    - path: src/evaluation
+      hash: md5
+      md5: 3a94ba41213f20e61a9653a7913f51e2.dir
+      size: 2044
+      nfiles: 2
+    - path: src/training/evaluate.py
+      hash: md5
+      md5: c14585a6b0a55101b8f03b69ccd03efe
+      size: 5291
+    params:
+      configs/params.yaml:
+        train.relevance_threshold: 4.0
+    outs:
+    - path: models/eval/concat_s44
+      hash: md5
+      md5: 8038d5ca618078e3acee096db01a02ea.dir
+      size: 79067
+      nfiles: 2
+    - path: reports/metrics/concat_s44.json
+      hash: md5
+      md5: d16916d3787f90afb28a2a3a6ffcfe89
+      size: 3655
+  evaluate@late-42:
+    cmd: python -m src.training.evaluate --model late --seed 42
+    deps:
+    - path: data/features
+      hash: md5
+      md5: 65ddfb96b0873e3e6d64852672c114ba.dir
+      size: 123660193
+      nfiles: 2
+    - path: data/processed/ratings.parquet
+      hash: md5
+      md5: b4149f1d88799cbea5853f7135d3a31d
+      size: 854650
+    - path: models/late/s42
+      hash: md5
+      md5: b9c5714f30097e35fdea0eb8c4219a99.dir
+      size: 11892700
+      nfiles: 3
+    - path: src/evaluation
+      hash: md5
+      md5: 3a94ba41213f20e61a9653a7913f51e2.dir
+      size: 2044
+      nfiles: 2
+    - path: src/training/evaluate.py
+      hash: md5
+      md5: c14585a6b0a55101b8f03b69ccd03efe
+      size: 5291
+    params:
+      configs/params.yaml:
+        train.relevance_threshold: 4.0
+    outs:
+    - path: models/eval/late_s42
+      hash: md5
+      md5: 1de4743750a8f49ae8927eec5e0768c8.dir
+      size: 79915
+      nfiles: 2
+    - path: reports/metrics/late_s42.json
+      hash: md5
+      md5: 0304c98a82373222a6cd9811904522dc
+      size: 3662
+  evaluate@late-43:
+    cmd: python -m src.training.evaluate --model late --seed 43
+    deps:
+    - path: data/features
+      hash: md5
+      md5: 65ddfb96b0873e3e6d64852672c114ba.dir
+      size: 123660193
+      nfiles: 2
+    - path: data/processed/ratings.parquet
+      hash: md5
+      md5: b4149f1d88799cbea5853f7135d3a31d
+      size: 854650
+    - path: models/late/s43
+      hash: md5
+      md5: 19573f066d437cf5c4d58af0f06dd082.dir
+      size: 11893109
+      nfiles: 3
+    - path: src/evaluation
+      hash: md5
+      md5: 3a94ba41213f20e61a9653a7913f51e2.dir
+      size: 2044
+      nfiles: 2
+    - path: src/training/evaluate.py
+      hash: md5
+      md5: c14585a6b0a55101b8f03b69ccd03efe
+      size: 5291
+    params:
+      configs/params.yaml:
+        train.relevance_threshold: 4.0
+    outs:
+    - path: models/eval/late_s43
+      hash: md5
+      md5: fa2d2a63ebb6ba32ff64e92efefa02c4.dir
+      size: 79944
+      nfiles: 2
+    - path: reports/metrics/late_s43.json
+      hash: md5
+      md5: 7bfbc1132a83dcdb3e9deff53ef89410
+      size: 3654
+  evaluate@late-44:
+    cmd: python -m src.training.evaluate --model late --seed 44
+    deps:
+    - path: data/features
+      hash: md5
+      md5: 65ddfb96b0873e3e6d64852672c114ba.dir
+      size: 123660193
+      nfiles: 2
+    - path: data/processed/ratings.parquet
+      hash: md5
+      md5: b4149f1d88799cbea5853f7135d3a31d
+      size: 854650
+    - path: models/late/s44
+      hash: md5
+      md5: c82b756429764a0a0db4025a430bcf22.dir
+      size: 11892893
+      nfiles: 3
+    - path: src/evaluation
+      hash: md5
+      md5: 3a94ba41213f20e61a9653a7913f51e2.dir
+      size: 2044
+      nfiles: 2
+    - path: src/training/evaluate.py
+      hash: md5
+      md5: c14585a6b0a55101b8f03b69ccd03efe
+      size: 5291
+    params:
+      configs/params.yaml:
+        train.relevance_threshold: 4.0
+    outs:
+    - path: models/eval/late_s44
+      hash: md5
+      md5: 87335cadc8111633e62edca119fbd9ed.dir
+      size: 79930
+      nfiles: 2
+    - path: reports/metrics/late_s44.json
+      hash: md5
+      md5: 4a94bdaf0dd47c803cf76caabdeeb22b
+      size: 3653
+  evaluate@gmu-42:
+    cmd: python -m src.training.evaluate --model gmu --seed 42
+    deps:
+    - path: data/features
+      hash: md5
+      md5: 65ddfb96b0873e3e6d64852672c114ba.dir
+      size: 123660193
+      nfiles: 2
+    - path: data/processed/ratings.parquet
+      hash: md5
+      md5: b4149f1d88799cbea5853f7135d3a31d
+      size: 854650
+    - path: models/gmu/s42
+      hash: md5
+      md5: 83a660489e1760d6379f9eb7aadc2539.dir
+      size: 17411755
+      nfiles: 3
+    - path: src/evaluation
+      hash: md5
+      md5: 3a94ba41213f20e61a9653a7913f51e2.dir
+      size: 2044
+      nfiles: 2
+    - path: src/training/evaluate.py
+      hash: md5
+      md5: c14585a6b0a55101b8f03b69ccd03efe
+      size: 5291
+    params:
+      configs/params.yaml:
+        train.relevance_threshold: 4.0
+    outs:
+    - path: models/eval/gmu_s42
+      hash: md5
+      md5: 7bbd07cb4ca20c87ea40f4006f51334a.dir
+      size: 79865
+      nfiles: 2
+    - path: reports/metrics/gmu_s42.json
+      hash: md5
+      md5: 6a215896ec81ee35f67b305202fd5023
+      size: 3642
+  evaluate@gmu-43:
+    cmd: python -m src.training.evaluate --model gmu --seed 43
+    deps:
+    - path: data/features
+      hash: md5
+      md5: 65ddfb96b0873e3e6d64852672c114ba.dir
+      size: 123660193
+      nfiles: 2
+    - path: data/processed/ratings.parquet
+      hash: md5
+      md5: b4149f1d88799cbea5853f7135d3a31d
+      size: 854650
+    - path: models/gmu/s43
+      hash: md5
+      md5: ab2a8d3b87a58c4080c8bef8e7165c24.dir
+      size: 17412164
+      nfiles: 3
+    - path: src/evaluation
+      hash: md5
+      md5: 3a94ba41213f20e61a9653a7913f51e2.dir
+      size: 2044
+      nfiles: 2
+    - path: src/training/evaluate.py
+      hash: md5
+      md5: c14585a6b0a55101b8f03b69ccd03efe
+      size: 5291
+    params:
+      configs/params.yaml:
+        train.relevance_threshold: 4.0
+    outs:
+    - path: models/eval/gmu_s43
+      hash: md5
+      md5: ba2e0488461ffadface5543e55438577.dir
+      size: 81070
+      nfiles: 2
+    - path: reports/metrics/gmu_s43.json
+      hash: md5
+      md5: bd6e4e77b9f662758d2b785771e70798
+      size: 3650
+  evaluate@gmu-44:
+    cmd: python -m src.training.evaluate --model gmu --seed 44
+    deps:
+    - path: data/features
+      hash: md5
+      md5: 65ddfb96b0873e3e6d64852672c114ba.dir
+      size: 123660193
+      nfiles: 2
+    - path: data/processed/ratings.parquet
+      hash: md5
+      md5: b4149f1d88799cbea5853f7135d3a31d
+      size: 854650
+    - path: models/gmu/s44
+      hash: md5
+      md5: b85e80574f554983b66acc00e5d89518.dir
+      size: 17412588
+      nfiles: 3
+    - path: src/evaluation
+      hash: md5
+      md5: 3a94ba41213f20e61a9653a7913f51e2.dir
+      size: 2044
+      nfiles: 2
+    - path: src/training/evaluate.py
+      hash: md5
+      md5: c14585a6b0a55101b8f03b69ccd03efe
+      size: 5291
+    params:
+      configs/params.yaml:
+        train.relevance_threshold: 4.0
+    outs:
+    - path: models/eval/gmu_s44
+      hash: md5
+      md5: dc5cf55d1882fa54d799fa621f1ce6b2.dir
+      size: 80349
+      nfiles: 2
+    - path: reports/metrics/gmu_s44.json
+      hash: md5
+      md5: 50bfbcba766ef6e0570c8d3e329aec05
+      size: 3658
+  compare:
+    cmd: python -m src.training.compare
+    deps:
+    - path: models/eval
+      hash: md5
+      md5: a247506cf1dfc77ed894053884b42111.dir
+      size: 1910403
+      nfiles: 48
+    - path: reports/metrics
+      hash: md5
+      md5: 629bafdaef453bf502115aa315c4c613.dir
+      size: 47726
+      nfiles: 24
+    - path: src/training/compare.py
+      hash: md5
+      md5: 4d5c15b8b6cfe672a6cb18f7e5f011df
+      size: 11692
+    params:
+      configs/params.yaml:
+        train.models:
+        - bias
+        - text
+        - image
+        - meta
+        - id
+        - concat
+        - late
+        - gmu
+        train.seeds:
+        - 42
+        - 43
+        - 44
+    outs:
+    - path: reports/metrics.json
+      hash: md5
+      md5: f217a8a801f822d89d15e79877e63381
+      size: 1389
+    - path: reports/plots/learning_curves.csv
+      hash: md5
+      md5: ee780658dc0e203f3f3351a555b1ab7d
+      size: 10003
+    - path: reports/plots/learning_curves.png
+      hash: md5
+      md5: 8ae0185e90b75f92eda49db837d942c4
+      size: 93673
+    - path: reports/plots/results_rmse.png
+      hash: md5
+      md5: 947dab7b30c469a1338fcae5f308a177
+      size: 34120
+    - path: reports/results.json
+      hash: md5
+      md5: 777189ecbd74570e619d4bedc97fabf2
+      size: 20536
+    - path: reports/results.md
+      hash: md5
+      md5: ee9f0d6b2572253ee6448e1c7fc73402
+      size: 3728

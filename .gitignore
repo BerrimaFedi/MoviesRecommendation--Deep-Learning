@@ -1,13 +1,13 @@
 # Données : versionnées par DVC (dvc.lock + remote), jamais par Git
-data/
-data_sample/
-reports_sample/
-models_sample/
+/data/
+/data_sample/
+/reports_sample/
+/models_sample/
 *.zip
 *.tar.gz
 
 # Journaux d'exécution, suivi d'expériences, modèles
-logs/
+/logs/
 mlruns/
 mlruns.db
 mlartifacts/

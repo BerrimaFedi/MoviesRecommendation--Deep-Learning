@@ -8,12 +8,12 @@
 
 # Journaux d'exécution, suivi d'expériences, modèles
 /logs/
-mlruns/
+/mlruns/
 mlruns.db
-mlartifacts/
+/mlartifacts/
 .venv313/
 .venvgpu/
-models/
+/models/
 reports/drift_adhoc.json
 
 # Environnement virtuel et caches Python

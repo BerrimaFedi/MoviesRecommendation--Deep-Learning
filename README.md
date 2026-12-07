@@ -188,7 +188,7 @@ dvc repro                                   # extract_features → train → eva
 dvc repro compare                           # idem, seulement jusqu'au tableau comparatif
 python -m src.training.run_matrix --workers 3   # option : la matrice train/evaluate en parallèle, puis dvc commit
 python -m src.training.train --model gmu --seed 42   # un seul entraînement (hors DVC)
-mlflow ui --backend-store-uri sqlite:///mlruns.db     # comparer les exécutions : http://127.0.0.1:5000
+python -m mlflow ui --backend-store-uri sqlite:///mlruns.db   # comparer les exécutions : http://127.0.0.1:5000
 ```
 
 - **Données** : `src/data/dataset.py` — `MultimodalRatingDataset` (modalités, masque de présence, note, historique
@@ -201,9 +201,12 @@ mlflow ui --backend-store-uri sqlite:///mlruns.db     # comparer les exécutions
   une seule fois ; MLflow : configuration, commit, empreinte de `dvc.lock`, courbes, métriques, modèle, graphiques.
 - **Résultats** : `reports/results.md` (tableau, significativité, masquage d'une modalité), `reports/metrics.json`
   (métriques DVC, `dvc metrics show`), `reports/plots/` ; rapport : `rapport_tache4.pdf`.
-- **Python 3.13** recommandé (comme la CI et Docker). Sous Windows avec Smart App Control, certaines roues binaires
-  récentes peuvent être bloquées au premier chargement ; si `sqlalchemy` est bloqué, définir
-  `DISABLE_SQLALCHEMY_CEXT_RUNTIME=1` (version pure Python, sans effet sur les résultats).
+- **Python 3.13** recommandé (comme la CI et Docker).
+- **Windows avec Smart App Control** : certains exécutables et bibliothèques compilées peuvent être bloqués
+  (« An Application Control policy has blocked this file »). Contournements sans effet sur les résultats :
+  appeler les outils via Python (`python -m dvc repro`, `python -m mlflow ui ...`) au lieu de `dvc.exe` /
+  `mlflow.exe`, et installer SQLAlchemy en Python pur :
+  `set DISABLE_SQLALCHEMY_CEXT=1` puis `pip install --force-reinstall --no-deps --no-binary sqlalchemy sqlalchemy==2.1.10`.
 
 ## 9. Fusion multimodale (Partie B de la Tâche 3)
 

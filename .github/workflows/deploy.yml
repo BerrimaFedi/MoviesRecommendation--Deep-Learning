@@ -39,7 +39,7 @@ jobs:
           python -m src.pipeline --params configs/params.ci.yaml
           python -m src.serving.make_bundle --params configs/params.ci.yaml --model gmu --seed 42 --out build/bundle
 
-      - name: Libérer de l'espace disque (PyTorch est installé deux fois : tests + image)
+      - name: Libérer de l'espace disque (PyTorch installé deux fois, tests et image)
         run: |
           df -h /
           pip cache purge || true

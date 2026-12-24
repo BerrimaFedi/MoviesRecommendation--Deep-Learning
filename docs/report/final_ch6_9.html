@@ -87,7 +87,18 @@
   <p>Les entrées sont validées par Pydantic (année entre 1900 et 2030, durée positive, genres connus, taille et format de
   l'image) ; une entrée invalide renvoie 422. Sept tests d'API (<code>tests/test_api.py</code>) couvrent les cas
   nominaux, les modalités manquantes et les erreurs de validation. L'interface Streamlit (<code>src/ui/app.py</code>)
-  permet de prédire, d'expliquer et de classer des films pour un utilisateur.</p>
+  n'utilise que ces points d'accès. Elle a quatre onglets :</p>
+  <ul>
+    <li><strong>Prédire une note</strong> : note en étoiles, confiance, modalités utilisées, poids de la fusion et
+    explication par les valeurs de Shapley.</li>
+    <li><strong>Top recommandations</strong> : classement d'un échantillon du catalogue pour l'utilisateur choisi, avec
+    filtre par genres, ce qui correspond à l'usage réel d'un système de recommandation.</li>
+    <li><strong>Nouveau film</strong> (démarrage à froid) : on décrit un film qui n'a aucune note. L'onglet montre
+    l'explication (mots du synopsis surlignés selon leur effet), l'effet du retrait d'une modalité sur la note et la
+    confiance, et la note prédite pour un panel d'utilisateurs (« qui aimera ce film ? »).</li>
+    <li><strong>Le modèle</strong> : architecture, chaîne MLOps, version servie, performances et limites.</li>
+  </ul>
+  <p>Aucun compte n'est demandé : l'utilisateur est choisi par son identifiant MovieLens, ou laissé anonyme.</p>
   {{LOADTEST_TABLE}}
   <!--F_LOAD-->
 
@@ -95,7 +106,7 @@
   <p>L'image de l'API (<code>docker/Dockerfile.api</code>) est construite en plusieurs étapes. L'étape de construction
   installe les dépendances (PyTorch CPU) et télécharge les poids de Sentence-BERT et de ResNet-50 ; l'image finale ne
   contient ni compilateur ni cache, s'exécute avec un utilisateur <code>app</code> sans privilèges et déclare un
-  <code>HEALTHCHECK</code>. <code>docker-compose.yml</code> lance sept services :</p>
+  <code>HEALTHCHECK</code>. <code>docker-compose.yml</code> lance six services :</p>
   <div class="diagram-box" style="text-align:center">
     <span class="box">mlflow<br><small>registre :5000</small></span> →
     <span class="box">api<br><small>FastAPI :8000</small></span> →

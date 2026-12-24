@@ -99,7 +99,7 @@ def build() -> Path:
              f"<li>Meilleure RMSE validation (0,857), meilleure à froid et la plus robuste à 50 % d'absences</li><li>Quantification int8 testée</li>"
              f"<li>Enregistré dans le registre MLflow : <code>movies-recommender@champion</code></li></ul>"),
         ("", f"<h2>Service en production</h2><div class='kpis'><div class='kpi'><b>{p95}</b><span>p95 /predict (catalogue)</span></div>"
-             f"<div class='kpi'><b>{rps}</b><span>débit (4 clients)</span></div><div class='kpi'><b>7</b><span>services Compose</span></div>"
+             f"<div class='kpi'><b>{rps}</b><span>débit (4 clients)</span></div><div class='kpi'><b>6</b><span>services Compose</span></div>"
              f"<div class='kpi'><b>TorchScript</b><span>export testé</span></div></div><ul><li>FastAPI : /predict, /explain, /feedback, "
              f"/health, /model-info, /metrics</li><li>Modèle chargé depuis l'alias <code>champion</code>, jamais copié à la main</li>"
              f"<li>Images multi-étapes non-root ; CI/CD GitHub Actions → GHCR</li><li>Interface Streamlit</li></ul>"),

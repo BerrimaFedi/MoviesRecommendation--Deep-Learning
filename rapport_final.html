@@ -837,7 +837,18 @@ données). C'est ce que charge l'API de la Tâche 6.</p>
   <p>Les entrées sont validées par Pydantic (année entre 1900 et 2030, durée positive, genres connus, taille et format de
   l'image) ; une entrée invalide renvoie 422. Sept tests d'API (<code>tests/test_api.py</code>) couvrent les cas
   nominaux, les modalités manquantes et les erreurs de validation. L'interface Streamlit (<code>src/ui/app.py</code>)
-  permet de prédire, d'expliquer et de classer des films pour un utilisateur.</p>
+  n'utilise que ces points d'accès. Elle a quatre onglets :</p>
+  <ul>
+    <li><strong>Prédire une note</strong> : note en étoiles, confiance, modalités utilisées, poids de la fusion et
+    explication par les valeurs de Shapley.</li>
+    <li><strong>Top recommandations</strong> : classement d'un échantillon du catalogue pour l'utilisateur choisi, avec
+    filtre par genres, ce qui correspond à l'usage réel d'un système de recommandation.</li>
+    <li><strong>Nouveau film</strong> (démarrage à froid) : on décrit un film qui n'a aucune note. L'onglet montre
+    l'explication (mots du synopsis surlignés selon leur effet), l'effet du retrait d'une modalité sur la note et la
+    confiance, et la note prédite pour un panel d'utilisateurs (« qui aimera ce film ? »).</li>
+    <li><strong>Le modèle</strong> : architecture, chaîne MLOps, version servie, performances et limites.</li>
+  </ul>
+  <p>Aucun compte n'est demandé : l'utilisateur est choisi par son identifiant MovieLens, ou laissé anonyme.</p>
   <table><tr><th>Scénario (POST /predict, CPU)</th><th>Requêtes</th><th>Concurrence</th><th>p50 (ms)</th><th>p95 (ms)</th><th>p99 (ms)</th><th>Débit (req/s)</th><th>Erreurs</th></tr><tr><td>Film du catalogue</td><td class='num'>400</td><td>4</td><td>24</td><td>31</td><td>37</td><td>161.8</td><td>0</td></tr><tr><td>Nouveau film, méta seules</td><td class='num'>400</td><td>4</td><td>120</td><td>132</td><td>139</td><td>33.0</td><td>0</td></tr><tr><td>Nouveau film, synopsis (encodage SBERT)</td><td class='num'>400</td><td>4</td><td>196</td><td>218</td><td>561</td><td>19.2</td><td>0</td></tr></table>
   <p><strong>Lecture.</strong> Pour un film du catalogue, toutes les représentations sont déjà dans le bundle : le
 service répond en 24 ms (p50) et 31 ms (p95), à 162 requêtes par seconde avec 4 clients, sur CPU, sans erreur. Pour un
@@ -851,7 +862,7 @@ Le réseau de fusion ne coûte qu'environ 1,4 ms (§ 6.6) : pour aller plus vite
   <p>L'image de l'API (<code>docker/Dockerfile.api</code>) est construite en plusieurs étapes. L'étape de construction
   installe les dépendances (PyTorch CPU) et télécharge les poids de Sentence-BERT et de ResNet-50 ; l'image finale ne
   contient ni compilateur ni cache, s'exécute avec un utilisateur <code>app</code> sans privilèges et déclare un
-  <code>HEALTHCHECK</code>. <code>docker-compose.yml</code> lance sept services :</p>
+  <code>HEALTHCHECK</code>. <code>docker-compose.yml</code> lance six services :</p>
   <div class="diagram-box" style="text-align:center">
     <span class="box">mlflow<br><small>registre :5000</small></span> →
     <span class="box">api<br><small>FastAPI :8000</small></span> →
@@ -1010,7 +1021,7 @@ robustesse, explicabilité évaluée, sélection selon des critères explicites.
 RMSE 0,861 sur les films froids, contre 0,869 pour les métadonnées seules, 0,896 pour le texte seul et 0,987 pour le
 filtrage collaboratif seul.</li>
 <li><strong>Industrialisation</strong> (T6) : export TorchScript testé, API FastAPI chargée depuis le registre, interface
-Streamlit, sept services Docker Compose, CI/CD vers GHCR, surveillance Prometheus/Grafana par modalité, boucle champion /
+Streamlit, six services Docker Compose, CI/CD vers GHCR, surveillance Prometheus/Grafana par modalité, boucle champion /
 challenger avec retour arrière.</li>
 </ul>
 <p>Le contenu des films (surtout les métadonnées et le synopsis) apporte un gain clair sur les films jamais notés, ce
@@ -1039,15 +1050,9 @@ qui était l'objectif. Il apporte peu sur les films déjà bien connus du filtra
     <li>Ajouter la diversité et la nouveauté aux critères pour limiter la bulle de filtre.</li>
   </ul>
 
-  <h3>9.4 Répartition du travail</h3>
-  <table>
-    <tr><th style="width:24%">Volet</th><th>Fedi Berrima</th><th>Nadia Akhsay</th></tr>
-    <tr><td>Données (T1–T2)</td><td>Collecte TMDB, pipeline DVC</td><td>Analyse exploratoire, fiche de données</td></tr>
-    <tr><td>Modèles (T3–T4)</td><td>Architecture de fusion, entraînement</td><td>Baselines, état de l'art, analyse des résultats</td></tr>
-    <tr><td>Évaluation (T5)</td><td>Optuna, robustesse, sélection</td><td>Protocole statistique, ablations, explicabilité</td></tr>
-    <tr><td>Déploiement (T6)</td><td>API, Docker, CI/CD</td><td>Surveillance, IA responsable, interface, rapports</td></tr>
-  </table>
-  <p class="note">Les deux membres ont relu l'ensemble du code et des rapports.</p>
+  <h3>9.4 Organisation du binôme</h3>
+  <p>Nous avons mené le projet ensemble, de la collecte des données au déploiement : chaque étape a été conçue,
+  discutée et relue à deux, et nous avons travaillé dans le même dépôt Git, avec une branche et une revue par tâche.</p>
 
   <div class="page-break"></div>
 

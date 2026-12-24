@@ -480,11 +480,12 @@ stages:
       hash: md5
       md5: 9a9b6babc6a47b77d48b00f7b8d08214
       size: 46444
-    - path: src/features
+      isexec: true
+    - path: src/features/extract.py
       hash: md5
-      md5: a35e7b94cf31d6ed9e27f95da37fa1ea.dir
-      size: 10211
-      nfiles: 2
+      md5: b5bda70ff18d4443c0389e4506043acd
+      size: 10209
+      isexec: true
     params:
       configs/params.yaml:
         features:
@@ -4753,3 +4754,59 @@ stages:
       hash: md5
       md5: ee9f0d6b2572253ee6448e1c7fc73402
       size: 3728
+  features_light:
+    cmd: python -m src.features.extract --set features.backend=light --set 
+      paths.features=data/features_light
+    deps:
+    - path: data/processed
+      hash: md5
+      md5: 8a313b0d441fac132569384a4237448e.dir
+      size: 5000689
+      nfiles: 3
+    - path: src/features/extract.py
+      hash: md5
+      md5: b5bda70ff18d4443c0389e4506043acd
+      size: 10209
+      isexec: true
+    outs:
+    - path: data/features_light
+      hash: md5
+      md5: d8e1d5dbfad4f00c0796de8b235604c4.dir
+      size: 29825912
+      nfiles: 2
+  corrupt_features:
+    cmd: python -m src.features.corrupt
+    deps:
+    - path: data/processed
+      hash: md5
+      md5: 8a313b0d441fac132569384a4237448e.dir
+      size: 5000689
+      nfiles: 3
+    - path: data/raw/posters
+      hash: md5
+      md5: 4e1dd323b18ca9fe6326595a646561a3.dir
+      size: 500549070
+      nfiles: 9647
+    - path: src/features/corrupt.py
+      hash: md5
+      md5: 8ed41c9fa3978963a24578e087b59b8f
+      size: 7081
+      isexec: true
+    params:
+      configs/params.yaml:
+        features:
+          backend: pretrained
+          text_dim: 384
+          image_thumb: 16
+          batch_size: 64
+          pretrained:
+            image_model: resnet50
+            text_model: sentence-transformers/all-MiniLM-L6-v2
+          augment:
+            word_dropout: 0.15
+    outs:
+    - path: data/features_corrupted
+      hash: md5
+      md5: f75362cfb089443d4a6083666e972fb8.dir
+      size: 316337633
+      nfiles: 2

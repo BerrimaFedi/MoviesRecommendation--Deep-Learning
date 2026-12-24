@@ -218,7 +218,7 @@ stages:
   extract_features:
     cmd: python -m src.features.extract
     deps:
-      - src/features
+      - src/features/extract.py
       - ${paths.processed}
       - ${paths.raw_posters}
       - ${paths.interim}/external
@@ -257,9 +257,115 @@ stages:
       - ${paths.reports}/data_card.md:
           cache: false
 
+  # ---------------------------------------------------------------- Tâche 5 : évaluation approfondie
+  features_light:                   # représentations non pré-entraînées (ablation « encodeurs »)
+    cmd: python -m src.features.extract --set features.backend=light --set paths.features=${ablation.light_features}
+    deps:
+      - src/features/extract.py
+      - ${paths.processed}
+    outs:
+      - ${ablation.light_features}
+
+  corrupt_features:
+    cmd: python -m src.features.corrupt
+    deps:
+      - src/features/corrupt.py
+      - ${paths.processed}
+      - ${paths.raw_posters}
+    params:
+      - configs/params.yaml:
+          - features
+    outs:
+      - ${paths.features}_corrupted
+
+  ablation:
+    cmd: python -m src.evaluation.ablation
+    deps:
+      - src/evaluation/ablation.py
+      - src/models
+      - ${paths.features}
+      - ${ablation.light_features}
+      - configs/tuned
+    params:
+      - configs/params.yaml:
+          - final
+          - ablation
+    outs:
+      - ${paths.reports}/ablation.json:
+          cache: false
+      - ${paths.reports}/plots/ablation.png:
+          cache: false
+
+  robustness:
+    cmd: python -m src.evaluation.robustness
+    deps:
+      - src/evaluation/robustness.py
+      - ${paths.models}
+      - ${paths.features}_corrupted
+    params:
+      - configs/params.yaml:
+          - final
+    outs:
+      - ${paths.reports}/robustness.json:
+          cache: false
+      - ${paths.reports}/plots/robust_corruptions.png:
+          cache: false
+
+  explain:
+    cmd: python -m src.explain.explain
+    deps:
+      - src/explain
+      - ${paths.models}
+      - ${paths.features}
+    params:
+      - configs/params.yaml:
+          - final
+    outs:
+      - ${paths.reports}/explain:
+          cache: false
+
+  select:
+    cmd: python -m src.evaluation.select
+    deps:
+      - src/evaluation/select.py
+      - ${paths.models}
+      - ${paths.reports}/results.json
+    params:
+      - configs/params.yaml:
+          - selection
+          - final
+    outs:
+      - ${paths.reports}/selection.json:
+          cache: false
+      - docs/model_card.md:
+          cache: false
+
   # ---------------------------------------------------------------- 9. Tâche 4 : entraînement et évaluation
   # Matrice modèle × graine (params.yaml : train.models, train.seeds) : un entraînement par combinaison,
   # ré-exécuté seulement si son code, ses données ou sa configuration changent. MLflow trace chaque run.
+  # ---------------------------------------------------------------- Tâche 5 : optimisation (avant l'entraînement)
+  optimize:
+    matrix:
+      model: ${tuning.models}
+    cmd: python -m src.tuning.optimize --model ${item.model}
+    deps:
+      - src/tuning
+      - src/training/train.py
+      - src/models
+      - src/data
+      - ${paths.features}
+      - ${paths.processed}/ratings.parquet
+    params:
+      - configs/params.yaml:
+          - tuning
+          - fusion
+          - models
+    outs:
+      - configs/tuned/${item.model}.yaml:
+          cache: false
+      - ${paths.reports}/tuning/${item.model}.json:
+          cache: false
+
   train:
     matrix:
       model: ${train.models}
@@ -273,6 +379,7 @@ stages:
       - src/evaluation
       - ${paths.features}
       - ${paths.processed}/ratings.parquet
+      - configs/tuned
     params:
       - configs/params.yaml:
           - train

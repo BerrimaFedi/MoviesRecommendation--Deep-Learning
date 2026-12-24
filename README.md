@@ -11,7 +11,9 @@ Recommander des films, y compris des films **jamais notés** (démarrage à froi
 | 1 | Sources, algorithmes, stratégie de collecte | `Rapport_Tache1.md`, `rapport_tache1.*` |
 | 2 | Collecte et préparation des modalités | `src/ingestion`, `src/preprocessing` |
 | 3 | Pipeline DataOps automatisé + étude de la fusion | `dvc.yaml`, `src/`, `tests/`, `docs/Rapport_Tache3.pdf`, `rapport_tache3.pdf` |
-| **4** | **Implémentation et entraînement des modèles multimodaux** | `src/data`, `src/models`, `src/training`, `reports/results.md`, `rapport_tache4.pdf` |
+| 4 | Implémentation et entraînement des modèles multimodaux | `src/data`, `src/models`, `src/training`, `rapport_tache4.pdf` |
+| 5 | Évaluation approfondie, optimisation, explicabilité | `src/tuning`, `src/evaluation`, `src/explain`, `docs/model_card.md`, `rapport_tache5.pdf` |
+| **6** | **Déploiement, surveillance, réentraînement, soutenance** | `src/serving`, `src/api`, `src/ui`, `src/monitoring`, `docker-compose.yml`, `rapport_final.pdf` |
 
 > Ce produit utilise l'API TMDB mais n'est ni approuvé ni certifié par TMDB.
 > (*This product uses the TMDB API but is not endorsed or certified by TMDB.*)
@@ -208,7 +210,51 @@ python -m mlflow ui --backend-store-uri sqlite:///mlruns.db   # comparer les ex�
   `mlflow.exe`, et installer SQLAlchemy en Python pur :
   `set DISABLE_SQLALCHEMY_CEXT=1` puis `pip install --force-reinstall --no-deps --no-binary sqlalchemy sqlalchemy==2.1.10`.
 
-## 9. Fusion multimodale (Partie B de la Tâche 3)
+## 9. Évaluation approfondie (Tâche 5)
+
+Environnement d'entraînement conteneurisé (GPU via WSL2 / Linux), indépendant des politiques de la machine hôte :
+
+```bash
+docker build -f docker/Dockerfile.gpu -t movies-gpu .
+docker/run.sh python -m dvc repro                       # tout le pipeline, y compris la Tâche 5
+docker/run.sh python -m src.training.run_matrix --step optimize --workers 3   # Optuna en parallèle (option)
+```
+
+| Étape DVC | Rôle | Sortie |
+|---|---|---|
+| `optimize` (matrice) | Optuna TPE + élagage, 12 essais / variante, validation seule | `configs/tuned/*.yaml`, `reports/tuning/*.json` |
+| `train` / `evaluate` / `compare` | 8 variantes optimisées × 5 graines ; IC 95 %, Wilcoxon (graines, utilisateurs) | `reports/results.{md,json}` |
+| `ablation` | un composant retiré à la fois, 3 graines | `reports/ablation.json` |
+| `corrupt_features` + `robustness` | absences 0–100 %, corruptions image / texte / tabulaire, incohérences, sous-groupes | `reports/robustness.json` |
+| `explain` | Shapley exact par modalité, EMAP, permutation, occlusion de mots, Grad-CAM, fidélité, sanity checks | `reports/explain/` |
+| `select` | critères explicites (RMSE, robustesse, latence, taille), quantification int8, registre MLflow | `reports/selection.json`, `docs/model_card.md` |
+
+## 10. Déploiement et surveillance (Tâche 6)
+
+```bash
+docker compose up --build                 # API :8000/docs · UI :8501 · MLflow :5000 · Prometheus :9090 · Grafana :3000
+python -m src.monitoring.loadtest --api http://localhost:8000          # latence p50/p95, débit
+python -m src.monitoring.simulate --api http://localhost:8000          # flux avec dérive progressive (affiches sombres)
+docker compose exec monitor python -m src.monitoring.drift_monitor --once   # rapport de dérive
+docker/run.sh python -m src.monitoring.retrain --prepare && docker/run.sh python -m src.monitoring.retrain
+```
+
+- **Modèle servi** : chargé depuis le registre MLflow (`models:/movies-recommender@champion`), bundle pyfunc contenant le
+  modèle exporté en TorchScript (test de non-régression), le catalogue, les profils et la référence de dérive.
+- **API** (`src/api/app.py`) : `POST /predict` (modalités facultatives, validation Pydantic, confiance, version),
+  `POST /explain` (Shapley par modalité, mots influents), `POST /feedback`, `GET /health`, `/model-info`, `/movies`,
+  `/metrics` (Prometheus). Journal de production pseudonymisé, sans affiche ni texte brut.
+- **Surveillance** (`src/monitoring/drift_monitor.py`) : dérive des représentations (MMD + permutation), du tabulaire
+  (PSI, KS), des absences, des prédictions, performance réelle (vraies notes) ; alertes Prometheus (`monitoring/alerts.yml`)
+  et tableau de bord Grafana (`monitoring/grafana/`).
+- **Réentraînement** (`src/monitoring/retrain.py`) : alerte persistante → nouvelles données → challenger → comparaison
+  au champion sur un jeu de référence → promotion dans le registre si les critères sont remplis.
+- **CI/CD** (`.github/workflows/deploy.yml`) : tests → image → test de l'image (`/health`, `/predict`) → ghcr.io →
+  release de déploiement sur étiquette `v*`.
+- **IA responsable** : `docs/ia_responsable.md` (risques, biais, données personnelles : loi organique n° 2004-63, RGPD) ;
+  architecture : `docs/architecture.md`.
+
+## 11. Fusion multimodale (Partie B de la Tâche 3)
 
 Approche retenue : **fusion intermédiaire par unité à porte (GMU) masquée à quatre voies** (texte, image, méta, et
 identifiant collaboratif traité comme une modalité absente pour les films froids), sur des encodeurs pré-entraînés
@@ -217,7 +263,7 @@ alignement contrastif texte ↔ image. Justification, équations et protocole : 
 
 Implémentation : `src/models/` (voir §8) ; tests : `tests/test_models.py`.
 
-## 10. Commandes utiles
+## 12. Commandes utiles
 
 | But | Commande |
 |---|---|
@@ -230,7 +276,7 @@ Implémentation : `src/models/` (voir §8) ; tests : `tests/test_models.py`.
 | Tests / lint | `pytest -q` · `ruff check src tests` |
 | Conteneur | `docker build -t movies-pipeline . && docker run --rm movies-pipeline` |
 
-## 11. Conditions d'utilisation des données
+## 13. Conditions d'utilisation des données
 
 Les conditions d'API de TMDB réservent l'usage commercial à un accord écrit, et l'entraînement d'un modèle de ML sur
 du contenu TMDB peut être assimilé à un usage commercial : **à valider avec l'encadrant** avant l'entraînement.

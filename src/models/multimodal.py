@@ -46,6 +46,7 @@ class ModelConfig:
     lambda_unimodal: float = 0.3
     lambda_contrastive: float = 0.1
     temperature: float = 0.07
+    user_history: bool = True          # ablation : profil d'historique de l'utilisateur
     tag: str = ""
     extra: dict[str, Any] = field(default_factory=dict)
 
@@ -57,7 +58,8 @@ class ModelConfig:
                    n_items=n_items, n_users=n_users, global_mean=global_mean, d_model=fp["d_model"],
                    meta_hidden=fp["meta_hidden"], dropout=fp["dropout"], modality_dropout=fp["modality_dropout"],
                    id_dropout=fp["id_dropout"], n_heads=fp["n_heads"], lambda_unimodal=fp["lambda_unimodal"],
-                   lambda_contrastive=fp["lambda_contrastive"], temperature=fp["temperature"], tag=spec.get("tag", ""))
+                   lambda_contrastive=fp["lambda_contrastive"], temperature=fp["temperature"],
+                   user_history=bool(fp.get("user_history", True)), tag=spec.get("tag", ""))
 
 
 def info_nce(a: Tensor, b: Tensor, temperature: float) -> Tensor:
@@ -83,7 +85,7 @@ class MultimodalRecommender(nn.Module):
             self.item_bias_emb = nn.Embedding(cfg.n_items, 1)
             nn.init.zeros_(self.item_bias_emb.weight)
         self.head = RatingHead(d, cfg.global_mean)
-        self.user = UserEncoder(cfg.n_users, d, cfg.global_mean, use_history=M > 0)
+        self.user = UserEncoder(cfg.n_users, d, cfg.global_mean, use_history=M > 0 and cfg.user_history)
 
     # ------------------------------------------------------------------ représentations des films
     def project(self, feats: dict[str, Tensor]) -> Tensor:

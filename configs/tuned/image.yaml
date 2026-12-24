@@ -1,0 +1,10 @@
+# Meilleurs hyperparamètres Optuna pour « image » (val RMSE 0.8744, essai 11).
+# Généré par src/tuning/optimize.py — ne pas éditer à la main.
+overrides:
+  fusion.d_model: 64
+  fusion.dropout: 0.40378870351829843
+  train.batch_size: 2048
+  train.lr: 0.00043225915238732015
+  train.lr_encoders: 0.0006021207324352255
+  train.weight_decay: 1.4418961473459677e-06
+val_rmse: 0.8744279146194458

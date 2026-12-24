@@ -1,0 +1,15 @@
+{
+  "stage": "corrupt_features",
+  "status": "ok",
+  "error": null,
+  "started_at": "2026-12-23T23:44:27+00:00",
+  "duration_s": 1406.439,
+  "git_commit": "504cb26",
+  "params_hash": "6cabffee7b70",
+  "python": "3.13.18",
+  "ingestion_mode": "remote",
+  "metrics": {
+    "items": 4479,
+    "variants": 18
+  }
+}

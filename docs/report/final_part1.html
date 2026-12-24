@@ -1,0 +1,463 @@
+  <!-- ======================================================================== 1 -->
+  <h2><span class="badge">1</span> Introduction : problème, enjeux et intérêt de la multimodalité</h2>
+
+  <h3>1.1 Le problème</h3>
+  <p>Un système de recommandation de films doit estimer, pour un utilisateur donné, la note qu'il attribuerait à un
+  film qu'il n'a pas encore vu, puis classer les films selon cette estimation. Les approches classiques de
+  <strong>filtrage collaboratif</strong> (factorisation de matrice, SVD) n'utilisent que la matrice des notes : un film
+  est décrit par les utilisateurs qui l'ont noté. Elles échouent par construction sur un film qui vient de sortir et
+  n'a encore reçu <strong>aucune note</strong> : c'est le problème du <strong>démarrage à froid</strong> (<em>cold
+  start</em>). Or, sur notre jeu de données, ce problème n'est pas marginal : la médiane est de <strong>3 notes par
+  film</strong> et <strong>66,4 %</strong> des films ont au plus 5 notes. La matrice utilisateurs × films n'est remplie
+  qu'à <strong>1,70 %</strong>.</p>
+
+  <h3>1.2 L'idée : décrire le film par son contenu</h3>
+  <p>Un film possède un contenu observable avant même d'être noté. Nous en exploitons trois <strong>modalités</strong>
+  hétérogènes :</p>
+  <table>
+    <tr><th style="width:18%">Modalité</th><th style="width:32%">Donnée</th><th>Ce qu'elle apporte</th></tr>
+    <tr><td><strong>Image</strong></td><td>affiche officielle (JPEG, 342 px de large)</td><td>ambiance visuelle, palette, style graphique, époque du marketing</td></tr>
+    <tr><td><strong>Texte</strong></td><td>synopsis anglais (médiane 43 mots)</td><td>thèmes, intrigue, univers du récit</td></tr>
+    <tr><td><strong>Tabulaire</strong></td><td>genres, langue, année, durée</td><td>informations structurées, fortement liées aux goûts</td></tr>
+  </table>
+  <p>À ces trois modalités de contenu s'ajoute, pour les films déjà notés, une quatrième information de nature
+  collaborative : l'<strong>identifiant</strong> du film, dont la représentation est apprise à partir des notes. Le
+  cœur du projet est la <strong>fusion</strong> de ces sources : comment les combiner pour qu'un film déjà noté profite
+  de l'information collaborative, et qu'un film nouveau puisse être recommandé grâce à son seul contenu ?</p>
+
+  <h3>1.3 Question de recherche et enjeux</h3>
+  <div class="note-box">
+    <strong>Question centrale :</strong> une fusion multimodale (affiche, synopsis, métadonnées, identifiant) prédit-elle
+    mieux les notes qu'un modèle à une seule source, en particulier pour des films <strong>jamais vus</strong> à
+    l'entraînement ? Quel mécanisme de fusion est le plus adapté à nos données réelles ?
+  </div>
+  <p>Au-delà de la performance, le projet vise un système <strong>complet et industrialisable</strong> : collecte
+  reproductible, pipeline de données testé (DataOps), entraînement tracé (MLOps), évaluation statistiquement rigoureuse,
+  explicabilité, service d'inférence surveillé et boucle de réentraînement. Les enjeux sont aussi éthiques : les goûts
+  cinématographiques sont des données comportementales qui peuvent révéler des caractéristiques sensibles (chapitre 8).</p>
+
+  <h3>1.4 Organisation du projet et du rapport</h3>
+  <p>Le projet s'est déroulé en six tâches successives, chacune s'appuyant sur le dépôt et le pipeline des
+  précédentes. Ce rapport ne les juxtapose pas : il présente le système final, dans l'ordre logique des données vers la
+  production.</p>
+  <table>
+    <tr><th style="width:8%">Tâche</th><th style="width:34%">Contenu</th><th>Chapitre(s)</th></tr>
+    <tr><td>T1</td><td>Sources de données et stratégie</td><td>1, 2</td></tr>
+    <tr><td>T2</td><td>Collecte et préparation par modalité</td><td>2</td></tr>
+    <tr><td>T3</td><td>Pipeline DataOps, étude de la fusion</td><td>3, 4</td></tr>
+    <tr><td>T4</td><td>Implémentation et entraînement</td><td>5</td></tr>
+    <tr><td>T5</td><td>Évaluation approfondie, optimisation, explicabilité</td><td>6</td></tr>
+    <tr><td>T6</td><td>Déploiement, surveillance, réentraînement</td><td>3, 7, 8</td></tr>
+  </table>
+  <p>Le chapitre 9 dresse le bilan critique et la répartition du travail ; les annexes contiennent la fiche modèle, la
+  fiche de données, le guide de reproduction et les références.</p>
+
+  <div class="page-break"></div>
+
+  <!-- ======================================================================== 2 -->
+  <h2><span class="badge">2</span> Données : sources, collecte, préparation</h2>
+
+  <h3>2.1 Sources et conditions d'utilisation</h3>
+  <table>
+    <tr><th style="width:18%">Source</th><th style="width:30%">Contenu utilisé</th><th>Rôle et conditions</th></tr>
+    <tr><td><strong>MovieLens</strong> <code>ml-latest-small</code> (GroupLens)</td><td>100 836 notes de 0,5 à 5 étoiles, 610 utilisateurs, 9 742 films, fichier <code>links.csv</code> (identifiants IMDb et TMDB)</td><td>Source de référence des préférences, notes de 1996 à 2018. Usage de recherche, <strong>redistribution interdite</strong>, citation requise (Harper &amp; Konstan, 2015).</td></tr>
+    <tr><td><strong>API TMDB</strong></td><td>synopsis (<code>en-US</code>), affiches w342, durée, langue originale, genres</td><td>Enrichit chaque film MovieLens de son contenu. Conditions : attribution obligatoire, cache limité à 6 mois, usage commercial soumis à accord — l'entraînement d'un modèle peut y être assimilé : le projet reste strictement académique.</td></tr>
+    <tr><td><strong>Kaggle</strong> « The Movies Dataset »</td><td>synopsis, durée, chemin d'affiche</td><td>Source de <strong>secours</strong> uniquement : c'est un instantané TMDB de juillet 2017 dont les notes viennent de MovieLens ; ce n'est donc pas une source indépendante.</td></tr>
+  </table>
+  <p class="pm"><em>This product uses the TMDB API but is not endorsed or certified by TMDB.</em></p>
+
+  <h3>2.2 Collecte reprenable</h3>
+  <p>La collecte (<code>src/ingestion/</code>) est conçue pour être relancée sans risque :</p>
+  <ul>
+    <li><strong>MovieLens</strong> : téléchargement de l'archive, vérification de l'empreinte MD5 quand GroupLens la publie,
+    extraction ; l'empreinte est conservée pour la traçabilité.</li>
+    <li><strong>TMDB</strong> : un appel <code>GET /movie/{id}</code> par film, en parallèle (<code>aiohttp</code>), avec une
+    limitation de débit (20 requêtes/s, sous le plafond de l'API), des reprises avec attente exponentielle sur les
+    erreurs 429 et 5xx, et un cache JSONL reprenable : une ligne par film, une seconde exécution ne refait que ce qui
+    manque. Le cache expire après <strong>180 jours</strong>, conformément aux conditions de TMDB. Si le cache est
+    complet, l'étape n'émet aucun appel réseau et n'exige aucun identifiant (ré-exécution hors ligne).</li>
+    <li><strong>Affiches</strong> : téléchargement en w342, validation par Pillow (image décodable, convertie en JPEG
+    RGB, côté ≥ 16 px), empreinte SHA-1, manifeste reprenable. Une image corrompue n'est jamais conservée.</li>
+  </ul>
+  <p>Résultat : <strong>9 620 films trouvés dans TMDB</strong> (113 identifiants inconnus de TMDB, 8 films sans
+  identifiant TMDB dans <code>links.csv</code>), <strong>9 543 films retrouvés dans Kaggle</strong>. La validation de la
+  Tâche 3 a révélé un défaut de la Tâche 2 : le secours Kaggle demandait les affiches des 45 000 films Kaggle au lieu
+  des seuls films du catalogue. Il a été corrigé, et les <strong>4 761 affiches hors catalogue (270,7 Mo)</strong>
+  ont été supprimées.</p>
+
+  <h3>2.3 Préparation par modalité</h3>
+  <p>Chaque modalité est préparée par une étape indépendante du pipeline (chapitre 3) :</p>
+  <table>
+    <tr><th style="width:18%">Étape</th><th>Traitement</th></tr>
+    <tr><td><code>preprocess_catalog</code></td><td>genres MovieLens projetés sur un vocabulaire canonique de 20 genres (<em>Children</em> → <em>Family</em>, <em>Sci-Fi</em> → <em>Science Fiction</em> ; IMAX devient un indicateur, ce n'est pas un genre), année extraite du titre, identifiant IMDb normalisé.</td></tr>
+    <tr><td><code>preprocess_text</code></td><td>normalisation Unicode NFC, suppression des caractères de contrôle et des espaces de largeur nulle, troncature à 5 000 caractères ; un synopsis de moins de 20 caractères est considéré absent ; secours Kaggle.</td></tr>
+    <tr><td><code>preprocess_images</code></td><td>seules les affiches valides (fichier présent, JPEG RGB décodable) sont retenues ; empreinte conservée.</td></tr>
+    <tr><td><code>preprocess_meta</code></td><td>langue ISO 639-1 (cn → zh, xx → und), durée 0 traitée comme inconnue, popularité et votes TMDB conservés mais <strong>exclus du modèle</strong> (instantanés actuels, postérieurs aux notes : fuite temporelle).</td></tr>
+    <tr><td><code>preprocess_ratings</code></td><td>doublons (utilisateur, film) supprimés, notes hors domaine rejetées.</td></tr>
+    <tr><td><code>align</code></td><td>jointure movie_id ↔ tmdb_id ; union des genres MovieLens et TMDB ; <strong>aucun film supprimé faute de modalité</strong> : les absences sont marquées (<code>has_overview</code>, <code>has_poster</code>, <code>has_meta</code>, <code>modality_mask</code>).</td></tr>
+  </table>
+  <p>Les représentations utilisées par les modèles sont calculées une fois par l'étape <code>extract_features</code> :
+  <strong>ResNet-50</strong> pré-entraîné sur ImageNet (2 048 valeurs par affiche), <strong>Sentence-BERT
+  all-MiniLM-L6-v2</strong> (384 valeurs par synopsis) et un vecteur tabulaire de 42 valeurs (20 genres, 17 catégories
+  de langue, année et durée standardisées sur les seuls films d'entraînement avec indicateurs d'absence, IMAX). Une vue
+  augmentée par film (affiche retournée et recadrée, synopsis privé de 15 % de ses mots) est mise en cache pour les
+  augmentations d'entraînement.</p>
+
+  <h3>2.4 Qualité et caractéristiques mesurées</h3>
+  <table>
+    <tr><th>Indicateur</th><th>Valeur</th><th>Indicateur</th><th>Valeur</th></tr>
+    <tr><td>Films / notes / utilisateurs</td><td>9 742 / 100 836 / 610</td><td>Densité de la matrice</td><td>1,70 %</td></tr>
+    <tr><td>Synopsis exploitable</td><td>99,5 %</td><td>Affiche valide</td><td>99,0 %</td></tr>
+    <tr><td>Métadonnées</td><td>99,5 %</td><td>Les trois modalités</td><td>99,0 % (9 646 films)</td></tr>
+    <tr><td>Synopsis : médiane / p95 / max</td><td>43 / 87 / 176 mots</td><td>Affiches de 342 px de large</td><td>99,8 %, ratio h/l 1,50 ± 0,015</td></tr>
+    <tr><td>Notes : moyenne</td><td>3,50 (pas de 0,5)</td><td>Notes par utilisateur (médiane)</td><td>70,5</td></tr>
+    <tr><td>Langue anglaise</td><td>84,8 % des films</td><td>Accord des genres MovieLens / TMDB</td><td>Jaccard moyen 0,71</td></tr>
+  </table>
+  <p>Deux portes de qualité bloquantes valident ces données à chaque exécution : <strong>45 contrôles</strong> sur les
+  sources brutes et <strong>168 contrôles</strong> sur les tables finales, tous réussis sur la version courante
+  (détails au chapitre 3). La <strong>fiche de données</strong> (<code>reports/data_card.md</code>, régénérée à chaque
+  exécution, annexe B) documente sources, licences, composition, prétraitements et biais connus : population de 610
+  utilisateurs volontaires non représentatifs, longue traîne de popularité, catalogue majoritairement anglophone,
+  affiches reflétant le marketing d'une époque.</p>
+
+  <h3>2.5 Découpage figé, sans fuite</h3>
+  <p>Le découpage reproduit les conditions réelles. D'abord, <strong>5 % des films</strong> éligibles (au moins 5 notes
+  et un contenu), soit <strong>182 films et 4 526 notes</strong>, sont retirés de l'entraînement : c'est l'ensemble
+  <code>cold_item_test</code>, qui mesure le démarrage à froid strict. Les autres notes sont ensuite découpées
+  <strong>chronologiquement</strong> : 80 % les plus anciennes en entraînement (jusqu'au 22/03/2016), 10 % en validation
+  (jusqu'au 21/06/2017), 10 % en test. Tailles : 77 048 / 9 631 / 9 631 / 4 526 notes. Deux mesures en découlent et
+  orientent toute la modélisation : <strong>15,7 %</strong> des notes de validation et de test portent sur un film absent
+  de l'entraînement, et seulement <strong>9,4 %</strong> viennent d'un utilisateur vu à l'entraînement.</p>
+  <p>Ce découpage est <strong>figé</strong> dans <code>configs/split_spec.json</code> (bornes, liste des films froids,
+  sources couvertes), versionné par Git : de nouvelles données ne déplacent pas les ensembles d'évaluation, ce qui garde
+  les métriques comparables dans le temps.</p>
+
+  <h3>2.6 Données apportées par un tiers</h3>
+  <p>Un dossier versionné <code>inbox/</code> accepte des films (<code>movies.csv</code> + affiches) et des notes
+  (<code>ratings.csv</code>) déposés par un tiers. L'étape <code>ingest_external</code> est une porte de qualité dédiée
+  (encodage, identifiants sans collision, film connu, note dans le domaine, affiche décodable) ; les données valides
+  suivent ensuite le même chemin que les autres, avec une provenance <code>source = external</code>. Les notes externes
+  vont dans un segment <code>new</code>, ni appris ni évalué tant que le découpage n'est pas re-gelé — c'est aussi le
+  point d'entrée naturel des nouvelles données de la boucle de réentraînement (chapitre 7).</p>
+
+  <div class="page-break"></div>
+
+  <!-- ======================================================================== 3 -->
+  <h2><span class="badge">3</span> Architecture DataOps / MLOps du système complet</h2>
+
+  <p>Le système est organisé comme une chaîne automatisée, de la collecte au service, refermée par une boucle de
+  surveillance et de réentraînement. La figure suivante en donne la vue d'ensemble.</p>
+
+  <div class="diagram-box">
+    <svg viewBox="0 0 760 330" xmlns="http://www.w3.org/2000/svg" style="font-family: inherit;">
+      <defs><marker id="fa" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#64748b"/></marker></defs>
+      <!-- colonne 1 : collecte -->
+      <rect x="8" y="10" width="130" height="200" rx="6" fill="#f1f5f9" stroke="#cbd5e1" stroke-dasharray="2 2"/>
+      <text x="73" y="27" text-anchor="middle" font-size="8.5" font-weight="700" fill="#475569">1. COLLECTE (T1–T2)</text>
+      <rect x="18" y="38" width="110" height="26" rx="4" fill="#eff6ff" stroke="#2563eb"/><text x="73" y="55" text-anchor="middle" font-size="7.5" font-weight="700" fill="#1e40af">MovieLens</text>
+      <rect x="18" y="70" width="110" height="26" rx="4" fill="#ecfdf5" stroke="#059669"/><text x="73" y="87" text-anchor="middle" font-size="7.5" font-weight="700" fill="#065f46">API TMDB + affiches</text>
+      <rect x="18" y="102" width="110" height="26" rx="4" fill="#fffbeb" stroke="#d97706"/><text x="73" y="119" text-anchor="middle" font-size="7.5" font-weight="700" fill="#92400e">Kaggle (secours)</text>
+      <rect x="18" y="134" width="110" height="26" rx="4" fill="#fdf2f8" stroke="#db2777"/><text x="73" y="151" text-anchor="middle" font-size="7.5" font-weight="700" fill="#9d174d">inbox/ (tiers)</text>
+      <text x="73" y="180" text-anchor="middle" font-size="6.5" fill="#64748b">collecte reprenable,</text>
+      <text x="73" y="190" text-anchor="middle" font-size="6.5" fill="#64748b">cache TMDB 180 j</text>
+      <!-- colonne 2 : dataops -->
+      <rect x="152" y="10" width="160" height="200" rx="6" fill="#f8fafc" stroke="#cbd5e1"/>
+      <text x="232" y="27" text-anchor="middle" font-size="8.5" font-weight="700" fill="#1e293b">2. DATAOPS (T3) — DVC</text>
+      <rect x="162" y="38" width="140" height="22" rx="4" fill="#fef2f2" stroke="#dc2626"/><text x="232" y="53" text-anchor="middle" font-size="7.5" fill="#b91c1c">validate_raw (45 contrôles)</text>
+      <rect x="162" y="66" width="140" height="22" rx="4" fill="#fff" stroke="#94a3b8"/><text x="232" y="81" text-anchor="middle" font-size="7.5" fill="#0f172a">preprocess_* par modalité</text>
+      <rect x="162" y="94" width="140" height="22" rx="4" fill="#fff" stroke="#94a3b8"/><text x="232" y="109" text-anchor="middle" font-size="7.5" fill="#0f172a">align · split figé</text>
+      <rect x="162" y="122" width="140" height="22" rx="4" fill="#fef2f2" stroke="#dc2626"/><text x="232" y="137" text-anchor="middle" font-size="7.5" fill="#b91c1c">validate_processed (168)</text>
+      <rect x="162" y="150" width="140" height="22" rx="4" fill="#ecfdf5" stroke="#059669"/><text x="232" y="165" text-anchor="middle" font-size="7.5" fill="#047857">extract_features (ResNet, MiniLM)</text>
+      <text x="232" y="192" text-anchor="middle" font-size="6.5" fill="#64748b">rapport HTML, data card, dérive</text>
+      <!-- colonne 3 : modélisation -->
+      <rect x="326" y="10" width="160" height="200" rx="6" fill="#f8fafc" stroke="#cbd5e1"/>
+      <text x="406" y="27" text-anchor="middle" font-size="8.5" font-weight="700" fill="#1e293b">3. MODÉLISATION (T4–T5)</text>
+      <rect x="336" y="38" width="140" height="22" rx="4" fill="#fff" stroke="#94a3b8"/><text x="406" y="53" text-anchor="middle" font-size="7.5" fill="#0f172a">optimize (Optuna)</text>
+      <rect x="336" y="66" width="140" height="22" rx="4" fill="#fff" stroke="#94a3b8"/><text x="406" y="81" text-anchor="middle" font-size="7.5" fill="#0f172a">train × evaluate (matrice)</text>
+      <rect x="336" y="94" width="140" height="22" rx="4" fill="#fff" stroke="#94a3b8"/><text x="406" y="109" text-anchor="middle" font-size="7.5" fill="#0f172a">compare · ablation</text>
+      <rect x="336" y="122" width="140" height="22" rx="4" fill="#fff" stroke="#94a3b8"/><text x="406" y="137" text-anchor="middle" font-size="7.5" fill="#0f172a">robustness · explain</text>
+      <rect x="336" y="150" width="140" height="22" rx="4" fill="#eff6ff" stroke="#2563eb"/><text x="406" y="165" text-anchor="middle" font-size="7.5" font-weight="700" fill="#1d4ed8">select</text>
+      <rect x="350" y="180" width="112" height="22" rx="11" fill="#fffbeb" stroke="#d97706"/><text x="406" y="195" text-anchor="middle" font-size="7.5" fill="#92400e">MLflow tracking</text>
+      <!-- colonne 4 : service -->
+      <rect x="500" y="10" width="252" height="200" rx="6" fill="#f1f5f9" stroke="#cbd5e1" stroke-dasharray="2 2"/>
+      <text x="626" y="27" text-anchor="middle" font-size="8.5" font-weight="700" fill="#475569">4. SERVICE (T6) — docker compose</text>
+      <rect x="512" y="40" width="104" height="34" rx="5" fill="#1e3a8a"/><text x="564" y="55" text-anchor="middle" font-size="7.5" font-weight="700" fill="#fff">Registre MLflow</text><text x="564" y="67" text-anchor="middle" font-size="6.5" fill="#bfdbfe">alias « champion »</text>
+      <rect x="636" y="40" width="106" height="34" rx="5" fill="#eff6ff" stroke="#2563eb"/><text x="689" y="55" text-anchor="middle" font-size="7.5" font-weight="700" fill="#1e40af">API FastAPI</text><text x="689" y="67" text-anchor="middle" font-size="6.5" fill="#2563eb">/predict /explain /metrics</text>
+      <rect x="636" y="86" width="106" height="24" rx="5" fill="#fdf2f8" stroke="#db2777"/><text x="689" y="101" text-anchor="middle" font-size="7.5" fill="#9d174d">Streamlit (démo)</text>
+      <rect x="512" y="86" width="104" height="24" rx="5" fill="#fff" stroke="#94a3b8"/><text x="564" y="101" text-anchor="middle" font-size="7.5" fill="#0f172a">journal pseudonymisé</text>
+      <rect x="512" y="122" width="104" height="34" rx="5" fill="#ecfdf5" stroke="#059669"/><text x="564" y="137" text-anchor="middle" font-size="7.5" font-weight="700" fill="#065f46">drift_monitor</text><text x="564" y="149" text-anchor="middle" font-size="6.5" fill="#059669">MMD, PSI, KS, RMSE</text>
+      <rect x="636" y="122" width="106" height="34" rx="5" fill="#fffbeb" stroke="#d97706"/><text x="689" y="137" text-anchor="middle" font-size="7.5" font-weight="700" fill="#92400e">Prometheus</text><text x="689" y="149" text-anchor="middle" font-size="6.5" fill="#d97706">+ Grafana, alertes</text>
+      <rect x="560" y="170" width="140" height="28" rx="5" fill="#fef2f2" stroke="#dc2626"/><text x="630" y="183" text-anchor="middle" font-size="7.5" font-weight="700" fill="#b91c1c">retrain.py</text><text x="630" y="194" text-anchor="middle" font-size="6.5" fill="#b91c1c">challenger vs champion</text>
+      <!-- flèches -->
+      <g stroke="#64748b" stroke-width="1.3" fill="none" marker-end="url(#fa)">
+        <path d="M138,110 L152,110"/><path d="M312,110 L326,110"/><path d="M476,161 C492,161 495,57 512,57"/>
+        <path d="M616,57 L636,57"/><path d="M689,86 L689,74"/><path d="M636,98 L616,98"/><path d="M564,110 L564,122"/>
+        <path d="M616,139 L636,139"/><path d="M564,156 L590,170"/>
+        <path d="M560,190 C520,240 300,250 232,172"/><path d="M700,184 C745,184 745,80 742,74"/>
+      </g>
+      <text x="400" y="242" text-anchor="middle" font-size="7" fill="#b91c1c">nouvelles données → pipeline DVC</text>
+      <text x="745" y="128" text-anchor="end" font-size="6.5" fill="#b91c1c" transform="rotate(-90 745 128)">promotion</text>
+      <!-- CI -->
+      <rect x="8" y="270" width="744" height="50" rx="6" fill="#f8fafc" stroke="#cbd5e1"/>
+      <text x="380" y="287" text-anchor="middle" font-size="8.5" font-weight="700" fill="#1e293b">INTÉGRATION ET DÉPLOIEMENT CONTINUS — GitHub Actions</text>
+      <text x="380" y="303" text-anchor="middle" font-size="7.5" fill="#334155">ci.yml : lint, tests, dvc repro sur échantillon synthétique · docker.yml : image du pipeline · deploy.yml : tests → image → /health, /predict → ghcr.io → release</text>
+      <text x="380" y="314" text-anchor="middle" font-size="6.5" fill="#64748b">chaque run MLflow porte le commit Git et l'empreinte de dvc.lock (version des données)</text>
+    </svg>
+  </div>
+
+  <h3>3.1 Le pipeline DVC : une commande, des étapes indépendantes</h3>
+  <p>Le pipeline est déclaré dans <code>dvc.yaml</code> ; <strong><code>dvc repro</code></strong> le reconstruit des
+  sources jusqu'au modèle sélectionné. Chaque étape est un module Python <code>python -m src.&lt;paquet&gt;.&lt;module&gt;</code>
+  aux entrées et sorties explicites ; tous les chemins, seuils et graines viennent de <code>configs/params.yaml</code>
+  (un test vérifie qu'aucun chemin de données n'est codé en dur). DVC compare les empreintes du code, des données et des
+  paramètres déclarés à celles de <code>dvc.lock</code> et ne relance que les étapes périmées : modifier un paramètre
+  du texte ne relance que l'étape texte et son aval.</p>
+  <table>
+    <tr><th style="width:16%">Famille</th><th>Étapes</th></tr>
+    <tr><td>Ingestion</td><td><code>ingest_movielens</code>, <code>ingest_kaggle</code>, <code>ingest_tmdb</code>, <code>ingest_posters</code>, <code>ingest_external</code> (sorties déclarées <em>persist</em> : le cache reprenable n'est jamais effacé)</td></tr>
+    <tr><td>Données</td><td><code>validate_raw</code> → <code>preprocess_catalog / text / images / meta / ratings</code> → <code>align</code> → <code>split</code> → <code>validate_processed</code> → <code>extract_features</code> → <code>report</code></td></tr>
+    <tr><td>Modélisation (T4–T5)</td><td><code>optimize</code> (matrice sur les variantes) → <code>train</code> et <code>evaluate</code> (matrice variantes × graines) → <code>compare</code> ; <code>features_light</code>, <code>corrupt_features</code>, <code>ablation</code>, <code>robustness</code>, <code>explain</code>, <code>select</code></td></tr>
+  </table>
+  <p>Les <strong>matrices DVC</strong> déclarent une étape par combinaison (par exemple 8 variantes × 5 graines) :
+  chacune n'est relancée que si son code, ses données ou sa configuration changent. Un lanceur parallèle
+  (<code>src/training/run_matrix.py</code>) exécute exactement les mêmes commandes sur plusieurs processus, avec un nombre
+  de fils fixé par entraînement (résultats identiques), puis enregistre les sorties dans <code>dvc.lock</code>
+  (<code>dvc commit</code>). Les données, points de contrôle et représentations sont versionnés par DVC (remote partagé),
+  jamais par Git.</p>
+
+  <h3>3.2 Portes de qualité</h3>
+  <p>Trois portes <strong>bloquantes</strong> arrêtent le pipeline au premier défaut critique (code de sortie 1) :
+  <code>validate_raw</code> (45 contrôles), <code>ingest_external</code> (données de l'inbox) et
+  <code>validate_processed</code> (168 contrôles). Les familles couvertes : schéma et types par modalité (UTF-8 strict et
+  forme NFC du texte, JPEG décodable et largeur 342 px des affiches, codes de langue ISO), taux de valeurs manquantes,
+  doublons, valeurs aberrantes, cohérence inter-modalités (un film « avec affiche » a bien un fichier, chaque note
+  référence un film connu), synchronisation temporelle (sortie du film antérieure à la première note) et absence de
+  fuite (films froids absents de l'entraînement, ordre chronologique train &lt; val &lt; test). Une commande de
+  démonstration (<code>python -m src.validation.demo_fail</code>) injecte des défauts dans une copie des données et
+  montre l'arrêt contrôlé.</p>
+
+  <h3>3.3 Observabilité et traçabilité</h3>
+  <p>Chaque étape écrit un journal JSON structuré (<code>logs/pipeline.jsonl</code>) et une fiche
+  <code>reports/stages/&lt;étape&gt;.json</code> (statut, durée, commit Git, empreinte des paramètres, volumes, taux de
+  rejet). L'étape <code>report</code> produit un rapport HTML autonome faisant office de tableau de bord, la fiche de
+  données et un profil des distributions avec un indice de dérive (PSI) entre versions. Côté modèles, chaque
+  entraînement est un run <strong>MLflow</strong> (configuration complète, commit Git, état du dépôt, <strong>empreinte
+  SHA-256 de <code>dvc.lock</code></strong> = version des données, courbes par époque, métriques de test, artefacts,
+  étiquettes de type de modèle et d'auteur).</p>
+
+  <h3>3.4 Environnements conteneurisés</h3>
+  <table>
+    <tr><th style="width:22%">Image</th><th>Rôle et conception</th></tr>
+    <tr><td><code>docker/Dockerfile.gpu</code></td><td>Entraînement et évaluation sur GPU (Python 3.13, PyTorch CUDA, dépendances figées). Introduite parce que la politique <em>Windows Application Control</em> du poste de développement s'est mise à bloquer des bibliothèques compilées (PyTorch, pyarrow, SQLAlchemy) après une mise à jour du système : dans un conteneur Linux, ce blocage n'existe plus et l'environnement devient identique sur toute machine.</td></tr>
+    <tr><td><code>docker/Dockerfile.api</code></td><td>Service d'inférence et moniteur de dérive : construction <strong>multi-étapes</strong> (dépendances et encodeurs figés téléchargés à la construction, puis image d'exécution minimale), PyTorch CPU, utilisateur <strong>non root</strong>, contrôle de santé.</td></tr>
+    <tr><td><code>docker/Dockerfile.ui</code></td><td>Interface Streamlit légère qui appelle l'API.</td></tr>
+  </table>
+  <p>Le fichier <code>docker-compose.yml</code> orchestre six services : <strong>mlflow</strong> (serveur de suivi et
+  registre), <strong>api</strong>, <strong>monitor</strong> (dérive), <strong>ui</strong>, <strong>prometheus</strong> et
+  <strong>grafana</strong> ; le service charge le modèle depuis le registre (alias <code>champion</code>), jamais depuis
+  un fichier copié à la main (chapitre 7).</p>
+
+  <h3>3.5 Intégration et déploiement continus</h3>
+  <table>
+    <tr><th style="width:18%">Workflow</th><th>Contenu</th></tr>
+    <tr><td><code>ci.yml</code></td><td>À chaque push : installation figée, <code>ruff</code>, tests unitaires et tests de données, puis <code>dvc repro</code> complet sur un échantillon synthétique (y compris un entraînement de fumée des variantes) ; vérification que la démonstration d'échec et une inbox défectueuse sont rejetées.</td></tr>
+    <tr><td><code>docker.yml</code></td><td>Construction de l'image du pipeline, exécution du pipeline et des tests dans le conteneur, publication sur ghcr.io.</td></tr>
+    <tr><td><code>deploy.yml</code></td><td>Tests du service → construction des images API et interface → <strong>test de l'image</strong> (appels à <code>/health</code> et <code>/predict</code>, cas d'entrée invalide) → publication sur GitHub Container Registry → pour une étiquette <code>v*</code>, publication d'une <em>release</em> de déploiement.</td></tr>
+  </table>
+  <p>MovieLens et TMDB interdisant la redistribution, la CI n'utilise aucune donnée réelle : un générateur produit un
+  petit jeu synthétique au format exact des sources, avec des défauts réalistes et un vrai signal multimodal.</p>
+
+  <h3>3.6 Reproductibilité</h3>
+  <p>Mêmes données + même code + même configuration = même résultat : graines Python, NumPy et PyTorch fixées,
+  algorithmes déterministes, <code>DataLoader</code> sans processus parallèles, augmentations tirées par (graine, époque),
+  nombre de fils PyTorch fixé. Un test vérifie que deux exécutions du découpage produisent des fichiers identiques
+  octet pour octet, et qu'un entraînement relancé avec la même graine donne des poids identiques sur CPU.</p>
+
+  <div class="page-break"></div>
+
+  <!-- ======================================================================== 4 -->
+  <h2><span class="badge">4</span> État de l'art de la fusion et choix de l'approche</h2>
+
+  <h3>4.1 Les trois niveaux de fusion</h3>
+  <p>La taxonomie de Baltrušaitis et al. classe les méthodes selon le <em>moment</em> où les modalités sont combinées.
+  La <strong>fusion précoce</strong> concatène les entrées ou descripteurs avant un modèle unique : simple, mais l'espace
+  d'entrée est hétérogène et l'absence d'une modalité laisse un trou à imputer. La <strong>fusion tardive</strong>
+  entraîne un modèle par modalité et combine leurs décisions (vote, moyenne pondérée, empilement) : modulaire et robuste
+  aux absences, elle ignore les interactions entre modalités. La <strong>fusion intermédiaire</strong> encode chaque
+  modalité séparément puis combine les représentations latentes dans le réseau, entraîné de bout en bout : c'est
+  l'approche dominante en apprentissage profond, qui profite des encodeurs pré-entraînés.</p>
+
+  <h3>4.2 Mécanismes de fusion intermédiaire</h3>
+  <table>
+    <tr><th style="width:18%">Mécanisme</th><th style="width:34%">Principe</th><th style="width:24%">Atouts</th><th>Limites</th></tr>
+    <tr><td>Concaténation</td><td>[h₁ ; … ; h_M] puis MLP</td><td>référence robuste, coût linéaire</td><td>interactions implicites ; une modalité peut dominer</td></tr>
+    <tr><td>Somme / produit pondérés</td><td>Σ α_m W_m h_m ou produit de Hadamard</td><td>très léger</td><td>peu expressif ; le produit s'annule si une modalité manque</td></tr>
+    <tr><td><strong>GMU</strong> (Arevalo et al. 2017)</td><td>porte σ apprise par dimension : h = z ⊙ h_v + (1 − z) ⊙ h_t</td><td>pondération par échantillon, contribution lisible</td><td>interactions seulement additives modulées</td></tr>
+    <tr><td>FiLM (Perez et al. 2018)</td><td>γ(x) ⊙ F + β(x) : une modalité module l'autre</td><td>léger, insérable partout</td><td>asymétrique</td></tr>
+    <tr><td>TFN / LMF (Zadeh 2017 ; Liu 2018)</td><td>produit extérieur des [h_m ; 1] / sa factorisation de rang r</td><td>toutes les interactions d'ordre élevé</td><td>dimension ∏(d_m + 1) pour TFN ; LMF moins lisible</td></tr>
+    <tr><td>MCB / MFB</td><td>pooling bilinéaire approché ou factorisé</td><td>interactions d'ordre 2</td><td>surtout bimodal</td></tr>
+    <tr><td>Attention croisée, MulT, ViLBERT</td><td>les éléments d'une modalité interrogent ceux de l'autre</td><td>interactions fines, non-alignement</td><td>coût O(n·m), gourmand en données</td></tr>
+    <tr><td>Goulots d'attention (MBT)</td><td>échange via quelques jetons partagés</td><td>coût réduit</td><td>architecture transformer complète</td></tr>
+    <tr><td>Alignement contrastif (CLIP)</td><td>perte InfoNCE sur paires appariées</td><td>espace commun, encodeurs pré-entraînés</td><td>alignement plutôt que fusion</td></tr>
+    <tr><td>Fusion par graphes (MMGCN)</td><td>passage de messages par modalité</td><td>exploite la co-consommation</td><td>un film nouveau, sans arête, en profite peu</td></tr>
+  </table>
+  <p>Les difficultés propres au multimodal guident le choix : <strong>hétérogénéité</strong> des représentations
+  (projections et normalisation avant toute combinaison), <strong>modalités manquantes</strong> à l'inférence (modality
+  dropout, jetons « absent » appris, portes masquées ; en recommandation, DropoutNet masque la composante collaborative
+  pendant l'entraînement pour préparer le démarrage à froid), <strong>déséquilibre entre modalités</strong> (la modalité
+  la plus facile capte le gradient ; remèdes : pertes unimodales, gradient blending, OGM-GE), coût de calcul et
+  interprétabilité. En recommandation multimodale, la fusion construit la <strong>tour item</strong> d'un modèle à deux
+  tours (VBPR, MMGCN).</p>
+
+  <h3>4.3 Choix argumenté à partir de nos données</h3>
+  <table>
+    <tr><th style="width:17%">Critère</th><th style="width:44%">Ce que montrent nos données</th><th>Conséquence</th></tr>
+    <tr><td>Nature des modalités</td><td>une affiche, un synopsis court (médiane 43 mots, max 176) et 42 valeurs tabulaires par film</td><td>un vecteur global par modalité suffit ; fusion intermédiaire</td></tr>
+    <tr><td>Alignement</td><td>appariement exact par clé, pas de séquence à synchroniser</td><td>attention croisée jeton à jeton inutile</td></tr>
+    <tr><td>Interactions</td><td>information de genre redondante entre modalités (Jaccard 0,71) ; la modalité fiable varie selon le film</td><td>pondération apprise par film plutôt qu'interactions d'ordre élevé</td></tr>
+    <tr><td>Modalités manquantes</td><td>peu de manques de contenu (99,0 % complets), mais 182 films froids sans aucune note ; 15,7 % des notes de test sur un film non vu</td><td>identifiant traité comme une <strong>4ᵉ modalité, absente pour les films froids</strong></td></tr>
+    <tr><td>Volume</td><td>77 048 notes d'entraînement, médiane de 3 notes par film</td><td>encodeurs pré-entraînés <strong>figés</strong>, représentations en cache</td></tr>
+    <tr><td>Calcul</td><td>GPU GTX 1650 (4 Go)</td><td>modèle léger (quelques millions de paramètres)</td></tr>
+    <tr><td>Interprétabilité</td><td>il faut montrer l'apport de chaque modalité</td><td>poids de porte lisibles, complétés par des ablations</td></tr>
+  </table>
+  <div class="note-box">
+    <strong>Décision (Tâche 3) :</strong> une <strong>GMU généralisée à quatre voies et masquée</strong> (texte, image,
+    métadonnées, identifiant), sur encodeurs figés, avec deux pertes auxiliaires (têtes unimodales contre le
+    déséquilibre, alignement contrastif texte ↔ image), un modality dropout et un id dropout (le modèle apprend à se
+    passer de l'identifiant, comme pour un film froid). La concaténation et la fusion tardive restent des baselines.
+  </div>
+  <p>Formellement, chaque modalité m est projetée (p_m = LN(W_m x_m)), une modalité absente est remplacée par un jeton
+  appris a_m, puis h_m = tanh(W_m p̃_m), s = W_z [p̃_1 ; … ; p̃_M], s_m ← −∞ si la modalité m est absente,
+  z = softmax_m(s) et e = LN(W_o Σ_m z_m ⊙ h_m). Le masque −∞ garantit qu'une modalité absente reçoit un poids nul ;
+  la moyenne des z par modalité mesure sa contribution.</p>
+
+  <div class="page-break"></div>
+
+  <!-- ======================================================================== 5 -->
+  <h2><span class="badge">5</span> Modèles, entraînement et premiers résultats</h2>
+
+  <h3>5.1 Chargement des données pour l'apprentissage</h3>
+  <p>La classe <code>MultimodalRatingDataset</code> (<code>src/data/dataset.py</code>) lit uniquement les sorties du
+  pipeline et ne crée aucun nouveau découpage. Un échantillon est une note (utilisateur, film) ; il renvoie les
+  représentations de chaque modalité (ou rien si elle est absente), un <strong>masque de présence</strong> par
+  modalité, la note, et l'<strong>historique</strong> de l'utilisateur : ses 30 dernières notes strictement antérieures,
+  prises dans train/val/test mais jamais parmi les films froids. Cet historique répond à une mesure clé du chapitre 2 :
+  seules 9,4 % des notes de test viennent d'un utilisateur vu à l'entraînement, un simple embedding d'utilisateur ne
+  suffit donc pas. La fonction <code>collate</code> empile les modalités (une absente devient un vecteur nul de masque
+  0) et complète les historiques de longueur variable. Les augmentations (vue augmentée mise en cache, bruit léger sur
+  l'année et la durée) ne s'appliquent qu'à l'entraînement ; elles préservent la cohérence entre modalités (aucune
+  modification des couleurs ni des genres).</p>
+
+  <h3>5.2 Architecture modulaire et variantes</h3>
+  <p>Le code (<code>src/models/</code>) sépare les encodeurs (adaptateurs sur encodeurs figés, MLP tabulaire, embedding
+  d'identifiant), les modules de fusion (<code>single</code>, <code>concat</code>, <code>late</code>, <code>gmu</code>,
+  <code>attention</code>, même interface), la tête (ŷ = μ + b_u + w·e + ⟨u, e⟩/√d, bornée à [0,5 ; 5]) et la tour
+  utilisateur (identifiant + profil d'historique). Changer de variante revient à changer une ligne de
+  <code>params.yaml</code>. Huit variantes sont comparées, avec exactement le même protocole :</p>
+  <table>
+    <tr><th style="width:30%">Variante</th><th style="width:30%">Entrées du film</th><th>Rôle</th></tr>
+    <tr><td>Biais (μ + b_u + b_i)</td><td>aucune</td><td>plancher, proche de la popularité</td></tr>
+    <tr><td>Texte / image / métadonnées seuls</td><td>une modalité de contenu</td><td>apport de chaque modalité</td></tr>
+    <tr><td>Collaboratif (identifiant)</td><td>embedding appris</td><td>type SVD ; inutilisable à froid</td></tr>
+    <tr><td>Concaténation, fusion tardive</td><td>les 4</td><td>fusions simples (baselines)</td></tr>
+    <tr><td><strong>GMU masquée</strong></td><td>les 4</td><td>fusion retenue</td></tr>
+  </table>
+  <p>Deux écarts à la Tâche 3 ont été documentés : le produit scalaire est divisé par √d (sans ce facteur, les notes
+  initiales étaient aberrantes, perte ≈ 30) et le profil d'historique moyenne les projections des films passés sans
+  repasser par la GMU, pour rester rapide.</p>
+
+  <h3>5.3 Protocole d'entraînement</h3>
+  <p>Chaque variante est entraînée par une étape DVC de la matrice variantes × graines : AdamW, taux différenciés
+  (adaptateurs 5·10⁻⁴, fusion et embeddings 10⁻³), réduction du taux sur plateau, écrêtage du gradient, précision mixte
+  sur GPU. La sélection et l'<strong>arrêt anticipé</strong> se font sur la RMSE de <strong>validation</strong> ; le test
+  n'est évalué qu'<strong>une seule fois</strong> par modèle final, dans une étape séparée. Métrique principale :
+  <strong>RMSE</strong> (régression de la note) ; secondaires : MAE, NDCG@5/10 et Recall@5/10 par utilisateur (pertinent
+  = note ≥ 4). Tests unitaires du modèle : dimensions sur un vrai lot, modalité manquante, sur-apprentissage d'un lot,
+  reproductibilité.</p>
+
+  <h3>5.4 Résultats de la Tâche 4 (configuration par défaut, 3 graines)</h3>
+  <p>Ces résultats, obtenus sans optimisation des hyperparamètres, sont repris et consolidés au chapitre 6 (5 graines,
+  variantes optimisées).</p>
+  <table>
+    <tr><th>Modèle</th><th>RMSE test ↓</th><th>NDCG@10 test ↑</th><th>RMSE films froids ↓</th><th>Paramètres</th></tr>
+    <tr><td>Biais</td><td>0,863 ± 0,030</td><td>0,727</td><td>0,919</td><td>142 362</td></tr>
+    <tr><td>Texte seul</td><td>0,865 ± 0,026</td><td>0,732</td><td>0,896</td><td>432 144</td></tr>
+    <tr><td>Image seule</td><td>0,866 ± 0,037</td><td>0,726</td><td>0,915</td><td>861 456</td></tr>
+    <tr><td>Métadonnées seules</td><td>0,843 ± 0,006</td><td>0,758</td><td>0,863</td><td>371 428</td></tr>
+    <tr><td>Collaboratif (identifiant)</td><td>0,953 ± 0,030</td><td>0,729</td><td>1,188</td><td>2 300 944</td></tr>
+    <tr><td>Concaténation</td><td><strong>0,813 ± 0,015</strong></td><td>0,755</td><td>0,871</td><td>3 298 532</td></tr>
+    <tr><td>Fusion tardive</td><td>0,828 ± 0,023</td><td>0,758</td><td>0,865</td><td>2 969 832</td></tr>
+    <tr><td>GMU masquée</td><td>0,843 ± 0,042</td><td>0,750</td><td><strong>0,860</strong></td><td>4 348 900</td></tr>
+  </table>
+  <ul>
+    <li><strong>La fusion apporte un gain réel</strong> : la concaténation fait −0,039 de RMSE face au meilleur modèle à
+    une source (métadonnées), gain significatif au bootstrap apparié et stable d'une graine à l'autre.</li>
+    <li><strong>Les métadonnées sont la modalité la plus utile</strong> ; le texte et l'image seuls font à peine mieux
+    que la baseline des biais.</li>
+    <li><strong>Le collaboratif seul échoue à froid</strong> (RMSE 1,19) : c'est la justification même du multimodal.</li>
+    <li><strong>La GMU</strong> est la meilleure sur les films froids, de peu, mais moins bonne et instable sur les films
+    vus. Le masquage au test a montré que sa porte donne le plus de poids à l'identifiant (0,35) alors que le masquer
+    améliore la RMSE : la porte fait trop confiance à une composante qui sur-apprend. Les courbes d'apprentissage
+    montrent un sur-apprentissage rapide (meilleure époque vers 3).</li>
+  </ul>
+  <p>Ce résultat en partie négatif pour le choix de la Tâche 3 a orienté la Tâche 5 : optimisation équitable de toutes
+  les variantes, régularisation, ablations et explicabilité (chapitre 6).</p>
+
+  <div class="page-break"></div>
+
+<!--INSERT_CH6_CH7-->
+
+  <!-- ======================================================================== 8 -->
+  <h2><span class="badge">8</span> IA responsable : risques, biais, données personnelles</h2>
+
+  <h3>8.1 Usage prévu et limites communiquées</h3>
+  <p>Le service prédit la note qu'un utilisateur donnerait à un film et permet de classer des films pour lui, dans un
+  contexte pédagogique. Les limites sont affichées dans l'interface et dans <code>/model-info</code> : la note est une
+  estimation (erreur typique de l'ordre de 0,8 étoile) ; la confiance renvoyée est une heuristique non calibrée
+  (couverture des modalités × accord entre têtes unimodales) ; les notes extrêmes sont mal prédites (biais vers la
+  moyenne) ; sans historique, la prédiction est peu personnalisée ; le modèle a appris sur 610 utilisateurs MovieLens
+  de 1996 à 2018, aux goûts anciens et majoritairement anglophones.</p>
+
+  <h3>8.2 Analyse des risques</h3>
+  <table>
+    <tr><th style="width:20%">Risque</th><th style="width:42%">Description</th><th style="width:10%">Gravité</th><th>Mesures</th></tr>
+    <tr><td>Inférence de caractéristiques sensibles</td><td>Les goûts cinématographiques peuvent révéler opinions, religion ou orientation sexuelle (attaque connue sur des notes de films « anonymisées »).</td><td>Élevée</td><td>Pas d'export des profils ; journaux pseudonymisés ; aucune donnée démographique ; profilage hors périmètre.</td></tr>
+    <tr><td>Ré-identification</td><td>Une suite de notes datées est quasi unique et peut être recoupée avec des notes publiques.</td><td>Moyenne</td><td>Identifiants hachés salés ; conservation limitée ; journaux non publiés.</td></tr>
+    <tr><td>Biais de popularité et de langue</td><td>Films très notés et anglophones (85 % du catalogue) mieux servis ; films rares moins bien prédits.</td><td>Moyenne</td><td>Évaluation par sous-groupe publiée (fiche modèle) ; modalités de contenu pour les films froids.</td></tr>
+    <tr><td>Bulle de filtre</td><td>Recommander d'après l'historique renforce les goûts existants.</td><td>Faible à moyenne</td><td>Usage pédagogique ; diversification possible.</td></tr>
+    <tr><td>Manipulation</td><td>Affiche ou synopsis conçus pour obtenir une note haute.</td><td>Faible</td><td>Validation des entrées ; surveillance de dérive des représentations.</td></tr>
+    <tr><td>Conséquence d'une erreur</td><td>Mauvaise recommandation : faible enjeu, aucune décision juridique ou financière.</td><td>Faible</td><td>Aucune décision automatisée à effet significatif.</td></tr>
+    <tr><td>Propriété des données</td><td>Contenu TMDB (usage commercial restreint), MovieLens (redistribution interdite).</td><td>Moyenne</td><td>Aucune redistribution ; images de service sans données ; attribution TMDB.</td></tr>
+    <tr><td>Dérive silencieuse</td><td>Les entrées de production changent et la qualité baisse sans alerte.</td><td>Moyenne</td><td>Surveillance par modalité, alertes, boucle de réentraînement (chapitre 7).</td></tr>
+  </table>
+
+  <h3>8.3 Données personnelles traitées</h3>
+  <table>
+    <tr><th style="width:24%">Donnée</th><th style="width:16%">Personnelle ?</th><th>Traitement</th></tr>
+    <tr><td>Identifiants, notes, horodatages MovieLens</td><td>Oui (pseudonymes, comportement ré-identifiable)</td><td>Entraînement ; profils (30 dernières notes) dans le bundle du modèle.</td></tr>
+    <tr><td>Requêtes de l'API</td><td>Identifiant et historique : oui</td><td>Prédiction en mémoire ; affiche et synopsis reçus jamais écrits sur disque.</td></tr>
+    <tr><td>Journal de production</td><td>Pseudonymisé</td><td>Haché salé de l'identifiant, film, prédiction, confiance, masques, projection ACP à 16 dimensions des représentations (non inversible), latence.</td></tr>
+    <tr><td>Vraies notes (<code>/feedback</code>)</td><td>Oui, liées à une requête</td><td>Mesure de la performance réelle et réentraînement.</td></tr>
+    <tr><td>Contenu TMDB</td><td>Non (œuvres ; affiches montrant des personnalités publiques)</td><td>Représentations figées ; données brutes non redistribuées.</td></tr>
+  </table>
+  <p><strong>Minimisation et protection</strong> : aucune donnée démographique ; l'API accepte un utilisateur anonyme ;
+  pseudonymisation par SHA-256 salé (le sel est un secret de déploiement — une donnée pseudonymisée reste une donnée
+  personnelle) ; journal conservé 90 jours puis agrégé ; conteneurs sans privilèges root, secrets en variables
+  d'environnement, journaux dans un volume non exposé ; droits d'accès, de rectification et d'opposition via
+  l'identifiant (suppression = retrait de l'historique puis réentraînement).</p>
+
+  <h3>8.4 Cadre légal</h3>
+  <p><strong>Tunisie — loi organique n° 2004-63 du 27 juillet 2004.</strong> Le traitement de données à caractère
+  personnel doit servir une finalité déterminée et légitime, se limiter aux données nécessaires, reposer en principe
+  sur le consentement de la personne, garantir ses droits d'accès, de rectification et d'opposition, assurer la sécurité
+  des données et limiter leur durée de conservation. Il doit être déclaré au préalable à l'<strong>Instance nationale
+  de protection des données personnelles (INPDP)</strong> : un déploiement réel de ce service, qui constitue des profils
+  de préférences, relèverait de cette déclaration.</p>
+  <p><strong>Comparaison avec le RGPD (UE 2016/679).</strong> On retrouve les principes de l'article 5 (licéité,
+  limitation des finalités, minimisation, limitation de la conservation, intégrité et confidentialité), l'exigence
+  d'une base légale (article 6 : consentement ou intérêt légitime) et la protection des données dès la conception
+  (article 25). Le considérant 26 rappelle que les données pseudonymisées restent personnelles. La recommandation de
+  films ne produit pas d'effet juridique ou significatif au sens de l'article 22 ; une analyse d'impact (article 35) ne
+  serait probablement pas obligatoire, sauf profilage à grande échelle.</p>
+
+  <div class="page-break"></div>

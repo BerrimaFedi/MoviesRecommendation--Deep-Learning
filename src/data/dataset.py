@@ -137,7 +137,7 @@ class MultimodalRatingDataset(Dataset):
         mask = {**{m: bool(present[m]) for m in CONTENT}, "id": inputs["id"] > 0}
         h_rows, h_r = self.history[i]
         return {"inputs": inputs, "mask": mask, "y": float(self.y[i]), "user": int(self.user_idx[i]),
-                "history": (h_rows, h_r)}
+                "history": (h_rows, h_r), "row": r}
 
 
 class Collator:
@@ -163,6 +163,7 @@ class Collator:
         batch["mask"] = torch.tensor([[s["mask"][m] for m in (*CONTENT, "id")] for s in samples], dtype=torch.float32)
         batch["user_idx"] = torch.tensor([s["user"] for s in samples], dtype=torch.long)
         batch["rating"] = torch.tensor([s["y"] for s in samples], dtype=torch.float32)
+        batch["item_row"] = torch.tensor([s.get("row", -1) for s in samples], dtype=torch.long)   # analyses
 
         L = max([len(s["history"][0]) for s in samples] + [1])
         rows = np.concatenate([s["history"][0] for s in samples] + [np.empty(0, np.int64)])

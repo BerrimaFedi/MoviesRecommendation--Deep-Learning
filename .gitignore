@@ -35,3 +35,10 @@ __pycache__/
 # Inbox : seul le README est versionné ; les données déposées passent par DVC (interim/external)
 inbox/*
 !inbox/README.md
+.cache/
+build/
+
+# Tâches 5–6 : artefacts locaux
+monitor/
+reports/tuning/*.db
+logs/

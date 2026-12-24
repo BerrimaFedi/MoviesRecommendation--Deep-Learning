@@ -67,7 +67,9 @@ class Tracker:
 
     def __enter__(self) -> "Tracker":
         if self._mlflow:
-            run = self._mlflow.start_run(run_id=self.run_id, run_name=None if self.run_id else self.run_name)
+            nested = self._mlflow.active_run() is not None          # essais Optuna sous le run de l'étude
+            run = self._mlflow.start_run(run_id=self.run_id, run_name=None if self.run_id else self.run_name,
+                                         nested=nested)
             self.run_id = run.info.run_id
         if not self.run_id:
             self.run_id = f"local-{self.run_name}-{int(time.time())}"

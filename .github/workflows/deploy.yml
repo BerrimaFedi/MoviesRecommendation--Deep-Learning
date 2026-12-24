@@ -12,9 +12,6 @@ permissions:
   contents: write
   packages: write
 
-env:
-  API_IMAGE: ghcr.io/${{ github.repository_owner }}/movies-recommender-api
-  UI_IMAGE: ghcr.io/${{ github.repository_owner }}/movies-recommender-ui
 
 jobs:
   test-build-publish:
@@ -22,6 +19,11 @@ jobs:
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
+      - name: Noms des images (minuscules, exigé par Docker et ghcr.io)
+        run: |
+          owner="$(echo "${{ github.repository_owner }}" | tr '[:upper:]' '[:lower:]')"
+          echo "API_IMAGE=ghcr.io/$owner/movies-recommender-api" >> "$GITHUB_ENV"
+          echo "UI_IMAGE=ghcr.io/$owner/movies-recommender-ui" >> "$GITHUB_ENV"
       - uses: actions/setup-python@v5
         with: {python-version: "3.13", cache: pip}
 
@@ -82,6 +84,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Noms des images (minuscules)
+        run: |
+          owner="$(echo "${{ github.repository_owner }}" | tr '[:upper:]' '[:lower:]')"
+          echo "API_IMAGE=ghcr.io/$owner/movies-recommender-api" >> "$GITHUB_ENV"
+          echo "UI_IMAGE=ghcr.io/$owner/movies-recommender-ui" >> "$GITHUB_ENV"
       - name: Paquet de déploiement
         run: tar czf deploy-${GITHUB_REF_NAME}.tgz docker-compose.yml monitoring README.md docs/model_card.md
       - name: Release GitHub

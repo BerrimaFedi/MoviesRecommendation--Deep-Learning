@@ -207,6 +207,20 @@ Quantification int8 dynamique (CPU) : {q['fp32']['size_mb']} → {q['int8']['siz
 - **Population** : 610 utilisateurs MovieLens volontaires, non représentatifs ; notes 1996–2018.
 - **Bulle de filtre** : recommander selon l'historique renforce les goûts existants.
 - **Données** : aucune donnée personnelle directe (utilisateurs pseudonymisés par MovieLens).
+- **Vie privée** : les goûts peuvent révéler des caractéristiques sensibles ; en service, identifiants hachés salés,
+  journal conservé 90 jours (loi organique n° 2004-63, RGPD) — voir `docs/ia_responsable.md`.
+
+## Déploiement et surveillance
+- **Format servi** : TorchScript dans un bundle *pyfunc* MLflow (`models:/movies-recommender@champion`), chargé par
+  l'API FastAPI au démarrage (jamais de copie manuelle) ; tests de non-régression et de cohérence entraînement /
+  inférence (`tests/test_serving.py`).
+- **Entrées** : film du catalogue ou nouveau film (synopsis, affiche, genres, année, durée), toutes facultatives ;
+  sortie : note, poids de fusion, confiance heuristique (non calibrée).
+- **Surveillance** : MMD² sur les représentations texte / image, PSI et KS sur les métadonnées, taux d'absence par
+  modalité, dérive des prédictions, RMSE sur les notes renvoyées (`/feedback`) ; alertes Prometheus.
+- **Mise à jour** : boucle champion / challenger (`src/monitoring/retrain.py`) ; promotion seulement si le challenger
+  gagne ≥ 0,005 de RMSE sur les données dérivées sans perdre plus de 0,01 sur la validation ; l'ancien champion
+  reste disponible sous l'alias `previous` (retour arrière).
 """
 
 

@@ -1,0 +1,19 @@
+{
+  "stage": "train_meta_s45",
+  "status": "ok",
+  "error": null,
+  "started_at": "2026-12-24T01:54:18+00:00",
+  "duration_s": 112.169,
+  "git_commit": "d31afd2",
+  "params_hash": "6cabffee7b70",
+  "python": "3.13.18",
+  "ingestion_mode": "remote",
+  "metrics": {
+    "best_epoch": 5,
+    "epochs_run": 8,
+    "n_params": 60580,
+    "sec_per_epoch": 10.234695057374665,
+    "device": "cuda",
+    "val_rmse": 0.8801335096359253
+  }
+}

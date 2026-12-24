@@ -221,7 +221,19 @@ def md_to_html(md: str) -> str:
     return "\n".join(out)
 
 
-def build() -> Path:
+EXTRA_CSS = """
+  table.res td, table.res th { font-size: 7.6pt; padding: 4px 6px; }
+  td.best { background: #ecfdf5; font-weight: 700; } td.bad { background: #fef2f2; }
+  .pm { color: #64748b; font-size: 7pt; } td.num { text-align: right; white-space: nowrap; }
+  .ok { color: #059669; font-weight: 600; } .warn { color: #d97706; font-weight: 600; }
+  h3 { font-size: 9.8pt; color: #0f172a; margin: 10px 0 5px; } ul { margin: 0 0 6px 18px; padding: 0; }
+  .gal { display: grid; grid-template-columns: 46% 54%; gap: 8px; align-items: center; border: 1px solid #e2e8f0;
+         border-radius: 6px; padding: 6px; margin: 6px 0; break-inside: avoid; font-size: 8pt; }
+  .annex { font-size: 8.4pt; }
+"""
+
+
+def fill_values() -> dict[str, str]:
     res = load("reports/results.json")
     tuned = sorted(p.stem for p in (ROOT / "reports/tuning").glob("*.json"))
     tuning_plot(tuned, ROOT / "reports/plots/tuning.png")
@@ -242,24 +254,23 @@ def build() -> Path:
     for m in res["models"]:
         fill[f"{m}_T_RMSE"] = f"{s[m]['test']['rmse'][0]:.3f}"
         fill[f"{m}_C_RMSE"] = f"{s[m]['cold_item_test']['rmse'][0]:.3f}"
+    return fill
+
+
+def build() -> Path:
+    fill = fill_values()
     body = (ROOT / "docs/report/tache5_body.html").read_text(encoding="utf-8")
     missing = set(re.findall(r"\{\{(\w+)\}\}", body)) - set(fill)
     if missing:
         raise KeyError(f"marqueurs non remplis : {sorted(missing)}")
     body = re.sub(r"\{\{(\w+)\}\}", lambda mt: fill[mt.group(1)], body)
+    ana = ROOT / "docs/report/tache5_analysis.json"
+    for k, v in (json.loads(ana.read_text(encoding="utf-8")) if ana.exists() else {}).items():
+        body = body.replace(f"<!--{k}-->", v)
     src = (ROOT / "bilan_projet.html").read_text(encoding="utf-8")
     head = src[:src.index("</style>")].replace("<title>Bilan & Synthèse — Tâches 1 & 2 (Projet 10 Deep Learning)</title>",
                                                "<title>Rapport — Tâche 5 (Projet 10 Deep Learning)</title>")
-    extra = """
-  table.res td, table.res th { font-size: 7.6pt; padding: 4px 6px; }
-  td.best { background: #ecfdf5; font-weight: 700; } td.bad { background: #fef2f2; }
-  .pm { color: #64748b; font-size: 7pt; } td.num { text-align: right; white-space: nowrap; }
-  .ok { color: #059669; font-weight: 600; } .warn { color: #d97706; font-weight: 600; }
-  h3 { font-size: 9.8pt; color: #0f172a; margin: 10px 0 5px; } ul { margin: 0 0 6px 18px; padding: 0; }
-  .gal { display: grid; grid-template-columns: 46% 54%; gap: 8px; align-items: center; border: 1px solid #e2e8f0;
-         border-radius: 6px; padding: 6px; margin: 6px 0; break-inside: avoid; font-size: 8pt; }
-  .annex { font-size: 8.4pt; }
-"""
+    extra = EXTRA_CSS
     out = ROOT / "rapport_tache5.html"
     out.write_text(head + extra + "</style>\n</head>\n<body>\n" + body + "\n</body>\n</html>\n", encoding="utf-8")
     return out

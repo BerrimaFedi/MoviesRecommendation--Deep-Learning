@@ -2,16 +2,16 @@
   "stage": "evaluate_gmu_s44",
   "status": "ok",
   "error": null,
-  "started_at": "2026-12-07T00:07:23+00:00",
-  "duration_s": 39.54,
-  "git_commit": "23eef42",
-  "params_hash": "cf1e012db00f",
-  "python": "3.13.17",
+  "started_at": "2026-12-24T01:15:00+00:00",
+  "duration_s": 39.553,
+  "git_commit": "d31afd2",
+  "params_hash": "6cabffee7b70",
+  "python": "3.13.18",
   "ingestion_mode": "remote",
   "metrics": {
-    "test_rmse": 0.835239589214325,
-    "test_ndcg@10": 0.7704413881135719,
-    "cold_item_test_rmse": 0.8497635722160339,
-    "cold_item_test_ndcg@10": 0.8802827971024917
+    "test_rmse": 0.838421106338501,
+    "test_ndcg@10": 0.739493821441472,
+    "cold_item_test_rmse": 0.867997407913208,
+    "cold_item_test_ndcg@10": 0.8630286522338654
   }
 }

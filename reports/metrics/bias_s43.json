@@ -5,7 +5,7 @@
   "modalities": [],
   "fusion": "none",
   "n_params": 142362,
-  "sec_per_epoch": 8.767016615000102,
+  "sec_per_epoch": 7.884631359850028,
   "best_epoch": 17,
   "val": {
     "rmse": 0.8886220455169678,

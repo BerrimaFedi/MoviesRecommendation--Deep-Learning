@@ -1,0 +1,14 @@
+# Meilleurs hyperparamètres Optuna pour « late » (val RMSE 0.8617, essai 2).
+# Généré par src/tuning/optimize.py — ne pas éditer à la main.
+overrides:
+  fusion.d_model: 128
+  fusion.dropout: 0.15230688458668534
+  fusion.id_dropout: 0.2854267643913452
+  fusion.lambda_contrastive: 0.14855307303338106
+  fusion.lambda_unimodal: 0.4401524937396013
+  fusion.modality_dropout: 0.34211651325607845
+  train.batch_size: 512
+  train.lr: 0.000750011895041699
+  train.lr_encoders: 1.5679933916722995e-05
+  train.weight_decay: 1.5339162591163623e-06
+val_rmse: 0.8617219924926758

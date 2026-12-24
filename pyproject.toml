@@ -25,3 +25,4 @@ addopts = "-q"
 "src/reporting/report.py" = ["E501"]
 "src/reporting/datacard.py" = ["E501"]
 "src/evaluation/select.py" = ["E501"]
+"docs/report/*.py" = ["E501"]

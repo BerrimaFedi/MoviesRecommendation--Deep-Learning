@@ -170,7 +170,7 @@ tuning:
 
 # --- Tâche 5 : modèle final, ablations, sélection --------------------------------------
 final:
-  model: gmu                        # fixé après la sélection (src/evaluation/select.py)
+  model: late                      # fixé après la sélection (src/evaluation/select.py)
   seed: 42                          # graine du point de contrôle déployé
 ablation:
   seeds: [42, 43, 44]

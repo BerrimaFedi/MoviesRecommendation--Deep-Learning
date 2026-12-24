@@ -2,16 +2,16 @@
   "stage": "evaluate_text_s42",
   "status": "ok",
   "error": null,
-  "started_at": "2026-12-07T00:26:15+00:00",
-  "duration_s": 47.011,
-  "git_commit": "23eef42",
-  "params_hash": "cf1e012db00f",
-  "python": "3.13.17",
+  "started_at": "2026-12-24T01:48:40+00:00",
+  "duration_s": 30.539,
+  "git_commit": "d31afd2",
+  "params_hash": "6cabffee7b70",
+  "python": "3.13.18",
   "ingestion_mode": "remote",
   "metrics": {
-    "test_rmse": 0.8556099534034729,
-    "test_ndcg@10": 0.7319336846225428,
-    "cold_item_test_rmse": 0.8952506184577942,
-    "cold_item_test_ndcg@10": 0.8571583087494199
+    "test_rmse": 0.8366596102714539,
+    "test_ndcg@10": 0.7355864329841505,
+    "cold_item_test_rmse": 0.8978316187858582,
+    "cold_item_test_ndcg@10": 0.8522085948853718
   }
 }

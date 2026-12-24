@@ -1,0 +1,141 @@
+{
+  "criteria": {
+    "candidates": [
+      "meta",
+      "concat",
+      "late",
+      "gmu"
+    ],
+    "max_p95_cpu_ms": 50,
+    "max_size_mb": 100,
+    "tolerance": 0.005
+  },
+  "candidates": {
+    "meta": {
+      "val_rmse": [
+        0.8719885468482971,
+        0.004604737070372787
+      ],
+      "val_rmse_50pct_missing": 0.9535699288050333,
+      "modalities": [
+        "meta"
+      ],
+      "n_params": 60580,
+      "size_mb": 0.24,
+      "latency_cpu": {
+        "p50_ms": 0.7232500001919107,
+        "p95_ms": 0.8972849996098375
+      },
+      "latency_gpu": {
+        "p50_ms": 2.5015500004883506,
+        "p95_ms": 7.220085000517429
+      }
+    },
+    "concat": {
+      "val_rmse": [
+        0.8637662410736084,
+        0.006695527265780608
+      ],
+      "val_rmse_50pct_missing": 0.8661290655533472,
+      "modalities": [
+        "text",
+        "image",
+        "meta",
+        "id"
+      ],
+      "n_params": 1523684,
+      "size_mb": 5.82,
+      "latency_cpu": {
+        "p50_ms": 1.2936504999743192,
+        "p95_ms": 1.5712500003246532
+      },
+      "latency_gpu": {
+        "p50_ms": 3.129599999738275,
+        "p95_ms": 4.175939999458915
+      }
+    },
+    "late": {
+      "val_rmse": [
+        0.8566850781440735,
+        0.003871256954519844
+      ],
+      "val_rmse_50pct_missing": 0.8625139097372692,
+      "modalities": [
+        "text",
+        "image",
+        "meta",
+        "id"
+      ],
+      "n_params": 1441256,
+      "size_mb": 5.51,
+      "latency_cpu": {
+        "p50_ms": 1.1443499997767503,
+        "p95_ms": 1.3830450009663764
+      },
+      "latency_gpu": {
+        "p50_ms": 3.1608994995622197,
+        "p95_ms": 9.568239999043726
+      }
+    },
+    "gmu": {
+      "val_rmse": [
+        0.8646805763244629,
+        0.006968551891328986
+      ],
+      "val_rmse_50pct_missing": 0.8633245726426443,
+      "modalities": [
+        "text",
+        "image",
+        "meta",
+        "id"
+      ],
+      "n_params": 1786724,
+      "size_mb": 6.83,
+      "latency_cpu": {
+        "p50_ms": 1.5792499998497078,
+        "p95_ms": 1.770649999161833
+      },
+      "latency_gpu": {
+        "p50_ms": 3.5596999996414525,
+        "p95_ms": 4.556364950622069
+      }
+    }
+  },
+  "eligible": [
+    "meta",
+    "concat",
+    "late",
+    "gmu"
+  ],
+  "near_best": [
+    "late"
+  ],
+  "chosen": "late",
+  "rule": "latence p95 CPU ≤ 50 ms, taille ≤ 100 Mo ; RMSE val ≤ meilleure + 0.005 ; puis la plus robuste (absence de 50 %), puis la plus petite",
+  "quantization": {
+    "fp32": {
+      "size_mb": 5.51,
+      "val_rmse": 0.8617219924926758,
+      "latency_cpu": {
+        "p50_ms": 1.3791999999739346,
+        "p95_ms": 1.5617949990883062
+      }
+    },
+    "int8": {
+      "size_mb": 4.42,
+      "val_rmse": 0.8617552518844604,
+      "latency_cpu": {
+        "p50_ms": 1.7175000002680463,
+        "p95_ms": 2.1761050002169213
+      }
+    }
+  },
+  "registry": {
+    "name": "movies-recommender",
+    "version": 1,
+    "alias": "champion",
+    "run_id": "4fbd340533924bd7b512b82410093531",
+    "model_uri": "models:/movies-recommender@champion",
+    "logged_model": "models:/m-3275cb97005147b6a39990df481d0587"
+  }
+}

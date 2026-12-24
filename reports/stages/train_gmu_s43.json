@@ -2,18 +2,18 @@
   "stage": "train_gmu_s43",
   "status": "ok",
   "error": null,
-  "started_at": "2026-12-07T00:01:59+00:00",
-  "duration_s": 259.701,
-  "git_commit": "23eef42",
-  "params_hash": "cf1e012db00f",
-  "python": "3.13.17",
+  "started_at": "2026-12-24T01:11:15+00:00",
+  "duration_s": 166.883,
+  "git_commit": "d31afd2",
+  "params_hash": "6cabffee7b70",
+  "python": "3.13.18",
   "ingestion_mode": "remote",
   "metrics": {
-    "best_epoch": 3,
-    "epochs_run": 6,
-    "n_params": 4348900,
-    "sec_per_epoch": 39.52032344999922,
+    "best_epoch": 1,
+    "epochs_run": 4,
+    "n_params": 1786724,
+    "sec_per_epoch": 35.10614140300004,
     "device": "cuda",
-    "val_rmse": 0.8872049450874329
+    "val_rmse": 0.8613148927688599
   }
 }

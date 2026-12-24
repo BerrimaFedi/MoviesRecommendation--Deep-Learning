@@ -30,7 +30,7 @@ services:
       PSEUDO_SALT: ${PSEUDO_SALT:-change-me}
     volumes:
       - ./mlruns:/app/mlruns:ro
-      - monitor:/monitor
+      - ./monitor:/monitor
     ports: ["8000:8000"]
     depends_on:
       mlflow: {condition: service_healthy}
@@ -46,7 +46,7 @@ services:
       MODEL_URI: models:/movies-recommender@champion
     volumes:
       - ./mlruns:/app/mlruns:ro
-      - monitor:/monitor
+      - ./monitor:/monitor
     ports: ["9108:9108"]
     depends_on: [api]
 
@@ -78,5 +78,3 @@ services:
     ports: ["3000:3000"]
     depends_on: [prometheus]
 
-volumes:
-  monitor:

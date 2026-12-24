@@ -83,4 +83,16 @@ Contrôles de qualité de cette version : {val}.
 
 Reconstruction : `dvc repro` (ou `dvc pull` pour récupérer les données versionnées). Cache TMDB à rafraîchir tous les
 6 mois au plus (`ingest_tmdb`). Contact : binôme du projet (voir README).
+
+## 7. Données en production (Tâche 6)
+
+- **Collectées par l'API** : identifiant utilisateur (haché SHA-256 avec un sel secret), film demandé, prédiction,
+  confiance, modalités présentes, projection ACP à 16 dimensions des représentations (non inversible), vraie note si
+  elle est renvoyée sur `/feedback`. Les affiches et synopsis reçus ne sont jamais écrits sur disque.
+- **Conservation** : 90 jours, puis agrégation ; journal dans un volume non exposé.
+- **Usage** : surveillance de dérive et réentraînement (challenger), jamais revendu ni partagé.
+- **Référence de dérive** : statistiques de l'ensemble d'entraînement/validation rangées dans le bundle du modèle
+  (`reference.npz`).
+- **Cadre** : loi organique tunisienne n° 2004-63 (déclaration à l'INPDP pour un déploiement réel) et RGPD
+  (minimisation, limitation de la conservation, protection dès la conception).
 """

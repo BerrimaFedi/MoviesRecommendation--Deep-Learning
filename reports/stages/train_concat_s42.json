@@ -2,18 +2,18 @@
   "stage": "train_concat_s42",
   "status": "ok",
   "error": null,
-  "started_at": "2026-12-07T00:06:03+00:00",
-  "duration_s": 263.609,
-  "git_commit": "23eef42",
-  "params_hash": "cf1e012db00f",
-  "python": "3.13.17",
+  "started_at": "2026-12-24T01:15:46+00:00",
+  "duration_s": 247.522,
+  "git_commit": "d31afd2",
+  "params_hash": "6cabffee7b70",
+  "python": "3.13.18",
   "ingestion_mode": "remote",
   "metrics": {
-    "best_epoch": 5,
-    "epochs_run": 8,
-    "n_params": 3298532,
-    "sec_per_epoch": 29.661107850001827,
+    "best_epoch": 6,
+    "epochs_run": 9,
+    "n_params": 1523684,
+    "sec_per_epoch": 23.73296611788909,
     "device": "cuda",
-    "val_rmse": 0.8636542558670044
+    "val_rmse": 0.8545538187026978
   }
 }

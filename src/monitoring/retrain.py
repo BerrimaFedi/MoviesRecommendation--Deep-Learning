@@ -99,7 +99,7 @@ def run(params: dict[str, Any], force: bool = False, min_gain: float = 0.005, ma
     res["promote"] = bool(gain >= min_gain and val_loss <= max_val_loss)
     if res["promote"] and params["tracking"]["backend"] == "mlflow":
         res["registry"] = promote(params, tmp / "model.pt", model, seed, cl)
-    write_json(Path("monitor/retrain_report.json"), res)
+    write_json(Path("reports/monitoring/retrain_report.json"), res)
     if flag.exists():
         flag.unlink()
     return res

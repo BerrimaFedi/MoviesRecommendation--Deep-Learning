@@ -2,17 +2,17 @@
   "stage": "train_bias_s43",
   "status": "ok",
   "error": null,
-  "started_at": "2026-12-07T00:33:23+00:00",
-  "duration_s": 196.073,
-  "git_commit": "23eef42",
-  "params_hash": "cf1e012db00f",
-  "python": "3.13.17",
+  "started_at": "2026-12-24T01:56:53+00:00",
+  "duration_s": 190.126,
+  "git_commit": "d31afd2",
+  "params_hash": "6cabffee7b70",
+  "python": "3.13.18",
   "ingestion_mode": "remote",
   "metrics": {
     "best_epoch": 17,
     "epochs_run": 20,
     "n_params": 142362,
-    "sec_per_epoch": 8.767016615000102,
+    "sec_per_epoch": 7.884631359850028,
     "device": "cuda",
     "val_rmse": 0.8886220455169678
   }

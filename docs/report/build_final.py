@@ -87,11 +87,11 @@ def simulation_parts() -> dict[str, str]:
         m = t["monitor"]
         f = lambda x, d=4: "—" if x is None else f"{x:.{d}f}"  # noqa: E731
         st = "<span class='warn'>alerte</span>" if m["alerts"] else "<span class='ok'>ok</span>"
-        rows.append(f"<tr><td>{t['phase']}</td><td>× {t['brightness_factor']:g}</td><td>{t['rmse']:.3f}</td>"
+        rows.append(f"<tr><td>{t['phase']}</td><td>{t['level']:g}</td><td>{t['rmse']:.3f}</td>"
                     f"<td>{f(m['image_mmd2'])}</td><td>{f(m['image_p'], 3)}</td><td>{f(m['text_mmd2'])}</td>"
                     f"<td>{st} {', '.join(m['alerts'])}</td><td>{'oui' if m['retrain_requested'] else ''}</td></tr>")
     p = ROOT / "reports/monitoring/simulation.png"
-    return {"SIM_TABLE": "<table><tr><th>Phase</th><th>Luminosité</th><th>RMSE phase</th><th>MMD² image</th><th>p image</th>"
+    return {"SIM_TABLE": "<table><tr><th>Phase</th><th>Flou (rayon)</th><th>RMSE phase</th><th>MMD² image</th><th>p image</th>"
                          "<th>MMD² texte</th><th>Moniteur</th><th>Réentraînement demandé</th></tr>" + "".join(rows) + "</table>",
             "IMG_SIM": img(p) if p.exists() else "", "SIM_N": str(len(sim) * 120), "SIM_PHASES": str(len(sim))}
 
@@ -108,7 +108,11 @@ def retrain_table() -> str:
                                                if r.get("registry") else "")) if r["promote"] else "<span class='warn'>non promu</span>"
     return ("<table><tr><th>RMSE</th><th>Champion</th><th>Challenger</th><th>Δ</th></tr>" + rows + "</table>"
             f"<p class='pm'>Gain sur les données dérivées : {c['gain_prod']:+.4f} (seuil ≥ {c['min_gain']}) ; perte sur la "
-            f"validation propre : {c['val_loss']:+.4f} (seuil ≤ {c['max_val_loss']}). Décision : {dec}.</p>")
+            f"validation propre : {c['val_loss']:+.4f} (seuil ≤ {c['max_val_loss']}). Décision : {dec}."
+            + (f" Retour arrière : v{r['rollback']['rolled_back']} écartée, champion v{r['rollback']['champion']}."
+               if r.get("rollback") else "")
+            + (f" Règle révisée (gain moyen sur les niveaux de dérive) : {r['criteria_revised']['gain_prod_mean']:+.4f} → "
+               f"{'promu' if r['criteria_revised']['promote'] else 'non promu'}." if r.get("criteria_revised") else "") + "</p>")
 
 
 def build() -> Path:

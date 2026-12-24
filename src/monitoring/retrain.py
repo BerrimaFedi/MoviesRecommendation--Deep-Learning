@@ -1,14 +1,14 @@
 """Boucle de réentraînement : nouvelles données → pipeline → challenger → comparaison au champion → promotion.
 
-  python -m src.monitoring.retrain --prepare      # étape DVC features_drift : nouvelles données (affiches assombries)
+  python -m src.monitoring.retrain --prepare      # nouvelles données : vue « affiche dégradée » (flou) de chaque film
   python -m src.monitoring.retrain                # si monitor/retrain_requested.json existe (ou --force)
 
-1. Nouvelles données : la dérive détectée porte sur l'image (affiches plus sombres). On ajoute au pipeline une vue
-   « sombre » de chaque affiche (luminosité tirée dans [0,25 ; 0,75]) utilisée comme augmentation d'entraînement
-   (data/features_drift, étape DVC `features_drift`).
+1. Nouvelles données : la dérive détectée porte sur l'image (la source d'affiches envoie des vignettes de plus en
+   plus floues). On ajoute au pipeline une vue « floue » de chaque affiche (flou gaussien de rayon tiré dans [1 ; 5])
+   utilisée comme augmentation d'entraînement (data/features_drift).
 2. Entraînement du challenger : même variante et mêmes hyperparamètres que le champion, avec cette augmentation.
 3. Comparaison sur un jeu de référence : validation (données normales) ET « production simulée » (test avec
-   affiches assombries, représentations de corrupted.npz) — avec les vraies notes.
+   affiches floues, représentations de corrupted.npz) — avec les vraies notes.
 4. Promotion si le challenger fait mieux en production simulée d'au moins `min_gain` sans dégrader la validation
    de plus de `max_val_loss` : nouvelle version du registre, alias « champion » déplacé, ancien champion « previous ».
 """
@@ -35,10 +35,11 @@ from ..training.common import Context, device, load_model, predict, run_dir, tun
 from ..training.train import train_one
 
 DRIFT_DIR = Path("data/features_drift")
+DRIFT_KIND, DRIFT_RANGE, DRIFT_EVAL = "blur", (1.0, 5.0), ("2.5", "5.0")   # dérive simulée (src.monitoring.simulate)
 
 
 def prepare(params: dict[str, Any], log=print) -> Path:
-    """Copie des représentations avec une vue augmentée « affiche sombre » pour chaque film."""
+    """Copie des représentations avec une vue augmentée « affiche dégradée » pour chaque film."""
     src = Path(params["paths"]["features"])
     z = dict(np.load(src / "items.npz"))
     movies = pd.read_parquet(Path(params["paths"]["processed"]) / "movies.parquet").set_index("movie_id")
@@ -48,10 +49,10 @@ def prepare(params: dict[str, Any], log=print) -> Path:
     dark = z["image"].copy()
     for s in range(0, len(rows), 512):
         chunk = rows[s:s + 512]
-        imgs = [corrupt_image(Image.open(poster_path(movies.loc[int(z["movie_id"][r]), "poster_file"], root, interim)), "dark",
-                              float(rng.uniform(0.25, 0.75))) for r in chunk]
+        imgs = [corrupt_image(Image.open(poster_path(movies.loc[int(z["movie_id"][r]), "poster_file"], root, interim)), DRIFT_KIND,
+                              float(rng.uniform(*DRIFT_RANGE))) for r in chunk]
         dark[chunk] = image_features(imgs)
-        log(f"[retrain] vue sombre : {min(s + 512, len(rows))}/{len(rows)}")
+        log(f"[retrain] vue {DRIFT_KIND} : {min(s + 512, len(rows))}/{len(rows)}")
     z["image_aug"] = dark.astype(np.float32)
     DRIFT_DIR.mkdir(parents=True, exist_ok=True)
     np.savez_compressed(DRIFT_DIR / "items.npz", **z)
@@ -73,9 +74,9 @@ def evaluate_pair(params: dict[str, Any], champion_ckpt: Path, challenger_ckpt: 
         mdl = load_model(ckpt, dev)
         out[name] = {"val_rmse": rmse(val.y, predict(mdl, data.loader(val, False, 0), dev)["pred"]),
                      "test_rmse": rmse(test.y, predict(mdl, data.loader(test, False, 0), dev)["pred"])}
-        for lvl in ("0.5", "0.25"):
-            out[name][f"prod_dark_{lvl}_rmse"] = rmse(test.y, predict(
-                mdl, data.loader(test, False, 0), dev, hook=feature_hook("image", cz[f"image__dark__{lvl}"], lookup))["pred"])
+        for lvl in DRIFT_EVAL:
+            out[name][f"prod_{DRIFT_KIND}_{lvl}_rmse"] = rmse(test.y, predict(
+                mdl, data.loader(test, False, 0), dev, hook=feature_hook("image", cz[f"image__{DRIFT_KIND}__{lvl}"], lookup))["pred"])
     return out
 
 
@@ -93,7 +94,10 @@ def run(params: dict[str, Any], force: bool = False, min_gain: float = 0.005, ma
     res = {"trigger": json.loads(flag.read_text(encoding="utf-8")) if flag.exists() else "forced",
            "comparison": evaluate_pair(params, run_dir(params, model, seed) / "model.pt", tmp / "model.pt")}
     ch, cl = res["comparison"]["champion"], res["comparison"]["challenger"]
-    gain = ch["prod_dark_0.25_rmse"] - cl["prod_dark_0.25_rmse"]
+    # gain moyen sur TOUS les niveaux de dérive évalués (une première version ne regardait que le niveau le plus fort
+    # et a promu un challenger moins bon aux niveaux intermédiaires : voir reports/monitoring/retrain_report.json)
+    keys = [f"prod_{DRIFT_KIND}_{lvl}_rmse" for lvl in DRIFT_EVAL]
+    gain = float(np.mean([ch[k] - cl[k] for k in keys]))
     val_loss = cl["val_rmse"] - ch["val_rmse"]
     res["criteria"] = {"min_gain": min_gain, "max_val_loss": max_val_loss, "gain_prod": gain, "val_loss": val_loss}
     res["promote"] = bool(gain >= min_gain and val_loss <= max_val_loss)
@@ -129,15 +133,40 @@ def promote(params: dict[str, Any], ckpt: Path, model: str, seed: int, metrics: 
     return {"previous": int(old.version), "champion": int(new.version)}
 
 
+def rollback(params: dict[str, Any], reason: str) -> dict[str, Any]:
+    """Retour arrière : l'alias « champion » revient sur la version « previous » (la version écartée reste tracée)."""
+    from mlflow.tracking import MlflowClient
+
+    from ..evaluation.select import REGISTERED
+
+    client = MlflowClient(tracking_uri=params["tracking"]["tracking_uri"])
+    bad = client.get_model_version_by_alias(REGISTERED, "champion")
+    prev = client.get_model_version_by_alias(REGISTERED, "previous")
+    client.set_registered_model_alias(REGISTERED, "champion", prev.version)
+    client.set_registered_model_alias(REGISTERED, "rejected", bad.version)
+    client.set_model_version_tag(REGISTERED, bad.version, "rollback_reason", reason)
+    res = {"rolled_back": int(bad.version), "champion": int(prev.version), "reason": reason}
+    rep = Path("reports/monitoring/retrain_report.json")
+    if rep.exists():
+        r = json.loads(rep.read_text(encoding="utf-8"))
+        r["rollback"] = res
+        write_json(rep, r)
+    return res
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--params", default="configs/params.yaml")
     ap.add_argument("--prepare", action="store_true")
     ap.add_argument("--force", action="store_true")
+    ap.add_argument("--rollback", metavar="RAISON", help="remet la version « previous » en champion")
     a = ap.parse_args()
     params = load_params(a.params)
     if a.prepare:
         prepare(params)
+        return
+    if a.rollback:
+        print(json.dumps(rollback(params, a.rollback), indent=2, ensure_ascii=False))
         return
     print(json.dumps(run(params, a.force), indent=2, ensure_ascii=False))
 

@@ -129,9 +129,10 @@
   une alerte si un test reste en alerte, si la latence p95 dépasse 1 s ou si le taux d'erreurs dépasse 5 %. Grafana
   affiche un tableau de bord provisionné de 12 panneaux. Une alerte qui persiste deux fenêtres consécutives écrit
   une demande de réentraînement.</p>
-  <p><strong>Simulation d'une dérive progressive.</strong> Nous envoyons {{SIM_N}} requêtes de l'ensemble de test,
-  réparties en {{SIM_PHASES}} phases. D'une phase à l'autre, les affiches sont de plus en plus sombres (luminosité × 1,0
-  puis jusqu'à × 0,2). La vraie note est renvoyée sur <code>/feedback</code> après chaque requête.</p>
+  <p><strong>Simulation d'une dérive progressive.</strong> Scénario : la source des affiches passe
+  progressivement à des vignettes de mauvaise qualité. Nous envoyons {{SIM_N}} requêtes de l'ensemble de test,
+  réparties en {{SIM_PHASES}} phases ; l'affiche de chaque requête est floutée avec un rayon qui augmente d'une phase à
+  l'autre (0, 0, puis 1 jusqu'à 5). La vraie note est renvoyée sur <code>/feedback</code> après chaque requête.</p>
   {{IMG_SIM}}
   {{SIM_TABLE}}
   <!--F_SIM-->
@@ -139,7 +140,7 @@
   <h3>7.5 Boucle de réentraînement champion / challenger</h3>
   <p>Une demande de réentraînement lance <code>src.monitoring.retrain</code>. Le <strong>challenger</strong> est le
   même modèle, avec les mêmes hyperparamètres, réentraîné avec une augmentation qui reproduit la dérive observée (la
-  moitié des affiches assombries). Le champion et le challenger sont évalués sur les mêmes données. Le challenger est
+  moitié des affiches floutées, rayon tiré entre 1 et 5). Le champion et le challenger sont évalués sur les mêmes données. Le challenger est
   promu (alias <code>champion</code> ; l'ancien champion passe en <code>previous</code>, ce qui permet de revenir en
   arrière) seulement s'il gagne au moins 0,005 de RMSE sur les données dérivées et ne perd pas plus de 0,01 sur la
   validation propre.</p>

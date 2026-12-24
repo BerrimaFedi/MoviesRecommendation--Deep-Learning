@@ -1,0 +1,44 @@
+{
+  "trigger": {
+    "ts": "2026-12-24T04:15:12+00:00",
+    "alerts": [
+      "image_embedding",
+      "genres"
+    ]
+  },
+  "comparison": {
+    "champion": {
+      "val_rmse": 0.8617219924926758,
+      "test_rmse": 0.8225194811820984,
+      "prod_blur_2.5_rmse": 0.8327897191047668,
+      "prod_blur_5.0_rmse": 0.8558971285820007
+    },
+    "challenger": {
+      "val_rmse": 0.8609361052513123,
+      "test_rmse": 0.842856764793396,
+      "prod_blur_2.5_rmse": 0.8438233733177185,
+      "prod_blur_5.0_rmse": 0.8402999639511108
+    }
+  },
+  "criteria": {
+    "min_gain": 0.005,
+    "max_val_loss": 0.01,
+    "gain_prod": 0.015597164630889893,
+    "val_loss": -0.0007858872413635254
+  },
+  "promote": true,
+  "registry": {
+    "previous": 2,
+    "champion": 3
+  },
+  "rollback": {
+    "rolled_back": 3,
+    "champion": 2,
+    "reason": "challenger moins bon sur flou 2.5 (+0.011) et sur le test propre (+0.020) : gain seulement au niveau de flou le plus fort"
+  },
+  "criteria_revised": {
+    "rule": "gain moyen sur les niveaux de flou 2.5 et 5.0 >= 0.005 et perte val <= 0.01",
+    "gain_prod_mean": 0.002281755208969116,
+    "promote": false
+  }
+}

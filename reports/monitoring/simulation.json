@@ -1,0 +1,132 @@
+[
+  {
+    "phase": 0,
+    "kind": "blur",
+    "level": 0.0,
+    "rmse": 0.8829446330319926,
+    "latency_p50_ms": 81.95,
+    "monitor": {
+      "status": "alert",
+      "alerts": [
+        "release_year_z"
+      ],
+      "image_mmd2": 0.006446810957404514,
+      "image_p": 0.4975124378109453,
+      "text_mmd2": 0.007560317885229262,
+      "window_rmse": 0.8829446330319926,
+      "retrain_requested": true
+    }
+  },
+  {
+    "phase": 1,
+    "kind": "blur",
+    "level": 0.0,
+    "rmse": 0.9361702569511595,
+    "latency_p50_ms": 80.65,
+    "monitor": {
+      "status": "alert",
+      "alerts": [
+        "predictions"
+      ],
+      "image_mmd2": 0.003058448525678603,
+      "image_p": 0.9303482587064676,
+      "text_mmd2": 0.005558950634724891,
+      "window_rmse": 0.9075075564423692,
+      "retrain_requested": true
+    }
+  },
+  {
+    "phase": 2,
+    "kind": "blur",
+    "level": 1.0,
+    "rmse": 0.882011706271521,
+    "latency_p50_ms": 81.3,
+    "monitor": {
+      "status": "alert",
+      "alerts": [
+        "release_year_z"
+      ],
+      "image_mmd2": 0.005248333479579204,
+      "image_p": 0.32338308457711445,
+      "text_mmd2": 0.0055755319978141316,
+      "window_rmse": 0.9239403011017541,
+      "retrain_requested": true
+    }
+  },
+  {
+    "phase": 3,
+    "kind": "blur",
+    "level": 1.5,
+    "rmse": 0.7745436828653802,
+    "latency_p50_ms": 80.9,
+    "monitor": {
+      "status": "alert",
+      "alerts": [
+        "release_year_z"
+      ],
+      "image_mmd2": 0.013479768382455903,
+      "image_p": 0.004975124378109453,
+      "text_mmd2": 0.004950861639731907,
+      "window_rmse": 0.7924553110428373,
+      "retrain_requested": true
+    }
+  },
+  {
+    "phase": 4,
+    "kind": "blur",
+    "level": 2.5,
+    "rmse": 0.8905370055945645,
+    "latency_p50_ms": 77.95,
+    "monitor": {
+      "status": "alert",
+      "alerts": [
+        "image_embedding",
+        "release_year_z",
+        "predictions"
+      ],
+      "image_mmd2": 0.029042570704462034,
+      "image_p": 0.004975124378109453,
+      "text_mmd2": 0.005558519975386367,
+      "window_rmse": 0.811824118882902,
+      "retrain_requested": true
+    }
+  },
+  {
+    "phase": 5,
+    "kind": "blur",
+    "level": 3.5,
+    "rmse": 0.7781458143133159,
+    "latency_p50_ms": 67.5,
+    "monitor": {
+      "status": "alert",
+      "alerts": [
+        "image_embedding",
+        "predictions"
+      ],
+      "image_mmd2": 0.07160266687051187,
+      "image_p": 0.004975124378109453,
+      "text_mmd2": 0.006464649524022592,
+      "window_rmse": 0.825017681628703,
+      "retrain_requested": true
+    }
+  },
+  {
+    "phase": 6,
+    "kind": "blur",
+    "level": 5.0,
+    "rmse": 0.9781013878939137,
+    "latency_p50_ms": 66.25,
+    "monitor": {
+      "status": "alert",
+      "alerts": [
+        "image_embedding",
+        "genres"
+      ],
+      "image_mmd2": 0.1293543833258024,
+      "image_p": 0.004975124378109453,
+      "text_mmd2": 0.007896420195263265,
+      "window_rmse": 0.9143421186842482,
+      "retrain_requested": true
+    }
+  }
+]

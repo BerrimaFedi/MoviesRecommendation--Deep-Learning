@@ -234,9 +234,10 @@ docker/run.sh python -m src.training.run_matrix --step optimize --workers 3   # 
 ```bash
 docker compose up --build                 # API :8000/docs · UI :8501 · MLflow :5000 · Prometheus :9090 · Grafana :3000
 python -m src.monitoring.loadtest --api http://localhost:8000          # latence p50/p95, débit
-python -m src.monitoring.simulate --api http://localhost:8000          # flux avec dérive progressive (affiches sombres)
+python -m src.monitoring.simulate --api http://localhost:8000          # flux avec dérive progressive (affiches floues)
 docker compose exec monitor python -m src.monitoring.drift_monitor --once   # rapport de dérive
 docker/run.sh python -m src.monitoring.retrain --prepare && docker/run.sh python -m src.monitoring.retrain
+docker/run.sh python -m src.monitoring.retrain --rollback "raison"   # retour arrière : alias champion ← previous
 ```
 
 - **Modèle servi** : chargé depuis le registre MLflow (`models:/movies-recommender@champion`), bundle pyfunc contenant le

@@ -231,12 +231,21 @@ def main() -> None:
     ap.add_argument("--set", dest="overrides", action="append", default=[])
     ap.add_argument("--no-register", action="store_true")
     ap.add_argument("--card-only", action="store_true", help="régénère seulement la fiche modèle (après robustness)")
+    ap.add_argument("--register-only", action="store_true",
+                    help="réenregistre le modèle déjà retenu (nouveau bundle) sans refaire la sélection")
     a = ap.parse_args()
     params = load_params(a.params, a.overrides)
     if a.card_only:
         res = read_json(Path(params["paths"]["reports"]) / "selection.json")
         write_text(Path("docs/model_card.md"), model_card(params, res, res.get("registry")))
         print("[sélection] fiche modèle régénérée")
+        return
+    if a.register_only:
+        res = read_json(Path(params["paths"]["reports"]) / "selection.json")
+        res["registry"] = register(params, res)
+        write_json(Path(params["paths"]["reports"]) / "selection.json", res)
+        write_text(Path("docs/model_card.md"), model_card(params, res, res["registry"]))
+        print(f"[sélection] {res['chosen']} réenregistré : {res['registry']}")
         return
     res = run(params)
     reg = None if a.no_register or params["tracking"]["backend"] != "mlflow" else register(params, res)

@@ -3,7 +3,7 @@
 > Générée par `src/evaluation/select.py` à partir des résultats ; ne pas éditer à la main.
 
 ## Détails du modèle
-- **Nom / version** : `movies-recommender` v1 (alias `champion`) — variante `late`, graine 42.
+- **Nom / version** : `movies-recommender` v2 (alias `champion`) — variante `late`, graine 42.
 - **Architecture** : encodeurs figés ResNet-50 (affiche, 2 048) et Sentence-BERT all-MiniLM-L6-v2 (synopsis, 384),
   MLP de métadonnées (42), embedding d'identifiant ; adaptateurs vers d = 128 ;
   module de fusion `late` ; tour utilisateur (identifiant + 30 notes passées) ;

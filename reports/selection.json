@@ -132,10 +132,10 @@
   },
   "registry": {
     "name": "movies-recommender",
-    "version": 1,
+    "version": 2,
     "alias": "champion",
-    "run_id": "4fbd340533924bd7b512b82410093531",
+    "run_id": "a5ac9c649a9e4bf6adbd31c4e326d514",
     "model_uri": "models:/movies-recommender@champion",
-    "logged_model": "models:/m-3275cb97005147b6a39990df481d0587"
+    "logged_model": "models:/m-d06c731c854d4416ac10c5d58b68a6b5"
   }
 }

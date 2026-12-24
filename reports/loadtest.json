@@ -1,0 +1,29 @@
+{
+  "catalogue": {
+    "requests": 400,
+    "concurrency": 4,
+    "errors": 0,
+    "p50_ms": 24.18519999991986,
+    "p95_ms": 30.766930002391742,
+    "p99_ms": 37.37466800223043,
+    "throughput_rps": 161.77494290554296
+  },
+  "nouveau_film_meta": {
+    "requests": 400,
+    "concurrency": 4,
+    "errors": 0,
+    "p50_ms": 119.67065000135335,
+    "p95_ms": 131.83668499859778,
+    "p99_ms": 139.2070950016568,
+    "throughput_rps": 32.99390741104925
+  },
+  "nouveau_film_texte": {
+    "requests": 400,
+    "concurrency": 4,
+    "errors": 0,
+    "p50_ms": 196.06820000080916,
+    "p95_ms": 218.10737999658159,
+    "p99_ms": 561.4290220010279,
+    "throughput_rps": 19.215555868705643
+  }
+}

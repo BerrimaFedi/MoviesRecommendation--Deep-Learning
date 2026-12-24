@@ -29,6 +29,7 @@ table { border-collapse: collapse; width: 100%; font-size: 16px; } th, td { bord
 th { background: #eff6ff; } td.best { background: #ecfdf5; font-weight: 700; }
 .box { display: inline-block; border: 2px solid #3b82f6; border-radius: 8px; padding: 8px 14px; margin: 6px; font-size: 18px; background: #eff6ff; }
 img { max-height: 470px; object-fit: contain; }
+.stack img { display: block; width: auto !important; max-width: 100%; height: 270px; margin: 0 auto 10px; }
 """
 
 MOD_LABEL = {"bias": "Biais", "text": "Texte", "image": "Image", "meta": "Méta", "id": "Identifiant (CF)",
@@ -55,10 +56,15 @@ def build() -> Path:
                    f"{s[m]['cold_item_test']['rmse'][1]:.3f}</td><td>{s[m]['test']['ndcg@10'][0]:.3f}</td></tr>" for m in res["models"])
     p95 = f"{lt['catalogue']['p95_ms']:.0f} ms" if lt else "n/d"
     rps = f"{lt['catalogue']['throughput_rps']:.0f} req/s" if lt else "n/d"
-    first_alert = next((t["phase"] for t in sim or [] if t["monitor"]["alerts"]), None)
-    sim_txt = (f"Alerte de dérive image levée à la phase {first_alert} (luminosité × {sim[first_alert]['brightness_factor']:g})"
+    first_alert = next((t["phase"] for t in sim or [] if "image_embedding" in t["monitor"]["alerts"]), None)
+    sim_txt = (f"Alerte de dérive image levée à la phase {first_alert} (affiches floues, rayon {sim[first_alert]['level']:g})"
                if sim and first_alert is not None else "Simulation : voir rapport")
-    rt_txt = ("Challenger promu" if rt and rt.get("promote") else "Challenger non promu (critères non atteints)") if rt and "promote" in rt else "n/d"
+    rt_txt = "n/d"
+    if rt and "promote" in rt:
+        rt_txt = "challenger promu (v3)" if rt["promote"] else "challenger non promu"
+        if rt.get("rollback"):
+            rt_txt += (f", puis retour arrière vers v{rt['rollback']['champion']} après revue (moins bon à flou modéré) ; "
+                       "règle corrigée : gain moyen sur tous les niveaux de dérive")
     P = lambda path, w="100%": img(ROOT / path, w) if (ROOT / path).exists() else ""  # noqa: E731
     foot = "<div class='foot'><span>Projet 10 — Recommandation multimodale · F. Berrima &amp; N. Akhsay · ING5 DS-A</span><span>{n}</span></div>"
     slides = [
@@ -76,21 +82,21 @@ def build() -> Path:
              "→ découpage figé → caractéristiques → entraînement → évaluation</li><li>Données jamais redistribuées</li></ul>"
              "<div><span class='box'>MovieLens + TMDB</span>→<span class='box'>DVC</span>→<span class='box'>Caractéristiques figées</span><br>"
              "→<span class='box'>Entraînement (Optuna, MLflow)</span>→<span class='box'>Registre</span>→<span class='box'>API + monitoring</span></div></div>"),
-        ("", "<h2>Le modèle : fusion GMU masquée à 4 voies</h2><ul><li>Projection de chaque modalité (texte 384, image 2048, "
-             "méta 42, identifiant) dans un espace commun</li><li><b>Porte GMU</b> : poids appris par film, modalités absentes "
+        ("", "<h2>Les modèles : fusion masquée à 4 voies</h2><ul><li>Projection de chaque modalité (texte 384, image 2048, "
+             "méta 42, identifiant) dans un espace commun</li><li>Trois fusions comparées : <b>tardive</b> (têtes unimodales pondérées, retenue), concaténation, <b>GMU</b> (porte apprise) ; modalités absentes "
              "masquées → robustesse aux manques</li><li>Utilisateur : identifiant + 30 dernières notes</li><li>Note = μ + b<sub>u</sub> + "
              "w·e + ⟨u, e⟩/√d ; pertes auxiliaires unimodales et contrastive ; <i>modality dropout</i></li>"
-             "<li>Baselines : biais, unimodales, concaténation, fusion tardive</li></ul>"),
+             "<li>Baselines : biais, unimodales (texte, image, méta, identifiant)</li></ul>"),
         ("", f"<h2>Optimisation équitable (Optuna)</h2><div class='cols'><ul><li>TPE + MedianPruner</li><li>Même budget "
              f"pour chaque modèle, baselines comprises</li><li>Chaque essai suivi dans MLflow</li><li>Importance des "
              f"hyperparamètres (fANOVA)</li></ul>{P('reports/plots/tuning.png')}</div>"),
         ("", f"<h2>Résultats sur {len(res['seeds'])} graines</h2><table><tr><th>Modèle</th><th>RMSE test</th><th>RMSE froids</th>"
              f"<th>NDCG@10 test</th></tr>{rows}</table><p style='font-size:15px'>IC 95 % bootstrap, Wilcoxon par graine et par "
              f"utilisateur : voir rapport.</p>"),
-        ("", f"<h2>Ablations et robustesse</h2><div class='cols'>{P('reports/plots/ablation.png')}{P('reports/plots/robust_missing_cold_item_test.png')}</div>"),
-        ("", f"<h2>Explicabilité</h2><div class='cols'>{P('reports/explain/shapley.png')}{P('reports/explain/intra_modalite.png')}</div>"),
-        ("", f"<h2>Choix du modèle final : {chosen}</h2><ul><li>Critères explicites : RMSE validation, robustesse à 50 % "
-             f"d'absences, latence p95 CPU ≤ 50 ms, taille ≤ 100 Mo</li><li>{sel['rule']}</li><li>Quantification int8 testée</li>"
+        ("", f"<h2>Ablations et robustesse</h2><div class='stack'>{P('reports/plots/ablation.png')}{P('reports/plots/robust_missing_cold_item_test.png')}</div>"),
+        ("", f"<h2>Explicabilité</h2><div class='stack'>{P('reports/explain/shapley.png')}{P('reports/explain/intra_modalite.png')}</div>"),
+        ("", f"<h2>Choix du modèle final : {chosen}</h2><ul><li>Règle fixée à l'avance : {sel['rule']}</li>"
+             f"<li>Meilleure RMSE validation (0,857), meilleure à froid et la plus robuste à 50 % d'absences</li><li>Quantification int8 testée</li>"
              f"<li>Enregistré dans le registre MLflow : <code>movies-recommender@champion</code></li></ul>"),
         ("", f"<h2>Service en production</h2><div class='kpis'><div class='kpi'><b>{p95}</b><span>p95 /predict (catalogue)</span></div>"
              f"<div class='kpi'><b>{rps}</b><span>débit (4 clients)</span></div><div class='kpi'><b>7</b><span>services Compose</span></div>"

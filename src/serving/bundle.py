@@ -5,7 +5,7 @@ bundle/
 ├── items.npz         représentations du catalogue (texte, image, méta, masques, indice appris)
 ├── catalog.parquet   movie_id, titre, année, genres, langue (interface de démonstration)
 ├── history.parquet   notes passées connues (user_id, movie_id, rating, timestamp) pour les profils
-├── reference.npz     échantillon de référence (train) pour la surveillance de dérive
+├── reference.npz     échantillon de référence (trafic de validation) pour la surveillance de dérive
 └── config.json       variante, modalités, vocabulaire utilisateurs, statistiques méta, métriques, versions
 """
 from __future__ import annotations
@@ -53,10 +53,13 @@ def build_bundle(params: dict[str, Any], model: MultimodalRecommender, out: Path
     movies[["movie_id", "title", "release_year", "genres_unified", "original_language"]].to_parquet(out / "catalog.parquet", index=False)
     ratings.loc[ratings["split"].isin(HISTORY_SPLITS), ["user_id", "movie_id", "rating", "timestamp"]].to_parquet(
         out / "history.parquet", index=False)
-    # référence pour la dérive : films vus à l'entraînement
-    train_rows = np.isin(store.movie_id, ratings.loc[ratings["split"] == "train", "movie_id"].unique())
+    # référence pour la dérive : le trafic de validation (une ligne par note, donc pondéré par la popularité comme
+    # le trafic réel), dernier état observé avant le déploiement. Un tirage uniforme sur les films du catalogue
+    # sous-représenterait les films populaires et ferait lever de fausses alertes sur un trafic sain.
+    row_of = {int(m): i for i, m in enumerate(store.movie_id)}
+    val_rows = np.array([row_of[int(m)] for m in ratings.loc[ratings["split"] == "val", "movie_id"] if int(m) in row_of])
     rng = np.random.default_rng(0)
-    pick = rng.choice(np.flatnonzero(train_rows), size=min(3000, int(train_rows.sum())), replace=False)
+    pick = rng.choice(val_rows, size=min(3000, len(val_rows)), replace=False)
     ref = {"text": store.feats["text"][pick], "image": store.feats["image"][pick], "meta": store.feats["meta"][pick],
            "mask": store.mask[pick].astype(np.int8)}
     for m in ("text", "image"):                       # ACP de référence (16 axes) pour la surveillance de dérive

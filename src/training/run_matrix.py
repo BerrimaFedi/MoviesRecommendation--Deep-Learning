@@ -26,6 +26,12 @@ def run(cmd: list[str], log: Path) -> int:
         return subprocess.run(cmd, stdout=f, stderr=subprocess.STDOUT).returncode
 
 
+def job_optimize(model: str, logs: Path) -> tuple[str, int, float]:
+    t0 = time.time()
+    code = run([sys.executable, "-m", "src.tuning.optimize", "--model", model], logs / f"optimize_{model}.log")
+    return f"optimize {model}", code, time.time() - t0
+
+
 def job(model: str, seed: int, logs: Path) -> tuple[str, int, float]:
     t0 = time.time()
     py = sys.executable
@@ -42,8 +48,19 @@ def main() -> None:
     ap.add_argument("--params", default="configs/params.yaml")
     ap.add_argument("--workers", type=int, default=3)
     ap.add_argument("--models", nargs="*")
+    ap.add_argument("--step", choices=["train", "optimize"], default="train")
     a = ap.parse_args()
-    tp = load_params(a.params)["train"]
+    params = load_params(a.params)
+    if a.step == "optimize":
+        models = a.models or params["tuning"]["models"]
+        logs = Path("logs/matrix")
+        with ThreadPoolExecutor(max_workers=a.workers) as ex:
+            for f in as_completed([ex.submit(job_optimize, m, logs) for m in models]):
+                name, code, dt = f.result()
+                print(f"[matrice] {name} : {'ok' if code == 0 else f'ÉCHEC ({code})'} en {dt / 60:.1f} min", flush=True)
+        subprocess.run([sys.executable, "-m", "dvc", "commit", "-f", "optimize"], check=True)
+        return
+    tp = params["train"]
     models = a.models or tp["models"]
     combos = list(itertools.product(models, tp["seeds"]))
     # les plus longs d'abord (fusions), pour équilibrer les processus

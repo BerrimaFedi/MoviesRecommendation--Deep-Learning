@@ -43,6 +43,35 @@ def bootstrap_diff(y: np.ndarray, pa: np.ndarray, pb: np.ndarray, n: int = 2000,
             "ci_high": float(np.percentile(d, 97.5)), "p_a_not_better": float((d >= 0).mean())}
 
 
+def bootstrap_ci(y: np.ndarray, p: np.ndarray, n: int = 2000, seed: int = 0) -> list[float]:
+    """IC 95 % de la RMSE par bootstrap sur les lignes de test."""
+    rng = np.random.default_rng(seed)
+    e = (p - y) ** 2
+    idx = rng.integers(0, len(y), size=(n, len(y)))
+    r = np.sqrt(e[idx].mean(axis=1))
+    return [float(np.percentile(r, 2.5)), float(np.percentile(r, 97.5))]
+
+
+def wilcoxon_users(users: np.ndarray, y: np.ndarray, pa: np.ndarray, pb: np.ndarray) -> dict[str, float]:
+    """Wilcoxon apparié sur la RMSE par utilisateur (a vs b) : unités indépendantes = utilisateurs."""
+    from scipy.stats import wilcoxon
+
+    df = pd.DataFrame({"u": users, "ea": (pa - y) ** 2, "eb": (pb - y) ** 2}).groupby("u").mean()
+    d = np.sqrt(df["ea"]) - np.sqrt(df["eb"])
+    d = d[d != 0]
+    if len(d) < 10:
+        return {"n_users": int(len(d)), "p": float("nan")}
+    return {"n_users": int(len(d)), "p": float(wilcoxon(d).pvalue), "share_a_better": float((d < 0).mean())}
+
+
+def wilcoxon_seeds(diffs: list[float]) -> float:
+    """Wilcoxon sur les différences par graine (n = 5 : p minimal exact = 0,0625 en bilatéral)."""
+    from scipy.stats import wilcoxon
+
+    d = [x for x in diffs if x != 0]
+    return float(wilcoxon(d).pvalue) if len(d) >= 2 else float("nan")
+
+
 def popularity(ratings: pd.DataFrame, thr: float) -> dict[str, Any]:
     counts = ratings[ratings["split"] == "train"].groupby("movie_id").size()
     out = {}
@@ -127,6 +156,12 @@ def compare(params: dict[str, Any]) -> dict[str, Any]:
         arr = [np.load(eval_dir(params, m, s) / "preds.npz") for s in seeds]
         return arr[0][f"{split}_y"], np.mean([a[f"{split}_pred"] for a in arr], axis=0)
 
+    ratings = pd.read_parquet(Path(params["paths"]["processed"]) / "ratings.parquet")
+    ratings = ratings.sort_values(["timestamp", "user_id", "movie_id"], kind="stable")
+    for m in models:                                    # IC 95 % bootstrap (prédictions moyennées sur les graines)
+        for split in ("test", "cold_item_test"):
+            y, pm = avg_pred(m, split)
+            summary[m][split]["rmse_ci95"] = bootstrap_ci(y, pm)
     unimodal = [m for m in models if m in ("text", "image", "meta", "id")]
     sig: dict[str, Any] = {}
     if "gmu" in models and unimodal:
@@ -142,10 +177,13 @@ def compare(params: dict[str, Any]) -> dict[str, Any]:
                 y, pa = avg_pred(a, split)
                 _, pb = avg_pred(ref, split)
                 per_seed = [runs[a][s][split]["rmse"] - runs[ref][s][split]["rmse"] for s in seeds]
+                users = ratings.loc[ratings["split"] == split, "user_id"].to_numpy()
+                if len(users) != len(y):
+                    users = np.arange(len(y))
                 sig[f"{a}_vs_{ref}_{split}"] = {"a": a, "b": ref, "split": split, **bootstrap_diff(y, pa, pb),
-                                                "per_seed_diff": _ms(per_seed)}
+                                                "per_seed_diff": _ms(per_seed), "wilcoxon_seeds_p": wilcoxon_seeds(per_seed),
+                                                "wilcoxon_users": wilcoxon_users(users, y, pa, pb)}
         summary["_best_unimodal"] = best_uni
-    ratings = pd.read_parquet(Path(params["paths"]["processed"]) / "ratings.parquet")
     result = {"models": models, "seeds": seeds, "summary": summary, "significance": sig,
               "popularity": popularity(ratings, thr)}
     return result
@@ -171,7 +209,8 @@ def to_markdown(res: dict[str, Any]) -> str:
     for v in res["significance"].values():
         lines.append(f"- {v['a']} vs {v['b']} ({v['split']}) : Δ = {v['diff']:+.4f} "
                      f"[{v['ci_low']:+.4f} ; {v['ci_high']:+.4f}] ; par graine {v['per_seed_diff'][0]:+.4f} ± "
-                     f"{v['per_seed_diff'][1]:.4f}")
+                     f"{v['per_seed_diff'][1]:.4f} (Wilcoxon graines p = {v.get('wilcoxon_seeds_p', float('nan')):.3f} ; "
+                     f"Wilcoxon utilisateurs p = {v.get('wilcoxon_users', {}).get('p', float('nan')):.2g})")
     for m in res["models"]:
         if "masked" in s[m]:
             lines += ["", f"## Masquage d'une modalité au test — {s[m]['label']}", "",

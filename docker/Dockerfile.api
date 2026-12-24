@@ -1,0 +1,30 @@
+# Image de service (API d'inférence + moniteur de dérive) — multi-étapes, CPU, sans privilèges root.
+#   docker build -f docker/Dockerfile.api -t movies-api .
+# ---- étape 1 : dépendances et modèles pré-entraînés figés (téléchargés une fois, à la construction) ----
+FROM python:3.13-slim AS builder
+ENV PIP_NO_CACHE_DIR=1 PIP_DISABLE_PIP_VERSION_CHECK=1
+RUN python -m venv /opt/venv
+ENV PATH=/opt/venv/bin:$PATH TORCH_HOME=/opt/models/torch HF_HOME=/opt/models/hf
+RUN pip install torch==2.15.0 torchvision==0.29.2 --index-url https://download.pytorch.org/whl/cpu
+COPY docker/requirements-api.txt /tmp/
+RUN pip install -r /tmp/requirements-api.txt
+RUN python -c "from torchvision.models import resnet50, ResNet50_Weights; resnet50(weights=ResNet50_Weights.IMAGENET1K_V2)" \
+ && python -c "from sentence_transformers import SentenceTransformer; SentenceTransformer('sentence-transformers/all-MiniLM-L6-v2')" \
+ && find /opt/venv -name '__pycache__' -prune -exec rm -rf {} + \
+ && rm -rf /opt/venv/lib/python3.13/site-packages/torch/include /opt/venv/lib/python3.13/site-packages/torch/test
+
+# ---- étape 2 : exécution ----
+FROM python:3.13-slim
+ENV PATH=/opt/venv/bin:$PATH TORCH_HOME=/opt/models/torch HF_HOME=/opt/models/hf HF_HUB_OFFLINE=1 \
+    PYTHONUNBUFFERED=1 PYTHONDONTWRITEBYTECODE=1 MPLBACKEND=Agg
+RUN useradd --create-home --uid 1000 app
+COPY --from=builder /opt/venv /opt/venv
+COPY --from=builder --chown=app /opt/models /opt/models
+WORKDIR /app
+COPY --chown=app src ./src
+COPY --chown=app configs ./configs
+USER app
+EXPOSE 8000
+HEALTHCHECK --interval=30s --timeout=5s --start-period=90s \
+  CMD python -c "import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://localhost:8000/health', timeout=4).status == 200 else 1)"
+CMD ["uvicorn", "src.api.app:app", "--host", "0.0.0.0", "--port", "8000"]

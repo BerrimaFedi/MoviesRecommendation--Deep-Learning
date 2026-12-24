@@ -1,0 +1,98 @@
+# CI/CD du service (Tâche 6) : tests → construction de l'image → test de l'image (/health, /predict)
+# → publication sur GitHub Container Registry → déploiement (étiquette v*).
+name: deploy
+
+on:
+  push:
+    branches: ["**"]
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  packages: write
+
+
+jobs:
+  test-build-publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Noms des images (minuscules, exigé par Docker et ghcr.io)
+        run: |
+          owner="$(echo "${{ github.repository_owner }}" | tr '[:upper:]' '[:lower:]')"
+          echo "API_IMAGE=ghcr.io/$owner/movies-recommender-api" >> "$GITHUB_ENV"
+          echo "UI_IMAGE=ghcr.io/$owner/movies-recommender-ui" >> "$GITHUB_ENV"
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.13", cache: pip}
+
+      - name: Dépendances
+        run: |
+          pip install -r requirements.txt -r requirements-serve.txt
+          pip install torch==2.15.0 torchvision==0.29.2 --index-url https://download.pytorch.org/whl/cpu
+          pip install matplotlib==3.11.2 sentence-transformers==6.3.0 mlflow==3.18.0
+
+      - name: Tests (API, service, modèle)
+        run: pytest -q tests/test_api.py tests/test_serving.py tests/test_models.py
+
+      - name: Bundle de test (échantillon synthétique)
+        run: |
+          python -m src.pipeline --params configs/params.ci.yaml
+          python -m src.serving.make_bundle --params configs/params.ci.yaml --model gmu --seed 42 --out build/bundle
+
+      - name: Libérer de l'espace disque (PyTorch installé deux fois, tests et image)
+        run: |
+          df -h /
+          pip cache purge || true
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL /usr/local/share/boost
+          docker system prune -af
+          df -h /
+
+      - name: Construction des images
+        run: |
+          docker build -f docker/Dockerfile.api -t "$API_IMAGE:ci" .
+          docker build -f docker/Dockerfile.ui -t "$UI_IMAGE:ci" .
+
+      - name: Test de l'image (/health puis /predict)
+        run: |
+          docker run -d --name api -p 8000:8000 -e BUNDLE_DIR=/bundle -v "$PWD/build/bundle:/bundle:ro" "$API_IMAGE:ci"
+          for i in $(seq 1 60); do curl -fs localhost:8000/health && break; sleep 3; done
+          curl -fs localhost:8000/health | tee health.json | grep -q '"model_loaded":true'
+          curl -fs -X POST localhost:8000/predict -F 'data={"user_id":1,"movie_id":1}' | tee predict.json
+          grep -q '"prediction"' predict.json
+          curl -fs -X POST localhost:8000/predict -F 'data={"genres":["Comedy"],"year":2020}' | grep -q '"missing_modalities"'
+          test "$(curl -s -o /dev/null -w '%{http_code}' -X POST localhost:8000/predict -F 'data={"year":1500}')" = "422"
+          docker logs api | tail -20
+
+      - name: Publication (ghcr.io)
+        if: github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/')
+        run: |
+          echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
+          TAG="${GITHUB_REF_NAME//\//-}"
+          for img in "$API_IMAGE" "$UI_IMAGE"; do
+            docker tag "$img:ci" "$img:$TAG" && docker push "$img:$TAG"
+            docker tag "$img:ci" "$img:latest" && docker push "$img:latest"
+          done
+
+  deploy:
+    # Cible retenue : déploiement local / serveur via docker compose (voir rapport : modèle + encodeurs ≈ 1 Go,
+    # 3 Go de RAM, données sous licence MovieLens/TMDB non redistribuables). Pour une étiquette v*, on publie une
+    # « release » avec docker-compose.yml et la configuration de surveillance : `docker compose pull && docker compose up`.
+    needs: test-build-publish
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Noms des images (minuscules)
+        run: |
+          owner="$(echo "${{ github.repository_owner }}" | tr '[:upper:]' '[:lower:]')"
+          echo "API_IMAGE=ghcr.io/$owner/movies-recommender-api" >> "$GITHUB_ENV"
+          echo "UI_IMAGE=ghcr.io/$owner/movies-recommender-ui" >> "$GITHUB_ENV"
+      - name: Paquet de déploiement
+        run: tar czf deploy-${GITHUB_REF_NAME}.tgz docker-compose.yml monitoring README.md docs/model_card.md
+      - name: Release GitHub
+        env: {GH_TOKEN: "${{ secrets.GITHUB_TOKEN }}"}
+        run: |
+          gh release create "$GITHUB_REF_NAME" "deploy-${GITHUB_REF_NAME}.tgz" --title "$GITHUB_REF_NAME" \
+            --notes "Images : $API_IMAGE:$GITHUB_REF_NAME, $UI_IMAGE:$GITHUB_REF_NAME. Déploiement : docker compose pull && docker compose up -d."

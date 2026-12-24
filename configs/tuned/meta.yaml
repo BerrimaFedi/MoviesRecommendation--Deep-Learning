@@ -1,0 +1,10 @@
+# Meilleurs hyperparamètres Optuna pour « meta » (val RMSE 0.8666, essai 10).
+# Généré par src/tuning/optimize.py — ne pas éditer à la main.
+overrides:
+  fusion.d_model: 64
+  fusion.dropout: 0.3183050439711673
+  train.batch_size: 1024
+  train.lr: 0.0001616013346963379
+  train.lr_encoders: 3.74098456916392e-05
+  train.weight_decay: 0.0006272891806269299
+val_rmse: 0.8665835857391357

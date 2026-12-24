@@ -1,0 +1,9 @@
+# Meilleurs hyperparamètres Optuna pour « id » (val RMSE 0.8690, essai 11).
+# Généré par src/tuning/optimize.py — ne pas éditer à la main.
+overrides:
+  fusion.d_model: 256
+  fusion.dropout: 0.3388445719556563
+  train.batch_size: 512
+  train.lr: 0.002572611278575739
+  train.weight_decay: 7.55094072134728e-05
+val_rmse: 0.8690042495727539

@@ -1,0 +1,148 @@
+<div class="print-bar">
+  <button class="btn-print" onclick="window.print()">🖨️ Enregistrer ce rapport en PDF (Ctrl+P)</button>
+</div>
+
+<div class="container">
+
+  <div class="header">
+    <div class="header-left">
+      <h1>Projet 10 — Système de Recommandation Multimédia</h1>
+      <p class="sub">Tâche 5 : Évaluation approfondie, optimisation et explicabilité</p>
+    </div>
+    <div class="header-right">
+      <strong>Membres :</strong> Fedi Berrima &amp; Nadia Akhsay<br>
+      <strong>Classe :</strong> ING5 DS-A<br>
+      <strong>Module :</strong> Deep Learning (2026–2027)
+    </div>
+  </div>
+
+  <div class="kpi-grid">
+    <div class="kpi-card"><div class="val">{{N_TRIALS}}</div><div class="lbl">Essais Optuna (MLflow)</div></div>
+    <div class="kpi-card"><div class="val">{{N_SEEDS}}</div><div class="lbl">Graines par modèle</div></div>
+    <div class="kpi-card"><div class="val">{{CHOSEN}}</div><div class="lbl">Modèle final retenu</div></div>
+    <div class="kpi-card"><div class="val">v{{REG_VERSION}}</div><div class="lbl">Registre MLflow (champion)</div></div>
+  </div>
+
+  <p>La Tâche 4 a donné de premiers résultats, avec une fusion GMU meilleure seulement sur les films froids et
+  instable d'une graine à l'autre. La Tâche 5 les <strong>consolide</strong> : protocole statistique plus strict
+  ({{N_SEEDS}} graines, intervalles de confiance, tests appariés), <strong>optimisation équitable</strong> de toutes les
+  variantes, <strong>ablations</strong>, <strong>robustesse</strong> en conditions dégradées, <strong>explicabilité</strong>
+  évaluée, puis <strong>choix du modèle final</strong> selon des critères explicites, enregistré dans le registre MLflow
+  pour la Tâche 6. Tout est relancé par <code>dvc repro</code> (étapes <code>optimize</code>, <code>train</code>,
+  <code>evaluate</code>, <code>compare</code>, <code>ablation</code>, <code>robustness</code>, <code>explain</code>,
+  <code>select</code>) dans un conteneur GPU reproductible (<code>docker/Dockerfile.gpu</code>).</p>
+
+  <!-- ================================================================ 1 -->
+  <h2><span class="badge">1</span> Optimisation des hyperparamètres (Partie B)</h2>
+  <p><strong>Outil :</strong> Optuna, échantillonneur bayésien TPE et élagage <em>MedianPruner</em> (un essai est arrêté
+  si, après 2 époques, sa RMSE de validation est moins bonne que la médiane des essais précédents au même stade).
+  <strong>Budget fixe déclaré à l'avance :</strong> 12 essais de 10 époques maximum <strong>pour chaque variante</strong> —
+  les baselines (unimodales, fusions simples) ont exactement le même budget que la fusion retenue.
+  <strong>Objectif :</strong> RMSE de validation uniquement. <strong>Traçabilité :</strong> chaque essai est un run MLflow
+  imbriqué sous le run de l'étude ; lancement par l'étape DVC <code>optimize</code> ; meilleurs réglages écrits dans
+  <code>configs/tuned/&lt;modèle&gt;.yaml</code> et appliqués automatiquement à l'entraînement.</p>
+  <table>
+    <tr><th style="width:26%">Hyperparamètre</th><th style="width:22%">Espace</th><th>Justification</th></tr>
+    <tr><td>lr fusion / tête / embeddings</td><td>10⁻⁴ – 3·10⁻³ (log)</td><td>Le sur-apprentissage rapide de la Tâche 4 suggère des taux plus faibles.</td></tr>
+    <tr><td>lr adaptateurs d'encodeurs</td><td>10⁻⁵ – 10⁻³ (log)</td><td>Taux différencié : les adaptateurs reçoivent des représentations pré-entraînées.</td></tr>
+    <tr><td>Taille de lot</td><td>512 / 1 024 / 2 048</td><td>Compromis bruit du gradient / vitesse sur GTX 1650.</td></tr>
+    <tr><td>Dimension commune d</td><td>64 / 128 / 256</td><td>256 en Tâche 4 ; un modèle plus petit sur-apprend peut-être moins.</td></tr>
+    <tr><td>Dropout, weight decay</td><td>0–0,5 ; 10⁻⁶–10⁻² (log)</td><td>Régularisation (sur-apprentissage observé).</td></tr>
+    <tr><td>Modality dropout / id dropout</td><td>0–0,5 / 0,2–0,9</td><td>La porte sur-pondérait l'identifiant : un id dropout plus fort pourrait corriger.</td></tr>
+    <tr><td>λ unimodal / λ contrastif</td><td>0–1 / 0–0,3</td><td>Poids des pertes auxiliaires contre le déséquilibre entre modalités.</td></tr>
+    <tr><td>Dégel des encodeurs</td><td>non exploré</td><td>Représentations figées en cache : un dégel imposerait de réencoder 9 700 affiches à chaque époque (hors budget GPU).</td></tr>
+  </table>
+  {{TUNING_TABLE}}
+  {{IMG_TUNING}}
+  <!--ANALYSIS_TUNING-->
+
+  <div class="page-break"></div>
+  <!-- ================================================================ 2 -->
+  <h2><span class="badge">2</span> Protocole d'évaluation rigoureux (Partie A)</h2>
+  <p><strong>Variabilité :</strong> chaque variante optimisée est réentraînée sur {{N_SEEDS}} graines.
+  <strong>Incertitude :</strong> moyenne ± écart-type et IC 95 % par bootstrap (2 000 tirages des lignes de test).
+  <strong>Tests :</strong> la tâche est une régression (pas de McNemar) : test de Wilcoxon sur les RMSE par graine
+  (avec 5 graines, la p-valeur exacte minimale bilatérale est 0,0625 : ce test ne peut pas conclure seul) et
+  <strong>test de Wilcoxon apparié par utilisateur</strong> (RMSE de chaque utilisateur sous les deux modèles, unités
+  indépendantes), plus le bootstrap apparié. Un écart n'est déclaré « significatif » que si le bootstrap et le
+  Wilcoxon utilisateurs concordent.</p>
+  {{RESULTS_TABLE}}
+  {{CI_TABLE}}
+  {{SIGNIFICANCE_TABLE}}
+  <!--ANALYSIS_PROTOCOL-->
+
+  <h3>Analyse d'erreurs</h3>
+  {{SUBGROUP_TABLE}}
+  <!--ANALYSIS_ERRORS-->
+
+  <div class="page-break"></div>
+  <!-- ================================================================ 3 -->
+  <h2><span class="badge">3</span> Études d'ablation (Partie C)</h2>
+  <p>Un seul composant est retiré ou remplacé à la fois, avec les hyperparamètres optimisés du modèle complet, sur 3
+  graines ; l'écart est calculé graine par graine (apparié). En vert : le modèle
+  s'améliore <em>sans</em> ce composant (il est inutile ou nuisible) ; en rouge : il se dégrade (le composant est utile).</p>
+  {{ABLATION_TABLE}}
+  {{IMG_ABLATION}}
+  <!--ANALYSIS_ABLATION-->
+
+  <div class="page-break"></div>
+  <!-- ================================================================ 4 -->
+  <h2><span class="badge">4</span> Robustesse (Partie D)</h2>
+  <h3>Modalités manquantes à l'inférence (0, 25, 50, 100 %)</h3>
+  {{IMG_MISSING_T}}
+  {{IMG_MISSING_C}}
+  <h3>Corruptions d'intensité croissante</h3>
+  <p>Image : flou gaussien, compression JPEG, occlusion centrale, assombrissement (représentations ResNet-50 recalculées).
+  Texte : fautes de frappe, troncature (Sentence-BERT recalculé). Tabulaire : valeurs aberrantes sur l'année et la durée,
+  genres basculés.</p>
+  {{IMG_CORRUPT}}
+  <h3>Incohérence entre modalités</h3>
+  {{INCOHERENCE_TABLE}}
+  <!--ANALYSIS_ROBUST-->
+
+  <div class="page-break"></div>
+  <!-- ================================================================ 5 -->
+  <h2><span class="badge">5</span> Explicabilité (Partie E)</h2>
+  <h3>Contribution des modalités : valeurs de Shapley exactes</h3>
+  <p>Avec 4 modalités, le modèle est évalué sur les 16 combinaisons présentes / masquées pour chaque note : les valeurs de
+  Shapley sont exactes (pas d'approximation). La dernière colonne vient d'un modèle aux poids réinitialisés (sanity check).</p>
+  {{SHAPLEY_TABLE}}
+  {{IMG_SHAPLEY}}
+  {{SHAPLEY_GENRE}}
+  <p><strong>Interactions (EMAP, Hessel &amp; Lee 2020)</strong> sur {{EMAP_N}} notes de test : RMSE du modèle
+  {{EMAP_MODEL}}, RMSE de sa meilleure approximation <em>additive</em> {{EMAP_ADD}} (écart moyen de prédiction
+  {{EMAP_GAP}} étoile).</p>
+  <h3>Explications intra-modalité et évaluation</h3>
+  {{IMG_INTRA}}
+  <p><strong>Sanity checks</strong> (poids réinitialisés) : corrélation de Spearman des valeurs de Shapley par exemple entre
+  modèle entraîné et modèle aléatoire = {{SANITY_PHI}} ; corrélation des cartes Grad-CAM = {{SANITY_CAM}}.</p>
+  <!--ANALYSIS_EXPLAIN-->
+  <h3>Galerie : exemples bien et mal prédits</h3>
+  <p class="pm">Affiche avec Grad-CAM (zones qui font varier la note prédite), contribution de chaque modalité, mots du
+  synopsis dont le retrait change le plus la note.</p>
+  {{GALLERY}}
+
+  <div class="page-break"></div>
+  <!-- ================================================================ 6 -->
+  <h2><span class="badge">6</span> Sélection du modèle final (Partie F)</h2>
+  <p>Le modèle doit être déployé en Tâche 6 : la performance seule ne suffit pas. Critères mesurés sur la
+  <strong>validation</strong> : RMSE, robustesse (RMSE quand 50 % des échantillons perdent une modalité, moyenne des
+  modalités), latence d'une requête (p50 / p95 sur CPU et GPU), taille et nombre de paramètres.</p>
+  {{SELECTION_TABLE}}
+  <!--ANALYSIS_SELECTION-->
+
+  <h2><span class="badge">7</span> Conclusion et suite (Tâche 6)</h2>
+  <!--CONCLUSION-->
+
+  <div class="page-break"></div>
+  <h2><span class="badge">A</span> Annexe — Fiche modèle (model card)</h2>
+  <div class="annex">{{MODEL_CARD}}</div>
+
+  <div class="note-box">
+    <strong>Reproduire :</strong> <code>docker build -f docker/Dockerfile.gpu -t movies-gpu .</code> puis
+    <code>docker/run.sh python -m dvc repro</code>. Étude Optuna et runs : MLflow (expérience <code>movies-multimodal-t5</code>).
+    <strong>Références :</strong> Akiba et al. 2019 (Optuna) ; Dietterich 1998 (tests) ; Guo et al. 2017 (calibration) ;
+    Hendrycks &amp; Dietterich 2019 (corruptions) ; Hessel &amp; Lee 2020 (EMAP) ; Selvaraju et al. 2017 (Grad-CAM) ;
+    Lundberg &amp; Lee 2017 (SHAP) ; Adebayo et al. 2018 (sanity checks) ; Mitchell et al. 2019 (model cards).
+  </div>
+</div>

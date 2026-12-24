@@ -1,0 +1,9 @@
+# Interface de démonstration (Streamlit) — appelle l'API ; image légère, sans privilèges root.
+FROM python:3.13-slim
+ENV PIP_NO_CACHE_DIR=1 PYTHONUNBUFFERED=1
+RUN pip install streamlit==1.69.0 requests==2.34.2 && useradd --create-home --uid 1000 app
+WORKDIR /app
+COPY --chown=app src/ui ./src/ui
+USER app
+EXPOSE 8501
+CMD ["streamlit", "run", "src/ui/app.py", "--server.port=8501", "--server.address=0.0.0.0", "--browser.gatherUsageStats=false"]

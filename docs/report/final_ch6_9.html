@@ -1,0 +1,150 @@
+  <!-- ======================================================================== 6 -->
+  <h2><span class="badge">6</span> Évaluation approfondie, optimisation et explicabilité (Tâche 5)</h2>
+
+  <p>Ce chapitre consolide les résultats de la Tâche 4. Toutes les variantes sont optimisées avec le même budget,
+  réentraînées sur {{N_SEEDS}} graines, comparées par des tests statistiques, puis soumises aux ablations, aux tests de
+  robustesse et aux méthodes d'explicabilité. Le chapitre se termine par le choix du modèle final. Chaque étape est une
+  étape DVC (<code>optimize</code>, <code>train</code>, <code>evaluate</code>, <code>compare</code>,
+  <code>ablation</code>, <code>robustness</code>, <code>explain</code>, <code>select</code>), exécutée dans le
+  conteneur GPU <code>docker/Dockerfile.gpu</code>. Le rapport de la Tâche 5 donne le détail de chaque partie.</p>
+
+  <h3>6.1 Optimisation des hyperparamètres</h3>
+  <p>Nous utilisons Optuna (échantillonneur TPE, élagage par <em>MedianPruner</em> après 2 époques) avec le même budget pour
+  chaque modèle : {{N_TRIALS_PER}} essais de 10 époques au plus, notés sur la RMSE de validation. Les baselines
+  unimodales (texte, image, méta, identifiant) reçoivent exactement le même budget que les fusions, pour que la
+  comparaison soit équitable. Chaque essai est un run MLflow imbriqué ; l'étude est stockée dans une base SQLite, ce
+  qui permet de la reprendre. L'importance des hyperparamètres est estimée par fANOVA.</p>
+  {{TUNING_TABLE}}
+  {{IMG_TUNING}}
+  <!--F_TUNING-->
+
+  <h3>6.2 Résultats finaux sur {{N_SEEDS}} graines</h3>
+  {{RESULTS_TABLE}}
+  <p class="note">Moyenne ± écart-type sur {{N_SEEDS}} graines. En vert : la meilleure valeur de la colonne. « Froids » :
+  films absents de l'entraînement (démarrage à froid strict).</p>
+  {{CI_TABLE}}
+  {{SIGNIFICANCE_TABLE}}
+  <!--F_PROTOCOL-->
+
+  <h3>6.3 Ablations</h3>
+  {{ABLATION_TABLE}}
+  {{IMG_ABLATION}}
+  <!--F_ABLATION-->
+
+  <h3>6.4 Robustesse</h3>
+  <div class="grid2">{{IMG_MISSING_C}}{{IMG_CORRUPT}}</div>
+  {{INCOHERENCE_TABLE}}
+  <!--F_ROBUST-->
+
+  <h3>6.5 Explicabilité</h3>
+  {{IMG_SHAPLEY}}
+  {{SHAPLEY_TABLE}}
+  {{IMG_INTRA}}
+  <!--F_EXPLAIN-->
+
+  <h3>6.6 Choix du modèle final</h3>
+  {{SELECTION_TABLE}}
+  <!--F_SELECTION-->
+
+  <div class="page-break"></div>
+
+  <!-- ======================================================================== 7 -->
+  <h2><span class="badge">7</span> Industrialisation, déploiement et surveillance (Tâche 6)</h2>
+
+  <h3>7.1 Du modèle entraîné au modèle servi</h3>
+  <p>Le modèle retenu (<strong>{{CHOSEN}}</strong>) est exporté en <strong>TorchScript</strong>. Pour cela, nous
+  l'enveloppons dans un module qui ne manipule que des tenseurs (<code>src/serving/wrapper.py</code>). L'export est
+  rangé dans un <strong>bundle</strong> avec les représentations figées du catalogue, les profils utilisateurs (30
+  dernières notes), les statistiques de normalisation des métadonnées et la référence de surveillance (projection ACP à
+  16 dimensions des représentations texte et image, distribution des prédictions de validation). Le bundle est
+  enregistré comme modèle <em>pyfunc</em> MLflow dans le registre <code>movies-recommender</code>, sous l'alias
+  <code>champion</code> (version {{REG_VERSION}}). Au démarrage, l'API télécharge <code>models:/movies-recommender@champion</code>
+  depuis le serveur MLflow : aucun fichier n'est jamais copié à la main.</p>
+  <p>Deux tests protègent cette chaîne (<code>tests/test_serving.py</code>) :</p>
+  <ul>
+    <li><strong>Non-régression</strong> : les prédictions TorchScript sont identiques à celles du modèle PyTorch
+    (écart &lt; 10⁻⁵), pour toutes les combinaisons de modalités manquantes.</li>
+    <li><strong>Cohérence entraînement / inférence</strong> : le service recalcule les représentations d'un film à
+    partir de son texte, de son affiche et de ses métadonnées bruts, avec les mêmes fonctions que le pipeline de
+    caractéristiques. Le test vérifie que ces représentations sont égales à celles du catalogue, ce qui évite le
+    <em>training-serving skew</em>.</li>
+  </ul>
+
+  <h3>7.2 API et interface</h3>
+  <table>
+    <tr><th style="width:22%">Point d'accès</th><th>Rôle</th></tr>
+    <tr><td><code>POST /predict</code></td><td>Note prédite, poids de fusion par modalité, confiance, modalités utilisées.
+    Le film est soit un film du catalogue, soit un nouveau film décrit par un formulaire (synopsis, affiche JPEG, PNG ou
+    WebP de 5 Mo au plus, genres, année, durée) ; toutes les modalités sont facultatives.</td></tr>
+    <tr><td><code>POST /explain</code></td><td>Valeurs de Shapley des modalités et mots les plus influents du synopsis
+    (bonus).</td></tr>
+    <tr><td><code>POST /feedback</code></td><td>Vraie note d'une requête passée : mesure de la performance réelle.</td></tr>
+    <tr><td><code>GET /health</code>, <code>/model-info</code></td><td>État du service ; version du registre, métriques,
+    limites d'usage.</td></tr>
+    <tr><td><code>GET /metrics</code></td><td>Métriques Prometheus : requêtes, latence, erreurs, modalités absentes,
+    distribution des notes prédites et de la confiance.</td></tr>
+  </table>
+  <p>Les entrées sont validées par Pydantic (année entre 1900 et 2030, durée positive, genres connus, taille et format de
+  l'image) ; une entrée invalide renvoie 422. Sept tests d'API (<code>tests/test_api.py</code>) couvrent les cas
+  nominaux, les modalités manquantes et les erreurs de validation. L'interface Streamlit (<code>src/ui/app.py</code>)
+  permet de prédire, d'expliquer et de classer des films pour un utilisateur.</p>
+  {{LOADTEST_TABLE}}
+  <!--F_LOAD-->
+
+  <h3>7.3 Conteneurisation et CI/CD</h3>
+  <p>L'image de l'API (<code>docker/Dockerfile.api</code>) est construite en plusieurs étapes. L'étape de construction
+  installe les dépendances (PyTorch CPU) et télécharge les poids de Sentence-BERT et de ResNet-50 ; l'image finale ne
+  contient ni compilateur ni cache, s'exécute avec un utilisateur <code>app</code> sans privilèges et déclare un
+  <code>HEALTHCHECK</code>. <code>docker-compose.yml</code> lance sept services :</p>
+  <div class="diagram-box" style="text-align:center">
+    <span class="box">mlflow<br><small>registre :5000</small></span> →
+    <span class="box">api<br><small>FastAPI :8000</small></span> →
+    <span class="box">ui<br><small>Streamlit :8501</small></span><br>
+    <span class="box">monitor<br><small>dérive :9108</small></span> →
+    <span class="box">prometheus<br><small>:9090 + alertes</small></span> →
+    <span class="box">grafana<br><small>tableau de bord :3000</small></span>
+  </div>
+  <p>Le workflow GitHub Actions <code>deploy.yml</code> enchaîne : lint et tests → construction des images → démarrage
+  de l'image de test avec un bundle d'exemple et vérification de <code>/health</code> et <code>/predict</code> →
+  publication sur GHCR (<code>ghcr.io/berrimafedi/movies-recommender-api</code>) avec l'étiquette du commit → déploiement.
+  <strong>Cible de déploiement</strong> : une machine unique avec Docker Compose (une VM ou le poste de démonstration).
+  Le modèle est petit et l'inférence se fait sur CPU (voir les latences ci-dessus), et le trafic attendu est faible.
+  Kubernetes ou un service géré ajouterait de la complexité sans bénéfice à cette échelle ; la publication sur GHCR
+  permet de passer à une telle cible sans modifier les images.</p>
+
+  <h3>7.4 Surveillance et dérive</h3>
+  <p>L'API écrit un journal pseudonymisé de chaque requête. Le service <code>monitor</code> lit les 200 dernières
+  requêtes toutes les 30 s et exécute les tests suivants :</p>
+  <table>
+    <tr><th style="width:24%">Signal</th><th style="width:36%">Test</th><th>Seuil d'alerte</th></tr>
+    <tr><td>Représentations texte, image</td><td>MMD² (noyau RBF) avec test par permutation, sur la projection ACP-16</td>
+    <td>p &lt; 0,01 et MMD² &gt; 2 × la valeur de référence</td></tr>
+    <tr><td>Méta-données (année, durée)</td><td>PSI et Kolmogorov-Smirnov</td><td>PSI &gt; 0,25 ou p<sub>KS</sub> &lt; 0,01</td></tr>
+    <tr><td>Genres</td><td>PSI sur les fréquences</td><td>PSI &gt; 0,25</td></tr>
+    <tr><td>Modalités manquantes</td><td>Taux d'absence par modalité</td><td>écart &gt; 20 points à la référence</td></tr>
+    <tr><td>Prédictions</td><td>KS contre les prédictions de validation</td><td>p &lt; 0,01 et statistique &gt; 0,15</td></tr>
+    <tr><td>Performance réelle</td><td>RMSE sur les notes renvoyées par <code>/feedback</code></td><td>RMSE &gt; référence + 0,15</td></tr>
+  </table>
+  <p>Les résultats sont exposés à Prometheus. Les règles d'alerte de <code>monitoring/alerts.yml</code> déclenchent
+  une alerte si un test reste en alerte, si la latence p95 dépasse 1 s ou si le taux d'erreurs dépasse 5 %. Grafana
+  affiche un tableau de bord provisionné de 12 panneaux. Une alerte qui persiste deux fenêtres consécutives écrit
+  une demande de réentraînement.</p>
+  <p><strong>Simulation d'une dérive progressive.</strong> Scénario : la source des affiches passe
+  progressivement à des vignettes de mauvaise qualité. Nous envoyons {{SIM_N}} requêtes de l'ensemble de test,
+  réparties en {{SIM_PHASES}} phases ; l'affiche de chaque requête est floutée avec un rayon qui augmente d'une phase à
+  l'autre (0, 0, puis 1 jusqu'à 5). La vraie note est renvoyée sur <code>/feedback</code> après chaque requête.</p>
+  {{IMG_SIM}}
+  {{SIM_TABLE}}
+  <!--F_SIM-->
+
+  <h3>7.5 Boucle de réentraînement champion / challenger</h3>
+  <p>Une demande de réentraînement lance <code>src.monitoring.retrain</code>. Le <strong>challenger</strong> est le
+  même modèle, avec les mêmes hyperparamètres, réentraîné avec une augmentation qui reproduit la dérive observée (la
+  moitié des affiches floutées, rayon tiré entre 1 et 5). Le champion et le challenger sont évalués sur les mêmes données. Le challenger est
+  promu (alias <code>champion</code> ; l'ancien champion passe en <code>previous</code>, ce qui permet de revenir en
+  arrière) seulement s'il gagne au moins 0,005 de RMSE sur les données dérivées et ne perd pas plus de 0,01 sur la
+  validation propre.</p>
+  {{RETRAIN_TABLE}}
+  <!--F_RETRAIN-->
+
+  <div class="page-break"></div>

@@ -1,0 +1,15 @@
+# Environnement d'entraînement / d'évaluation GPU (Tâches 4–6), indépendant de la machine hôte.
+#   docker build -f docker/Dockerfile.gpu -t movies-gpu .
+#   docker run --rm --gpus all -v "$PWD:/app" movies-gpu python -m dvc repro
+FROM python:3.13-slim
+ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 PIP_NO_CACHE_DIR=1 PYTHONUTF8=1 \
+    HF_HOME=/app/.cache/huggingface MPLBACKEND=Agg
+RUN apt-get update && apt-get install -y --no-install-recommends git && rm -rf /var/lib/apt/lists/* \
+ && git config --global --add safe.directory /app
+RUN pip install torch==2.15.0 torchvision==0.29.2 --index-url https://download.pytorch.org/whl/cu132
+COPY requirements.txt requirements-ml.txt /tmp/
+RUN pip install -r /tmp/requirements.txt \
+ && pip install matplotlib==3.11.2 sentence-transformers==6.3.0 mlflow==3.18.0 optuna scipy
+WORKDIR /app
+COPY requirements-serve.txt /tmp/
+RUN pip install -r /tmp/requirements-serve.txt

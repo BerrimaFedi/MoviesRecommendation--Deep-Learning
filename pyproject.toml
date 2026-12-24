@@ -5,7 +5,7 @@ description = "Projet 10 — pipeline DataOps et fusion multimodale pour la reco
 requires-python = ">=3.13"
 
 [tool.ruff]
-line-length = 130
+line-length = 150
 target-version = "py313"
 extend-exclude = ["data", "data_sample", "mlruns", ".dvc"]
 
@@ -24,3 +24,5 @@ addopts = "-q"
 # gabarits HTML / Markdown : lignes longues volontaires
 "src/reporting/report.py" = ["E501"]
 "src/reporting/datacard.py" = ["E501"]
+"src/evaluation/select.py" = ["E501"]
+"docs/report/*.py" = ["E501"]

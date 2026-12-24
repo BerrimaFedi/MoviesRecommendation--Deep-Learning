@@ -51,14 +51,36 @@ class Context:
     def dataset(self, split: str, train: bool = False, seed: int = 0) -> MultimodalRatingDataset:
         return MultimodalRatingDataset(self.ratings, split, self.store, self.vocab, self.params["train"], train, seed)
 
-    def loader(self, ds: MultimodalRatingDataset, shuffle: bool, seed: int) -> DataLoader:
+    def loader(self, ds: MultimodalRatingDataset, shuffle: bool, seed: int, batch_size: int | None = None) -> DataLoader:
         g = torch.Generator().manual_seed(seed)
-        return DataLoader(ds, batch_size=int(self.params["train"]["batch_size"]), shuffle=shuffle,
+        return DataLoader(ds, batch_size=int(batch_size or self.params["train"]["batch_size"]), shuffle=shuffle,
                           collate_fn=self.collate, num_workers=0, generator=g)
 
     def model_config(self, name: str) -> ModelConfig:
         return ModelConfig.from_params(self.params, name, self.store.dims, self.vocab.n_items, self.vocab.n_users,
                                        self.vocab.global_mean)
+
+
+def apply_overrides(params: dict[str, Any], overrides: dict[str, Any] | None) -> dict[str, Any]:
+    """Copie de la configuration avec des clés pointées remplacées (ex. {"fusion.d_model": 128})."""
+    import copy
+
+    from ..common.config import set_path
+
+    out = copy.deepcopy(params)
+    for k, v in (overrides or {}).items():
+        set_path(out, k, v)
+    return out
+
+
+def tuned_overrides(params: dict[str, Any], model: str) -> dict[str, Any]:
+    """Meilleurs hyperparamètres trouvés par Optuna (Tâche 5), si train.use_tuned est activé."""
+    import yaml
+
+    f = Path(params["train"].get("tuned_dir", "configs/tuned")) / f"{model}.yaml"
+    if not params["train"].get("use_tuned") or not f.exists():
+        return {}
+    return (yaml.safe_load(f.read_text(encoding="utf-8")) or {}).get("overrides", {})
 
 
 def to_device(batch: dict[str, Any], dev: torch.device) -> dict[str, Any]:
@@ -70,10 +92,13 @@ def to_device(batch: dict[str, Any], dev: torch.device) -> dict[str, Any]:
 
 @torch.no_grad()
 def predict(model: MultimodalRecommender, loader: DataLoader, dev: torch.device, drop: tuple[str, ...] = (),
-            with_weights: bool = False) -> dict[str, np.ndarray]:
+            with_weights: bool = False, hook=None) -> dict[str, np.ndarray]:
+    """`hook(batch, i)` peut modifier un lot avant la passe avant (robustesse : masquage aléatoire, bruit…)."""
     model.eval()
     preds, weights = [], []
-    for batch in loader:
+    for i, batch in enumerate(loader):
+        if hook is not None:
+            batch = hook(batch, i)
         b = to_device(batch, dev)
         out = model.forward(b, drop)
         preds.append(model.head.clip(out["score"]).float().cpu().numpy())

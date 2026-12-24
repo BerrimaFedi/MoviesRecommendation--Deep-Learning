@@ -1,0 +1,10 @@
+# Meilleurs hyperparamètres Optuna pour « text » (val RMSE 0.8783, essai 3).
+# Généré par src/tuning/optimize.py — ne pas éditer à la main.
+overrides:
+  fusion.d_model: 256
+  fusion.dropout: 0.21597250932105788
+  train.batch_size: 512
+  train.lr: 0.00010725209743172001
+  train.lr_encoders: 3.8234752246751835e-05
+  train.weight_decay: 0.00757947995334801
+val_rmse: 0.8782995939254761

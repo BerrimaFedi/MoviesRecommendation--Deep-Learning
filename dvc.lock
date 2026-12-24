@@ -7,10 +7,12 @@ stages:
       hash: md5
       md5: 06dd138d0a53221cdae587bc3cef0bf5
       size: 4472
+      isexec: true
     - path: src/ingestion/synthetic.py
       hash: md5
       md5: ef4b3ca07934fa5f7d982a7a4a3fe144
       size: 10288
+      isexec: true
     params:
       configs/params.yaml:
         ingestion:
@@ -35,6 +37,7 @@ stages:
       hash: md5
       md5: ed61b1b0960310ff037f58dc2643fa1f
       size: 4239
+      isexec: true
     params:
       configs/params.yaml:
         ingestion.mode: remote
@@ -55,10 +58,12 @@ stages:
       hash: md5
       md5: 316913f95cdad64c745ca22f3630e230
       size: 197979
+      isexec: true
     - path: src/ingestion/tmdb.py
       hash: md5
       md5: 4970e1c3dff0489b89701423199c7eba
       size: 10841
+      isexec: true
     params:
       configs/params.yaml:
         ingestion.mode: remote
@@ -96,6 +101,7 @@ stages:
       hash: md5
       md5: 60cc92da32fd06d53b26ca4d224a9934
       size: 9908
+      isexec: true
     params:
       configs/params.yaml:
         ingestion.mode: remote
@@ -156,6 +162,7 @@ stages:
       hash: md5
       md5: db5dda1c676091fcd41e86cea588eb9e
       size: 12957
+      isexec: true
   preprocess_catalog:
     cmd: python -m src.preprocessing.catalog
     deps:
@@ -168,19 +175,23 @@ stages:
       hash: md5
       md5: db5dda1c676091fcd41e86cea588eb9e
       size: 12957
+      isexec: true
     - path: src/preprocessing/catalog.py
       hash: md5
       md5: 23ec8548ee8d8b248012b1a5ad941db9
       size: 2341
+      isexec: true
     - path: src/preprocessing/normalize.py
       hash: md5
       md5: 81e8fe228ba1020c8f1d311fe1f6fad9
       size: 5616
+      isexec: true
     outs:
     - path: data/interim/catalog.parquet
       hash: md5
       md5: 3bee59a84f19ead12af6817beba2f675
       size: 593658
+      isexec: true
   preprocess_text:
     cmd: python -m src.preprocessing.text
     deps:
@@ -188,6 +199,7 @@ stages:
       hash: md5
       md5: 3bee59a84f19ead12af6817beba2f675
       size: 593658
+      isexec: true
     - path: data/raw/kaggle
       hash: md5
       md5: ccef9497715a683dc21734c12f544627.dir
@@ -202,10 +214,12 @@ stages:
       hash: md5
       md5: 2ba16c346fb6e7b55106b9d9775604c8
       size: 3464
+      isexec: true
     - path: src/preprocessing/text.py
       hash: md5
       md5: 13f8ba06b4a8fb5117632b96027d72bd
       size: 3788
+      isexec: true
     params:
       configs/params.yaml:
         kaggle.enabled: true
@@ -218,6 +232,7 @@ stages:
       hash: md5
       md5: 50e00d6b7e9124984e76f478ec725fc2
       size: 2378173
+      isexec: true
   preprocess_images:
     cmd: python -m src.preprocessing.image
     deps:
@@ -225,6 +240,7 @@ stages:
       hash: md5
       md5: 3bee59a84f19ead12af6817beba2f675
       size: 593658
+      isexec: true
     - path: data/raw/posters
       hash: md5
       md5: 4e1dd323b18ca9fe6326595a646561a3.dir
@@ -239,10 +255,12 @@ stages:
       hash: md5
       md5: 6388930fa009bcd99a83e2908b089386
       size: 4271
+      isexec: true
     - path: src/preprocessing/sources.py
       hash: md5
       md5: 2ba16c346fb6e7b55106b9d9775604c8
       size: 3464
+      isexec: true
     params:
       configs/params.yaml:
         preprocessing.image:
@@ -254,6 +272,7 @@ stages:
       hash: md5
       md5: ca0f4a370b9b60940c83570fec6c81c5
       size: 858473
+      isexec: true
   preprocess_meta:
     cmd: python -m src.preprocessing.tabular
     deps:
@@ -261,6 +280,7 @@ stages:
       hash: md5
       md5: 3bee59a84f19ead12af6817beba2f675
       size: 593658
+      isexec: true
     - path: data/raw/kaggle
       hash: md5
       md5: ccef9497715a683dc21734c12f544627.dir
@@ -275,10 +295,12 @@ stages:
       hash: md5
       md5: 2ba16c346fb6e7b55106b9d9775604c8
       size: 3464
+      isexec: true
     - path: src/preprocessing/tabular.py
       hash: md5
       md5: 75812d060a9239bfae8ddb85888aa15f
       size: 3711
+      isexec: true
     params:
       configs/params.yaml:
         preprocessing.meta:
@@ -290,6 +312,7 @@ stages:
       hash: md5
       md5: 948d9945c5b2c0a931897215d3fbeb8a
       size: 433575
+      isexec: true
   preprocess_ratings:
     cmd: python -m src.preprocessing.ratings
     deps:
@@ -297,6 +320,7 @@ stages:
       hash: md5
       md5: 3bee59a84f19ead12af6817beba2f675
       size: 593658
+      isexec: true
     - path: data/interim/external
       hash: md5
       md5: 7b15139e1f1e65ea46b30239e6d282f6.dir
@@ -306,10 +330,12 @@ stages:
       hash: md5
       md5: 325a6f09399d1c45671f187505e1a100
       size: 2483723
+      isexec: true
     - path: src/preprocessing/ratings.py
       hash: md5
       md5: a7d490afb69fcd824de0a6dfd9b4e595
       size: 3114
+      isexec: true
     params:
       configs/params.yaml:
         preprocessing.ratings:
@@ -321,6 +347,7 @@ stages:
       hash: md5
       md5: 5c78bb5315b13acf098fbfc2c72d2609
       size: 833239
+      isexec: true
   align:
     cmd: python -m src.alignment.align
     deps:
@@ -328,6 +355,7 @@ stages:
       hash: md5
       md5: 3bee59a84f19ead12af6817beba2f675
       size: 593658
+      isexec: true
     - path: data/interim/external
       hash: md5
       md5: 7b15139e1f1e65ea46b30239e6d282f6.dir
@@ -337,14 +365,17 @@ stages:
       hash: md5
       md5: ca0f4a370b9b60940c83570fec6c81c5
       size: 858473
+      isexec: true
     - path: data/interim/meta.parquet
       hash: md5
       md5: 948d9945c5b2c0a931897215d3fbeb8a
       size: 433575
+      isexec: true
     - path: data/interim/text.parquet
       hash: md5
       md5: 50e00d6b7e9124984e76f478ec725fc2
       size: 2378173
+      isexec: true
     - path: src/alignment
       hash: md5
       md5: 6f89209183d3f43aab4af341ec246c10.dir
@@ -359,6 +390,7 @@ stages:
       hash: md5
       md5: 1c6d447e8014035559b56843307e8ce7
       size: 4143533
+      isexec: true
   split:
     cmd: python -m src.splitting.split
     deps:
@@ -366,14 +398,17 @@ stages:
       hash: md5
       md5: ebde89d3f4e89fd9dfa65280e0316bd9
       size: 2335
+      isexec: true
     - path: data/interim/movies_aligned.parquet
       hash: md5
       md5: 1c6d447e8014035559b56843307e8ce7
       size: 4143533
+      isexec: true
     - path: data/interim/ratings.parquet
       hash: md5
       md5: 5c78bb5315b13acf098fbfc2c72d2609
       size: 833239
+      isexec: true
     - path: src/splitting
       hash: md5
       md5: 8c4c820d231a314ce28f7cd9cdb593d1.dir
@@ -458,6 +493,7 @@ stages:
       hash: md5
       md5: 9a9b6babc6a47b77d48b00f7b8d08214
       size: 46444
+      isexec: true
   extract_features:
     cmd: python -m src.features.extract
     deps:
@@ -480,11 +516,12 @@ stages:
       hash: md5
       md5: 9a9b6babc6a47b77d48b00f7b8d08214
       size: 46444
-    - path: src/features
+      isexec: true
+    - path: src/features/extract.py
       hash: md5
-      md5: a35e7b94cf31d6ed9e27f95da37fa1ea.dir
-      size: 10211
-      nfiles: 2
+      md5: b5bda70ff18d4443c0389e4506043acd
+      size: 10209
+      isexec: true
     params:
       configs/params.yaml:
         features:
@@ -510,6 +547,7 @@ stages:
       hash: md5
       md5: 407108189f5a00e97601ac77eda0c538
       size: 999
+      isexec: true
     - path: data/processed
       hash: md5
       md5: 8a313b0d441fac132569384a4237448e.dir
@@ -519,18 +557,21 @@ stages:
       hash: md5
       md5: 62325a7042841a8ca4b17898047b7b97
       size: 198
+      isexec: true
     - path: reports/validation/processed.json
       hash: md5
       md5: 9a9b6babc6a47b77d48b00f7b8d08214
       size: 46444
+      isexec: true
     - path: reports/validation/raw.json
       hash: md5
       md5: db5dda1c676091fcd41e86cea588eb9e
       size: 12957
+      isexec: true
     - path: src/reporting
       hash: md5
-      md5: 91ce227322e46ed713368e6b7e3591d1.dir
-      size: 30210
+      md5: 70ae4ca668954dc7befb9add9e7856e8.dir
+      size: 31128
       nfiles: 4
     params:
       configs/params.yaml:
@@ -543,28 +584,28 @@ stages:
     outs:
     - path: reports/data_card.md
       hash: md5
-      md5: 6be9c428c5c0c24ba0046276cbad02cd
-      size: 4346
+      md5: 0f0d3c5257d7aa347fb0485b62b68c2e
+      size: 5188
     - path: reports/drift.json
       hash: md5
-      md5: ecf7040b01a60e9b95eb16958e7aa853
-      size: 2440
+      md5: 05f896042f967614a6182040300e69f9
+      size: 2310
     - path: reports/profile.json
       hash: md5
-      md5: d4da945f5aa77a322dd2153314c63287
-      size: 6082
+      md5: e56bb3457bf244f6f4db8668d8ef2c23
+      size: 5735
     - path: reports/quality_report.html
       hash: md5
-      md5: 9d62f91537970ecef24678fc76ce6346
-      size: 59859
+      md5: 9ca372a6b2a71d8f913e63d150848fbd
+      size: 59834
     - path: reports/quality_report.json
       hash: md5
-      md5: 74a8bd65ab73ce5441c0bd2d90ea000c
-      size: 3264
+      md5: 7bd75d19f7d8fc028f3d5522f48aefb8
+      size: 3135
     - path: reports/quality_report.md
       hash: md5
-      md5: c357a4840d866283d3df953d2ecfdc6d
-      size: 1056
+      md5: 34a659ea8d619451063b7a8f85b18b9a
+      size: 1029
   ingest_external:
     cmd: python -m src.ingestion.external
     deps:
@@ -572,10 +613,12 @@ stages:
       hash: md5
       md5: ed94fab72b62442ef8150d9446e000d6
       size: 494431
+      isexec: true
     - path: data/raw/ml-latest-small/ratings.csv
       hash: md5
       md5: 325a6f09399d1c45671f187505e1a100
       size: 2483723
+      isexec: true
     - path: inbox
       hash: md5
       md5: 9205206d4948a5555fa6238766d3f08f.dir
@@ -585,6 +628,7 @@ stages:
       hash: md5
       md5: e4812e5f2fe7db9cc0a9e4362d962414
       size: 16539
+      isexec: true
     params:
       configs/params.yaml:
         preprocessing:
@@ -616,9 +660,15 @@ stages:
       hash: md5
       md5: 62325a7042841a8ca4b17898047b7b97
       size: 198
+      isexec: true
   train@bias-42:
     cmd: python -m src.training.train --model bias --seed 42
     deps:
+    - path: configs/tuned
+      hash: md5
+      md5: 2b263f10b6d41777489dc4f708412bbe.dir
+      size: 3269
+      nfiles: 7
     - path: data/features
       hash: md5
       md5: 65ddfb96b0873e3e6d64852672c114ba.dir
@@ -628,29 +678,32 @@ stages:
       hash: md5
       md5: b4149f1d88799cbea5853f7135d3a31d
       size: 854650
+      isexec: true
     - path: src/data
       hash: md5
-      md5: 96a31f85c289512b548544236b23c423.dir
-      size: 9367
+      md5: 2dd4910bbf8f002643cca33c00b21b5f.dir
+      size: 9488
       nfiles: 2
     - path: src/evaluation
       hash: md5
-      md5: 3a94ba41213f20e61a9653a7913f51e2.dir
-      size: 2044
-      nfiles: 2
+      md5: 99cca19f51930e299c5d8f19742a3cd4.dir
+      size: 37808
+      nfiles: 5
     - path: src/models
       hash: md5
-      md5: 24571de71929c806868a9aea52298d9d.dir
-      size: 20719
+      md5: b40c1f5b0d2cb69d5e243984e2f9e64a.dir
+      size: 21149
       nfiles: 11
     - path: src/training/common.py
       hash: md5
-      md5: c108608a3c3ad9f20f14e6cc71479506
-      size: 3729
+      md5: 21a093514d69d56a329ac896a157f278
+      size: 4919
+      isexec: true
     - path: src/training/train.py
       hash: md5
-      md5: 61099605dc0e730a0f4484249f6e4092
-      size: 6962
+      md5: 3ea575d3e34cefe6ab4a6fc90daf02a4
+      size: 8074
+      isexec: true
     params:
       configs/params.yaml:
         fusion:
@@ -726,6 +779,8 @@ stages:
           - 42
           - 43
           - 44
+          - 45
+          - 46
           epochs: 25
           batch_size: 1024
           lr: 0.001
@@ -741,15 +796,22 @@ stages:
           num_threads: 4
           relevance_threshold: 4.0
           author: Fedi Berrima & Nadia Akhsay
+          use_tuned: true
+          tuned_dir: configs/tuned
     outs:
     - path: models/bias/s42
       hash: md5
-      md5: 70a5c2498669f1add01e6719043702a4.dir
-      size: 578585
+      md5: af7d0e60f76d6e632b7254ee41a5d290.dir
+      size: 578598
       nfiles: 3
   train@bias-43:
     cmd: python -m src.training.train --model bias --seed 43
     deps:
+    - path: configs/tuned
+      hash: md5
+      md5: 2b263f10b6d41777489dc4f708412bbe.dir
+      size: 3269
+      nfiles: 7
     - path: data/features
       hash: md5
       md5: 65ddfb96b0873e3e6d64852672c114ba.dir
@@ -759,29 +821,32 @@ stages:
       hash: md5
       md5: b4149f1d88799cbea5853f7135d3a31d
       size: 854650
+      isexec: true
     - path: src/data
       hash: md5
-      md5: 96a31f85c289512b548544236b23c423.dir
-      size: 9367
+      md5: 2dd4910bbf8f002643cca33c00b21b5f.dir
+      size: 9488
       nfiles: 2
     - path: src/evaluation
       hash: md5
-      md5: 3a94ba41213f20e61a9653a7913f51e2.dir
-      size: 2044
-      nfiles: 2
+      md5: 99cca19f51930e299c5d8f19742a3cd4.dir
+      size: 37808
+      nfiles: 5
     - path: src/models
       hash: md5
-      md5: 24571de71929c806868a9aea52298d9d.dir
-      size: 20719
+      md5: b40c1f5b0d2cb69d5e243984e2f9e64a.dir
+      size: 21149
       nfiles: 11
     - path: src/training/common.py
       hash: md5
-      md5: c108608a3c3ad9f20f14e6cc71479506
-      size: 3729
+      md5: 21a093514d69d56a329ac896a157f278
+      size: 4919
+      isexec: true
     - path: src/training/train.py
       hash: md5
-      md5: 61099605dc0e730a0f4484249f6e4092
-      size: 6962
+      md5: 3ea575d3e34cefe6ab4a6fc90daf02a4
+      size: 8074
+      isexec: true
     params:
       configs/params.yaml:
         fusion:
@@ -857,6 +922,8 @@ stages:
           - 42
           - 43
           - 44
+          - 45
+          - 46
           epochs: 25
           batch_size: 1024
           lr: 0.001
@@ -872,15 +939,22 @@ stages:
           num_threads: 4
           relevance_threshold: 4.0
           author: Fedi Berrima & Nadia Akhsay
+          use_tuned: true
+          tuned_dir: configs/tuned
     outs:
     - path: models/bias/s43
       hash: md5
-      md5: c90a4381d2c16f5c65bc122983454c4a.dir
-      size: 577672
+      md5: 3d4d236d128b69604157ad3ecad1997b.dir
+      size: 577698
       nfiles: 3
   train@bias-44:
     cmd: python -m src.training.train --model bias --seed 44
     deps:
+    - path: configs/tuned
+      hash: md5
+      md5: 2b263f10b6d41777489dc4f708412bbe.dir
+      size: 3269
+      nfiles: 7
     - path: data/features
       hash: md5
       md5: 65ddfb96b0873e3e6d64852672c114ba.dir
@@ -890,29 +964,32 @@ stages:
       hash: md5
       md5: b4149f1d88799cbea5853f7135d3a31d
       size: 854650
+      isexec: true
     - path: src/data
       hash: md5
-      md5: 96a31f85c289512b548544236b23c423.dir
-      size: 9367
+      md5: 2dd4910bbf8f002643cca33c00b21b5f.dir
+      size: 9488
       nfiles: 2
     - path: src/evaluation
       hash: md5
-      md5: 3a94ba41213f20e61a9653a7913f51e2.dir
-      size: 2044
-      nfiles: 2
+      md5: 99cca19f51930e299c5d8f19742a3cd4.dir
+      size: 37808
+      nfiles: 5
     - path: src/models
       hash: md5
-      md5: 24571de71929c806868a9aea52298d9d.dir
-      size: 20719
+      md5: b40c1f5b0d2cb69d5e243984e2f9e64a.dir
+      size: 21149
       nfiles: 11
     - path: src/training/common.py
       hash: md5
-      md5: c108608a3c3ad9f20f14e6cc71479506
-      size: 3729
+      md5: 21a093514d69d56a329ac896a157f278
+      size: 4919
+      isexec: true
     - path: src/training/train.py
       hash: md5
-      md5: 61099605dc0e730a0f4484249f6e4092
-      size: 6962
+      md5: 3ea575d3e34cefe6ab4a6fc90daf02a4
+      size: 8074
+      isexec: true
     params:
       configs/params.yaml:
         fusion:
@@ -988,6 +1065,8 @@ stages:
           - 42
           - 43
           - 44
+          - 45
+          - 46
           epochs: 25
           batch_size: 1024
           lr: 0.001
@@ -1003,15 +1082,22 @@ stages:
           num_threads: 4
           relevance_threshold: 4.0
           author: Fedi Berrima & Nadia Akhsay
+          use_tuned: true
+          tuned_dir: configs/tuned
     outs:
     - path: models/bias/s44
       hash: md5
-      md5: de63430dd6cb44fff9c5b0060d10f19d.dir
-      size: 576608
+      md5: 1f3ce327887402b80442c067ad83a0ef.dir
+      size: 576639
       nfiles: 3
   train@text-42:
     cmd: python -m src.training.train --model text --seed 42
     deps:
+    - path: configs/tuned
+      hash: md5
+      md5: 2b263f10b6d41777489dc4f708412bbe.dir
+      size: 3269
+      nfiles: 7
     - path: data/features
       hash: md5
       md5: 65ddfb96b0873e3e6d64852672c114ba.dir
@@ -1021,29 +1107,32 @@ stages:
       hash: md5
       md5: b4149f1d88799cbea5853f7135d3a31d
       size: 854650
+      isexec: true
     - path: src/data
       hash: md5
-      md5: 96a31f85c289512b548544236b23c423.dir
-      size: 9367
+      md5: 2dd4910bbf8f002643cca33c00b21b5f.dir
+      size: 9488
       nfiles: 2
     - path: src/evaluation
       hash: md5
-      md5: 3a94ba41213f20e61a9653a7913f51e2.dir
-      size: 2044
-      nfiles: 2
+      md5: 99cca19f51930e299c5d8f19742a3cd4.dir
+      size: 37808
+      nfiles: 5
     - path: src/models
       hash: md5
-      md5: 24571de71929c806868a9aea52298d9d.dir
-      size: 20719
+      md5: b40c1f5b0d2cb69d5e243984e2f9e64a.dir
+      size: 21149
       nfiles: 11
     - path: src/training/common.py
       hash: md5
-      md5: c108608a3c3ad9f20f14e6cc71479506
-      size: 3729
+      md5: 21a093514d69d56a329ac896a157f278
+      size: 4919
+      isexec: true
     - path: src/training/train.py
       hash: md5
-      md5: 61099605dc0e730a0f4484249f6e4092
-      size: 6962
+      md5: 3ea575d3e34cefe6ab4a6fc90daf02a4
+      size: 8074
+      isexec: true
     params:
       configs/params.yaml:
         fusion:
@@ -1119,6 +1208,8 @@ stages:
           - 42
           - 43
           - 44
+          - 45
+          - 46
           epochs: 25
           batch_size: 1024
           lr: 0.001
@@ -1134,15 +1225,22 @@ stages:
           num_threads: 4
           relevance_threshold: 4.0
           author: Fedi Berrima & Nadia Akhsay
+          use_tuned: true
+          tuned_dir: configs/tuned
     outs:
     - path: models/text/s42
       hash: md5
-      md5: bb69be59f8b943d1e3db06979aaded1e.dir
-      size: 1736942
+      md5: 17c8c32bfba4b184162bfee7c2cf4536.dir
+      size: 1738075
       nfiles: 3
   train@text-43:
     cmd: python -m src.training.train --model text --seed 43
     deps:
+    - path: configs/tuned
+      hash: md5
+      md5: 2b263f10b6d41777489dc4f708412bbe.dir
+      size: 3269
+      nfiles: 7
     - path: data/features
       hash: md5
       md5: 65ddfb96b0873e3e6d64852672c114ba.dir
@@ -1152,29 +1250,32 @@ stages:
       hash: md5
       md5: b4149f1d88799cbea5853f7135d3a31d
       size: 854650
+      isexec: true
     - path: src/data
       hash: md5
-      md5: 96a31f85c289512b548544236b23c423.dir
-      size: 9367
+      md5: 2dd4910bbf8f002643cca33c00b21b5f.dir
+      size: 9488
       nfiles: 2
     - path: src/evaluation
       hash: md5
-      md5: 3a94ba41213f20e61a9653a7913f51e2.dir
-      size: 2044
-      nfiles: 2
+      md5: 99cca19f51930e299c5d8f19742a3cd4.dir
+      size: 37808
+      nfiles: 5
     - path: src/models
       hash: md5
-      md5: 24571de71929c806868a9aea52298d9d.dir
-      size: 20719
+      md5: b40c1f5b0d2cb69d5e243984e2f9e64a.dir
+      size: 21149
       nfiles: 11
     - path: src/training/common.py
       hash: md5
-      md5: c108608a3c3ad9f20f14e6cc71479506
-      size: 3729
+      md5: 21a093514d69d56a329ac896a157f278
+      size: 4919
+      isexec: true
     - path: src/training/train.py
       hash: md5
-      md5: 61099605dc0e730a0f4484249f6e4092
-      size: 6962
+      md5: 3ea575d3e34cefe6ab4a6fc90daf02a4
+      size: 8074
+      isexec: true
     params:
       configs/params.yaml:
         fusion:
@@ -1250,6 +1351,8 @@ stages:
           - 42
           - 43
           - 44
+          - 45
+          - 46
           epochs: 25
           batch_size: 1024
           lr: 0.001
@@ -1265,15 +1368,22 @@ stages:
           num_threads: 4
           relevance_threshold: 4.0
           author: Fedi Berrima & Nadia Akhsay
+          use_tuned: true
+          tuned_dir: configs/tuned
     outs:
     - path: models/text/s43
       hash: md5
-      md5: bc2bbd1ffdbbdccd269f2c00db525563.dir
-      size: 1736950
+      md5: 5ca03738ab90e5c22661e8a36aa6cf73.dir
+      size: 1737104
       nfiles: 3
   train@text-44:
     cmd: python -m src.training.train --model text --seed 44
     deps:
+    - path: configs/tuned
+      hash: md5
+      md5: 2b263f10b6d41777489dc4f708412bbe.dir
+      size: 3269
+      nfiles: 7
     - path: data/features
       hash: md5
       md5: 65ddfb96b0873e3e6d64852672c114ba.dir
@@ -1283,29 +1393,32 @@ stages:
       hash: md5
       md5: b4149f1d88799cbea5853f7135d3a31d
       size: 854650
+      isexec: true
     - path: src/data
       hash: md5
-      md5: 96a31f85c289512b548544236b23c423.dir
-      size: 9367
+      md5: 2dd4910bbf8f002643cca33c00b21b5f.dir
+      size: 9488
       nfiles: 2
     - path: src/evaluation
       hash: md5
-      md5: 3a94ba41213f20e61a9653a7913f51e2.dir
-      size: 2044
-      nfiles: 2
+      md5: 99cca19f51930e299c5d8f19742a3cd4.dir
+      size: 37808
+      nfiles: 5
     - path: src/models
       hash: md5
-      md5: 24571de71929c806868a9aea52298d9d.dir
-      size: 20719
+      md5: b40c1f5b0d2cb69d5e243984e2f9e64a.dir
+      size: 21149
       nfiles: 11
     - path: src/training/common.py
       hash: md5
-      md5: c108608a3c3ad9f20f14e6cc71479506
-      size: 3729
+      md5: 21a093514d69d56a329ac896a157f278
+      size: 4919
+      isexec: true
     - path: src/training/train.py
       hash: md5
-      md5: 61099605dc0e730a0f4484249f6e4092
-      size: 6962
+      md5: 3ea575d3e34cefe6ab4a6fc90daf02a4
+      size: 8074
+      isexec: true
     params:
       configs/params.yaml:
         fusion:
@@ -1381,6 +1494,8 @@ stages:
           - 42
           - 43
           - 44
+          - 45
+          - 46
           epochs: 25
           batch_size: 1024
           lr: 0.001
@@ -1396,15 +1511,22 @@ stages:
           num_threads: 4
           relevance_threshold: 4.0
           author: Fedi Berrima & Nadia Akhsay
+          use_tuned: true
+          tuned_dir: configs/tuned
     outs:
     - path: models/text/s44
       hash: md5
-      md5: c7faeb4f3af1e7f53633b44aa6095a2c.dir
-      size: 1737135
+      md5: 9b3eb765740b6e4952dd4cf2960d95a7.dir
+      size: 1738250
       nfiles: 3
   train@image-42:
     cmd: python -m src.training.train --model image --seed 42
     deps:
+    - path: configs/tuned
+      hash: md5
+      md5: 2b263f10b6d41777489dc4f708412bbe.dir
+      size: 3269
+      nfiles: 7
     - path: data/features
       hash: md5
       md5: 65ddfb96b0873e3e6d64852672c114ba.dir
@@ -1414,29 +1536,32 @@ stages:
       hash: md5
       md5: b4149f1d88799cbea5853f7135d3a31d
       size: 854650
+      isexec: true
     - path: src/data
       hash: md5
-      md5: 96a31f85c289512b548544236b23c423.dir
-      size: 9367
+      md5: 2dd4910bbf8f002643cca33c00b21b5f.dir
+      size: 9488
       nfiles: 2
     - path: src/evaluation
       hash: md5
-      md5: 3a94ba41213f20e61a9653a7913f51e2.dir
-      size: 2044
-      nfiles: 2
+      md5: 99cca19f51930e299c5d8f19742a3cd4.dir
+      size: 37808
+      nfiles: 5
     - path: src/models
       hash: md5
-      md5: 24571de71929c806868a9aea52298d9d.dir
-      size: 20719
+      md5: b40c1f5b0d2cb69d5e243984e2f9e64a.dir
+      size: 21149
       nfiles: 11
     - path: src/training/common.py
       hash: md5
-      md5: c108608a3c3ad9f20f14e6cc71479506
-      size: 3729
+      md5: 21a093514d69d56a329ac896a157f278
+      size: 4919
+      isexec: true
     - path: src/training/train.py
       hash: md5
-      md5: 61099605dc0e730a0f4484249f6e4092
-      size: 6962
+      md5: 3ea575d3e34cefe6ab4a6fc90daf02a4
+      size: 8074
+      isexec: true
     params:
       configs/params.yaml:
         fusion:
@@ -1512,6 +1637,8 @@ stages:
           - 42
           - 43
           - 44
+          - 45
+          - 46
           epochs: 25
           batch_size: 1024
           lr: 0.001
@@ -1527,15 +1654,22 @@ stages:
           num_threads: 4
           relevance_threshold: 4.0
           author: Fedi Berrima & Nadia Akhsay
+          use_tuned: true
+          tuned_dir: configs/tuned
     outs:
     - path: models/image/s42
       hash: md5
-      md5: 010c685f20f3a9925c8fcfa166f1cce9.dir
-      size: 3453724
+      md5: 62baf1711a8e5fec61c19c657d40e6ae.dir
+      size: 735945
       nfiles: 3
   train@image-43:
     cmd: python -m src.training.train --model image --seed 43
     deps:
+    - path: configs/tuned
+      hash: md5
+      md5: 2b263f10b6d41777489dc4f708412bbe.dir
+      size: 3269
+      nfiles: 7
     - path: data/features
       hash: md5
       md5: 65ddfb96b0873e3e6d64852672c114ba.dir
@@ -1545,29 +1679,32 @@ stages:
       hash: md5
       md5: b4149f1d88799cbea5853f7135d3a31d
       size: 854650
+      isexec: true
     - path: src/data
       hash: md5
-      md5: 96a31f85c289512b548544236b23c423.dir
-      size: 9367
+      md5: 2dd4910bbf8f002643cca33c00b21b5f.dir
+      size: 9488
       nfiles: 2
     - path: src/evaluation
       hash: md5
-      md5: 3a94ba41213f20e61a9653a7913f51e2.dir
-      size: 2044
-      nfiles: 2
+      md5: 99cca19f51930e299c5d8f19742a3cd4.dir
+      size: 37808
+      nfiles: 5
     - path: src/models
       hash: md5
-      md5: 24571de71929c806868a9aea52298d9d.dir
-      size: 20719
+      md5: b40c1f5b0d2cb69d5e243984e2f9e64a.dir
+      size: 21149
       nfiles: 11
     - path: src/training/common.py
       hash: md5
-      md5: c108608a3c3ad9f20f14e6cc71479506
-      size: 3729
+      md5: 21a093514d69d56a329ac896a157f278
+      size: 4919
+      isexec: true
     - path: src/training/train.py
       hash: md5
-      md5: 61099605dc0e730a0f4484249f6e4092
-      size: 6962
+      md5: 3ea575d3e34cefe6ab4a6fc90daf02a4
+      size: 8074
+      isexec: true
     params:
       configs/params.yaml:
         fusion:
@@ -1643,6 +1780,8 @@ stages:
           - 42
           - 43
           - 44
+          - 45
+          - 46
           epochs: 25
           batch_size: 1024
           lr: 0.001
@@ -1658,15 +1797,22 @@ stages:
           num_threads: 4
           relevance_threshold: 4.0
           author: Fedi Berrima & Nadia Akhsay
+          use_tuned: true
+          tuned_dir: configs/tuned
     outs:
     - path: models/image/s43
       hash: md5
-      md5: e22aedfc382b87a0e4176d284a951834.dir
-      size: 3454076
+      md5: 2156f6e3224b2914b8fd30f8c895d760.dir
+      size: 736332
       nfiles: 3
   train@image-44:
     cmd: python -m src.training.train --model image --seed 44
     deps:
+    - path: configs/tuned
+      hash: md5
+      md5: 2b263f10b6d41777489dc4f708412bbe.dir
+      size: 3269
+      nfiles: 7
     - path: data/features
       hash: md5
       md5: 65ddfb96b0873e3e6d64852672c114ba.dir
@@ -1676,29 +1822,32 @@ stages:
       hash: md5
       md5: b4149f1d88799cbea5853f7135d3a31d
       size: 854650
+      isexec: true
     - path: src/data
       hash: md5
-      md5: 96a31f85c289512b548544236b23c423.dir
-      size: 9367
+      md5: 2dd4910bbf8f002643cca33c00b21b5f.dir
+      size: 9488
       nfiles: 2
     - path: src/evaluation
       hash: md5
-      md5: 3a94ba41213f20e61a9653a7913f51e2.dir
-      size: 2044
-      nfiles: 2
+      md5: 99cca19f51930e299c5d8f19742a3cd4.dir
+      size: 37808
+      nfiles: 5
     - path: src/models
       hash: md5
-      md5: 24571de71929c806868a9aea52298d9d.dir
-      size: 20719
+      md5: b40c1f5b0d2cb69d5e243984e2f9e64a.dir
+      size: 21149
       nfiles: 11
     - path: src/training/common.py
       hash: md5
-      md5: c108608a3c3ad9f20f14e6cc71479506
-      size: 3729
+      md5: 21a093514d69d56a329ac896a157f278
+      size: 4919
+      isexec: true
     - path: src/training/train.py
       hash: md5
-      md5: 61099605dc0e730a0f4484249f6e4092
-      size: 6962
+      md5: 3ea575d3e34cefe6ab4a6fc90daf02a4
+      size: 8074
+      isexec: true
     params:
       configs/params.yaml:
         fusion:
@@ -1774,6 +1923,8 @@ stages:
           - 42
           - 43
           - 44
+          - 45
+          - 46
           epochs: 25
           batch_size: 1024
           lr: 0.001
@@ -1789,15 +1940,22 @@ stages:
           num_threads: 4
           relevance_threshold: 4.0
           author: Fedi Berrima & Nadia Akhsay
+          use_tuned: true
+          tuned_dir: configs/tuned
     outs:
     - path: models/image/s44
       hash: md5
-      md5: 37e66b7adeb308e7707ce7ef2b0b5c34.dir
-      size: 3453721
+      md5: b6e6a48d4b69c367c434cf197ce56c37.dir
+      size: 736720
       nfiles: 3
   train@meta-42:
     cmd: python -m src.training.train --model meta --seed 42
     deps:
+    - path: configs/tuned
+      hash: md5
+      md5: 2b263f10b6d41777489dc4f708412bbe.dir
+      size: 3269
+      nfiles: 7
     - path: data/features
       hash: md5
       md5: 65ddfb96b0873e3e6d64852672c114ba.dir
@@ -1807,29 +1965,32 @@ stages:
       hash: md5
       md5: b4149f1d88799cbea5853f7135d3a31d
       size: 854650
+      isexec: true
     - path: src/data
       hash: md5
-      md5: 96a31f85c289512b548544236b23c423.dir
-      size: 9367
+      md5: 2dd4910bbf8f002643cca33c00b21b5f.dir
+      size: 9488
       nfiles: 2
     - path: src/evaluation
       hash: md5
-      md5: 3a94ba41213f20e61a9653a7913f51e2.dir
-      size: 2044
-      nfiles: 2
+      md5: 99cca19f51930e299c5d8f19742a3cd4.dir
+      size: 37808
+      nfiles: 5
     - path: src/models
       hash: md5
-      md5: 24571de71929c806868a9aea52298d9d.dir
-      size: 20719
+      md5: b40c1f5b0d2cb69d5e243984e2f9e64a.dir
+      size: 21149
       nfiles: 11
     - path: src/training/common.py
       hash: md5
-      md5: c108608a3c3ad9f20f14e6cc71479506
-      size: 3729
+      md5: 21a093514d69d56a329ac896a157f278
+      size: 4919
+      isexec: true
     - path: src/training/train.py
       hash: md5
-      md5: 61099605dc0e730a0f4484249f6e4092
-      size: 6962
+      md5: 3ea575d3e34cefe6ab4a6fc90daf02a4
+      size: 8074
+      isexec: true
     params:
       configs/params.yaml:
         fusion:
@@ -1905,6 +2066,8 @@ stages:
           - 42
           - 43
           - 44
+          - 45
+          - 46
           epochs: 25
           batch_size: 1024
           lr: 0.001
@@ -1920,15 +2083,22 @@ stages:
           num_threads: 4
           relevance_threshold: 4.0
           author: Fedi Berrima & Nadia Akhsay
+          use_tuned: true
+          tuned_dir: configs/tuned
     outs:
     - path: models/meta/s42
       hash: md5
-      md5: 48d24f36ba148b2681873d3534e20e11.dir
-      size: 1494335
+      md5: 8e8df6597186e844fc7f25cccfe5aef6.dir
+      size: 252120
       nfiles: 3
   train@meta-43:
     cmd: python -m src.training.train --model meta --seed 43
     deps:
+    - path: configs/tuned
+      hash: md5
+      md5: 2b263f10b6d41777489dc4f708412bbe.dir
+      size: 3269
+      nfiles: 7
     - path: data/features
       hash: md5
       md5: 65ddfb96b0873e3e6d64852672c114ba.dir
@@ -1938,29 +2108,32 @@ stages:
       hash: md5
       md5: b4149f1d88799cbea5853f7135d3a31d
       size: 854650
+      isexec: true
     - path: src/data
       hash: md5
-      md5: 96a31f85c289512b548544236b23c423.dir
-      size: 9367
+      md5: 2dd4910bbf8f002643cca33c00b21b5f.dir
+      size: 9488
       nfiles: 2
     - path: src/evaluation
       hash: md5
-      md5: 3a94ba41213f20e61a9653a7913f51e2.dir
-      size: 2044
-      nfiles: 2
+      md5: 99cca19f51930e299c5d8f19742a3cd4.dir
+      size: 37808
+      nfiles: 5
     - path: src/models
       hash: md5
-      md5: 24571de71929c806868a9aea52298d9d.dir
-      size: 20719
+      md5: b40c1f5b0d2cb69d5e243984e2f9e64a.dir
+      size: 21149
       nfiles: 11
     - path: src/training/common.py
       hash: md5
-      md5: c108608a3c3ad9f20f14e6cc71479506
-      size: 3729
+      md5: 21a093514d69d56a329ac896a157f278
+      size: 4919
+      isexec: true
     - path: src/training/train.py
       hash: md5
-      md5: 61099605dc0e730a0f4484249f6e4092
-      size: 6962
+      md5: 3ea575d3e34cefe6ab4a6fc90daf02a4
+      size: 8074
+      isexec: true
     params:
       configs/params.yaml:
         fusion:
@@ -2036,6 +2209,8 @@ stages:
           - 42
           - 43
           - 44
+          - 45
+          - 46
           epochs: 25
           batch_size: 1024
           lr: 0.001
@@ -2051,15 +2226,22 @@ stages:
           num_threads: 4
           relevance_threshold: 4.0
           author: Fedi Berrima & Nadia Akhsay
+          use_tuned: true
+          tuned_dir: configs/tuned
     outs:
     - path: models/meta/s43
       hash: md5
-      md5: 8cbe03c1f2f7a501209195b437722439.dir
-      size: 1495050
+      md5: 13809bceee8adeafc2af7a637bd2592a.dir
+      size: 251968
       nfiles: 3
   train@meta-44:
     cmd: python -m src.training.train --model meta --seed 44
     deps:
+    - path: configs/tuned
+      hash: md5
+      md5: 2b263f10b6d41777489dc4f708412bbe.dir
+      size: 3269
+      nfiles: 7
     - path: data/features
       hash: md5
       md5: 65ddfb96b0873e3e6d64852672c114ba.dir
@@ -2069,29 +2251,32 @@ stages:
       hash: md5
       md5: b4149f1d88799cbea5853f7135d3a31d
       size: 854650
+      isexec: true
     - path: src/data
       hash: md5
-      md5: 96a31f85c289512b548544236b23c423.dir
-      size: 9367
+      md5: 2dd4910bbf8f002643cca33c00b21b5f.dir
+      size: 9488
       nfiles: 2
     - path: src/evaluation
       hash: md5
-      md5: 3a94ba41213f20e61a9653a7913f51e2.dir
-      size: 2044
-      nfiles: 2
+      md5: 99cca19f51930e299c5d8f19742a3cd4.dir
+      size: 37808
+      nfiles: 5
     - path: src/models
       hash: md5
-      md5: 24571de71929c806868a9aea52298d9d.dir
-      size: 20719
+      md5: b40c1f5b0d2cb69d5e243984e2f9e64a.dir
+      size: 21149
       nfiles: 11
     - path: src/training/common.py
       hash: md5
-      md5: c108608a3c3ad9f20f14e6cc71479506
-      size: 3729
+      md5: 21a093514d69d56a329ac896a157f278
+      size: 4919
+      isexec: true
     - path: src/training/train.py
       hash: md5
-      md5: 61099605dc0e730a0f4484249f6e4092
-      size: 6962
+      md5: 3ea575d3e34cefe6ab4a6fc90daf02a4
+      size: 8074
+      isexec: true
     params:
       configs/params.yaml:
         fusion:
@@ -2167,6 +2352,8 @@ stages:
           - 42
           - 43
           - 44
+          - 45
+          - 46
           epochs: 25
           batch_size: 1024
           lr: 0.001
@@ -2182,15 +2369,22 @@ stages:
           num_threads: 4
           relevance_threshold: 4.0
           author: Fedi Berrima & Nadia Akhsay
+          use_tuned: true
+          tuned_dir: configs/tuned
     outs:
     - path: models/meta/s44
       hash: md5
-      md5: 817085f13828ed580c864de69deefa63.dir
-      size: 1494868
+      md5: 255d79efde3afa01671ed28adb809385.dir
+      size: 251369
       nfiles: 3
   train@id-42:
     cmd: python -m src.training.train --model id --seed 42
     deps:
+    - path: configs/tuned
+      hash: md5
+      md5: 2b263f10b6d41777489dc4f708412bbe.dir
+      size: 3269
+      nfiles: 7
     - path: data/features
       hash: md5
       md5: 65ddfb96b0873e3e6d64852672c114ba.dir
@@ -2200,29 +2394,32 @@ stages:
       hash: md5
       md5: b4149f1d88799cbea5853f7135d3a31d
       size: 854650
+      isexec: true
     - path: src/data
       hash: md5
-      md5: 96a31f85c289512b548544236b23c423.dir
-      size: 9367
+      md5: 2dd4910bbf8f002643cca33c00b21b5f.dir
+      size: 9488
       nfiles: 2
     - path: src/evaluation
       hash: md5
-      md5: 3a94ba41213f20e61a9653a7913f51e2.dir
-      size: 2044
-      nfiles: 2
+      md5: 99cca19f51930e299c5d8f19742a3cd4.dir
+      size: 37808
+      nfiles: 5
     - path: src/models
       hash: md5
-      md5: 24571de71929c806868a9aea52298d9d.dir
-      size: 20719
+      md5: b40c1f5b0d2cb69d5e243984e2f9e64a.dir
+      size: 21149
       nfiles: 11
     - path: src/training/common.py
       hash: md5
-      md5: c108608a3c3ad9f20f14e6cc71479506
-      size: 3729
+      md5: 21a093514d69d56a329ac896a157f278
+      size: 4919
+      isexec: true
     - path: src/training/train.py
       hash: md5
-      md5: 61099605dc0e730a0f4484249f6e4092
-      size: 6962
+      md5: 3ea575d3e34cefe6ab4a6fc90daf02a4
+      size: 8074
+      isexec: true
     params:
       configs/params.yaml:
         fusion:
@@ -2298,6 +2495,8 @@ stages:
           - 42
           - 43
           - 44
+          - 45
+          - 46
           epochs: 25
           batch_size: 1024
           lr: 0.001
@@ -2313,15 +2512,22 @@ stages:
           num_threads: 4
           relevance_threshold: 4.0
           author: Fedi Berrima & Nadia Akhsay
+          use_tuned: true
+          tuned_dir: configs/tuned
     outs:
     - path: models/id/s42
       hash: md5
-      md5: a94abedc14cbed570b1c869bb35f0876.dir
-      size: 9210778
+      md5: bfb83da0f6ea19fd2d3507261a4e411d.dir
+      size: 9210847
       nfiles: 3
   train@id-43:
     cmd: python -m src.training.train --model id --seed 43
     deps:
+    - path: configs/tuned
+      hash: md5
+      md5: 2b263f10b6d41777489dc4f708412bbe.dir
+      size: 3269
+      nfiles: 7
     - path: data/features
       hash: md5
       md5: 65ddfb96b0873e3e6d64852672c114ba.dir
@@ -2331,29 +2537,32 @@ stages:
       hash: md5
       md5: b4149f1d88799cbea5853f7135d3a31d
       size: 854650
+      isexec: true
     - path: src/data
       hash: md5
-      md5: 96a31f85c289512b548544236b23c423.dir
-      size: 9367
+      md5: 2dd4910bbf8f002643cca33c00b21b5f.dir
+      size: 9488
       nfiles: 2
     - path: src/evaluation
       hash: md5
-      md5: 3a94ba41213f20e61a9653a7913f51e2.dir
-      size: 2044
-      nfiles: 2
+      md5: 99cca19f51930e299c5d8f19742a3cd4.dir
+      size: 37808
+      nfiles: 5
     - path: src/models
       hash: md5
-      md5: 24571de71929c806868a9aea52298d9d.dir
-      size: 20719
+      md5: b40c1f5b0d2cb69d5e243984e2f9e64a.dir
+      size: 21149
       nfiles: 11
     - path: src/training/common.py
       hash: md5
-      md5: c108608a3c3ad9f20f14e6cc71479506
-      size: 3729
+      md5: 21a093514d69d56a329ac896a157f278
+      size: 4919
+      isexec: true
     - path: src/training/train.py
       hash: md5
-      md5: 61099605dc0e730a0f4484249f6e4092
-      size: 6962
+      md5: 3ea575d3e34cefe6ab4a6fc90daf02a4
+      size: 8074
+      isexec: true
     params:
       configs/params.yaml:
         fusion:
@@ -2429,6 +2638,8 @@ stages:
           - 42
           - 43
           - 44
+          - 45
+          - 46
           epochs: 25
           batch_size: 1024
           lr: 0.001
@@ -2444,15 +2655,22 @@ stages:
           num_threads: 4
           relevance_threshold: 4.0
           author: Fedi Berrima & Nadia Akhsay
+          use_tuned: true
+          tuned_dir: configs/tuned
     outs:
     - path: models/id/s43
       hash: md5
-      md5: bbbf781e76ef02f4e61015de20766b6e.dir
-      size: 9211664
+      md5: d50fc1fc6bd9739901976647c9602abe.dir
+      size: 9210463
       nfiles: 3
   train@id-44:
     cmd: python -m src.training.train --model id --seed 44
     deps:
+    - path: configs/tuned
+      hash: md5
+      md5: 2b263f10b6d41777489dc4f708412bbe.dir
+      size: 3269
+      nfiles: 7
     - path: data/features
       hash: md5
       md5: 65ddfb96b0873e3e6d64852672c114ba.dir
@@ -2462,29 +2680,32 @@ stages:
       hash: md5
       md5: b4149f1d88799cbea5853f7135d3a31d
       size: 854650
+      isexec: true
     - path: src/data
       hash: md5
-      md5: 96a31f85c289512b548544236b23c423.dir
-      size: 9367
+      md5: 2dd4910bbf8f002643cca33c00b21b5f.dir
+      size: 9488
       nfiles: 2
     - path: src/evaluation
       hash: md5
-      md5: 3a94ba41213f20e61a9653a7913f51e2.dir
-      size: 2044
-      nfiles: 2
+      md5: 99cca19f51930e299c5d8f19742a3cd4.dir
+      size: 37808
+      nfiles: 5
     - path: src/models
       hash: md5
-      md5: 24571de71929c806868a9aea52298d9d.dir
-      size: 20719
+      md5: b40c1f5b0d2cb69d5e243984e2f9e64a.dir
+      size: 21149
       nfiles: 11
     - path: src/training/common.py
       hash: md5
-      md5: c108608a3c3ad9f20f14e6cc71479506
-      size: 3729
+      md5: 21a093514d69d56a329ac896a157f278
+      size: 4919
+      isexec: true
     - path: src/training/train.py
       hash: md5
-      md5: 61099605dc0e730a0f4484249f6e4092
-      size: 6962
+      md5: 3ea575d3e34cefe6ab4a6fc90daf02a4
+      size: 8074
+      isexec: true
     params:
       configs/params.yaml:
         fusion:
@@ -2560,6 +2781,8 @@ stages:
           - 42
           - 43
           - 44
+          - 45
+          - 46
           epochs: 25
           batch_size: 1024
           lr: 0.001
@@ -2575,15 +2798,22 @@ stages:
           num_threads: 4
           relevance_threshold: 4.0
           author: Fedi Berrima & Nadia Akhsay
+          use_tuned: true
+          tuned_dir: configs/tuned
     outs:
     - path: models/id/s44
       hash: md5
-      md5: f0807bbb92be1ab809bf4910bed08c2e.dir
-      size: 9211306
+      md5: cb3eaeac7c2a5bc91ea5203efa2737d4.dir
+      size: 9210845
       nfiles: 3
   train@concat-42:
     cmd: python -m src.training.train --model concat --seed 42
     deps:
+    - path: configs/tuned
+      hash: md5
+      md5: 2b263f10b6d41777489dc4f708412bbe.dir
+      size: 3269
+      nfiles: 7
     - path: data/features
       hash: md5
       md5: 65ddfb96b0873e3e6d64852672c114ba.dir
@@ -2593,29 +2823,32 @@ stages:
       hash: md5
       md5: b4149f1d88799cbea5853f7135d3a31d
       size: 854650
+      isexec: true
     - path: src/data
       hash: md5
-      md5: 96a31f85c289512b548544236b23c423.dir
-      size: 9367
+      md5: 2dd4910bbf8f002643cca33c00b21b5f.dir
+      size: 9488
       nfiles: 2
     - path: src/evaluation
       hash: md5
-      md5: 3a94ba41213f20e61a9653a7913f51e2.dir
-      size: 2044
-      nfiles: 2
+      md5: 99cca19f51930e299c5d8f19742a3cd4.dir
+      size: 37808
+      nfiles: 5
     - path: src/models
       hash: md5
-      md5: 24571de71929c806868a9aea52298d9d.dir
-      size: 20719
+      md5: b40c1f5b0d2cb69d5e243984e2f9e64a.dir
+      size: 21149
       nfiles: 11
     - path: src/training/common.py
       hash: md5
-      md5: c108608a3c3ad9f20f14e6cc71479506
-      size: 3729
+      md5: 21a093514d69d56a329ac896a157f278
+      size: 4919
+      isexec: true
     - path: src/training/train.py
       hash: md5
-      md5: 61099605dc0e730a0f4484249f6e4092
-      size: 6962
+      md5: 3ea575d3e34cefe6ab4a6fc90daf02a4
+      size: 8074
+      isexec: true
     params:
       configs/params.yaml:
         fusion:
@@ -2691,6 +2924,8 @@ stages:
           - 42
           - 43
           - 44
+          - 45
+          - 46
           epochs: 25
           batch_size: 1024
           lr: 0.001
@@ -2706,15 +2941,22 @@ stages:
           num_threads: 4
           relevance_threshold: 4.0
           author: Fedi Berrima & Nadia Akhsay
+          use_tuned: true
+          tuned_dir: configs/tuned
     outs:
     - path: models/concat/s42
       hash: md5
-      md5: 6be6905527a837e25c60516dcbfd3ec6.dir
-      size: 13209098
+      md5: 4557a3b1f775cafe8ae7e20720a1e188.dir
+      size: 6109941
       nfiles: 3
   train@concat-43:
     cmd: python -m src.training.train --model concat --seed 43
     deps:
+    - path: configs/tuned
+      hash: md5
+      md5: 2b263f10b6d41777489dc4f708412bbe.dir
+      size: 3269
+      nfiles: 7
     - path: data/features
       hash: md5
       md5: 65ddfb96b0873e3e6d64852672c114ba.dir
@@ -2724,29 +2966,32 @@ stages:
       hash: md5
       md5: b4149f1d88799cbea5853f7135d3a31d
       size: 854650
+      isexec: true
     - path: src/data
       hash: md5
-      md5: 96a31f85c289512b548544236b23c423.dir
-      size: 9367
+      md5: 2dd4910bbf8f002643cca33c00b21b5f.dir
+      size: 9488
       nfiles: 2
     - path: src/evaluation
       hash: md5
-      md5: 3a94ba41213f20e61a9653a7913f51e2.dir
-      size: 2044
-      nfiles: 2
+      md5: 99cca19f51930e299c5d8f19742a3cd4.dir
+      size: 37808
+      nfiles: 5
     - path: src/models
       hash: md5
-      md5: 24571de71929c806868a9aea52298d9d.dir
-      size: 20719
+      md5: b40c1f5b0d2cb69d5e243984e2f9e64a.dir
+      size: 21149
       nfiles: 11
     - path: src/training/common.py
       hash: md5
-      md5: c108608a3c3ad9f20f14e6cc71479506
-      size: 3729
+      md5: 21a093514d69d56a329ac896a157f278
+      size: 4919
+      isexec: true
     - path: src/training/train.py
       hash: md5
-      md5: 61099605dc0e730a0f4484249f6e4092
-      size: 6962
+      md5: 3ea575d3e34cefe6ab4a6fc90daf02a4
+      size: 8074
+      isexec: true
     params:
       configs/params.yaml:
         fusion:
@@ -2822,6 +3067,8 @@ stages:
           - 42
           - 43
           - 44
+          - 45
+          - 46
           epochs: 25
           batch_size: 1024
           lr: 0.001
@@ -2837,15 +3084,22 @@ stages:
           num_threads: 4
           relevance_threshold: 4.0
           author: Fedi Berrima & Nadia Akhsay
+          use_tuned: true
+          tuned_dir: configs/tuned
     outs:
     - path: models/concat/s43
       hash: md5
-      md5: 51d009ca5cacc59d8ef93e550ad67136.dir
-      size: 13208894
+      md5: 195a26bfe3b78f7607e14a8c529ee4c2.dir
+      size: 6109949
       nfiles: 3
   train@concat-44:
     cmd: python -m src.training.train --model concat --seed 44
     deps:
+    - path: configs/tuned
+      hash: md5
+      md5: 2b263f10b6d41777489dc4f708412bbe.dir
+      size: 3269
+      nfiles: 7
     - path: data/features
       hash: md5
       md5: 65ddfb96b0873e3e6d64852672c114ba.dir
@@ -2855,29 +3109,32 @@ stages:
       hash: md5
       md5: b4149f1d88799cbea5853f7135d3a31d
       size: 854650
+      isexec: true
     - path: src/data
       hash: md5
-      md5: 96a31f85c289512b548544236b23c423.dir
-      size: 9367
+      md5: 2dd4910bbf8f002643cca33c00b21b5f.dir
+      size: 9488
       nfiles: 2
     - path: src/evaluation
       hash: md5
-      md5: 3a94ba41213f20e61a9653a7913f51e2.dir
-      size: 2044
-      nfiles: 2
+      md5: 99cca19f51930e299c5d8f19742a3cd4.dir
+      size: 37808
+      nfiles: 5
     - path: src/models
       hash: md5
-      md5: 24571de71929c806868a9aea52298d9d.dir
-      size: 20719
+      md5: b40c1f5b0d2cb69d5e243984e2f9e64a.dir
+      size: 21149
       nfiles: 11
     - path: src/training/common.py
       hash: md5
-      md5: c108608a3c3ad9f20f14e6cc71479506
-      size: 3729
+      md5: 21a093514d69d56a329ac896a157f278
+      size: 4919
+      isexec: true
     - path: src/training/train.py
       hash: md5
-      md5: 61099605dc0e730a0f4484249f6e4092
-      size: 6962
+      md5: 3ea575d3e34cefe6ab4a6fc90daf02a4
+      size: 8074
+      isexec: true
     params:
       configs/params.yaml:
         fusion:
@@ -2953,6 +3210,8 @@ stages:
           - 42
           - 43
           - 44
+          - 45
+          - 46
           epochs: 25
           batch_size: 1024
           lr: 0.001
@@ -2968,15 +3227,22 @@ stages:
           num_threads: 4
           relevance_threshold: 4.0
           author: Fedi Berrima & Nadia Akhsay
+          use_tuned: true
+          tuned_dir: configs/tuned
     outs:
     - path: models/concat/s44
       hash: md5
-      md5: 1be1821d3afb78a58ff0ce32ec675299.dir
-      size: 13208277
+      md5: 802d9fcdcf4d4042e23be1ee32230d7b.dir
+      size: 6110404
       nfiles: 3
   train@late-42:
     cmd: python -m src.training.train --model late --seed 42
     deps:
+    - path: configs/tuned
+      hash: md5
+      md5: 2b263f10b6d41777489dc4f708412bbe.dir
+      size: 3269
+      nfiles: 7
     - path: data/features
       hash: md5
       md5: 65ddfb96b0873e3e6d64852672c114ba.dir
@@ -2986,29 +3252,32 @@ stages:
       hash: md5
       md5: b4149f1d88799cbea5853f7135d3a31d
       size: 854650
+      isexec: true
     - path: src/data
       hash: md5
-      md5: 96a31f85c289512b548544236b23c423.dir
-      size: 9367
+      md5: 2dd4910bbf8f002643cca33c00b21b5f.dir
+      size: 9488
       nfiles: 2
     - path: src/evaluation
       hash: md5
-      md5: 3a94ba41213f20e61a9653a7913f51e2.dir
-      size: 2044
-      nfiles: 2
+      md5: 99cca19f51930e299c5d8f19742a3cd4.dir
+      size: 37808
+      nfiles: 5
     - path: src/models
       hash: md5
-      md5: 24571de71929c806868a9aea52298d9d.dir
-      size: 20719
+      md5: b40c1f5b0d2cb69d5e243984e2f9e64a.dir
+      size: 21149
       nfiles: 11
     - path: src/training/common.py
       hash: md5
-      md5: c108608a3c3ad9f20f14e6cc71479506
-      size: 3729
+      md5: 21a093514d69d56a329ac896a157f278
+      size: 4919
+      isexec: true
     - path: src/training/train.py
       hash: md5
-      md5: 61099605dc0e730a0f4484249f6e4092
-      size: 6962
+      md5: 3ea575d3e34cefe6ab4a6fc90daf02a4
+      size: 8074
+      isexec: true
     params:
       configs/params.yaml:
         fusion:
@@ -3084,6 +3353,8 @@ stages:
           - 42
           - 43
           - 44
+          - 45
+          - 46
           epochs: 25
           batch_size: 1024
           lr: 0.001
@@ -3099,15 +3370,22 @@ stages:
           num_threads: 4
           relevance_threshold: 4.0
           author: Fedi Berrima & Nadia Akhsay
+          use_tuned: true
+          tuned_dir: configs/tuned
     outs:
     - path: models/late/s42
       hash: md5
-      md5: b9c5714f30097e35fdea0eb8c4219a99.dir
-      size: 11892700
+      md5: 292a947b7898893a2a01049218c630a0.dir
+      size: 5778882
       nfiles: 3
   train@late-43:
     cmd: python -m src.training.train --model late --seed 43
     deps:
+    - path: configs/tuned
+      hash: md5
+      md5: 2b263f10b6d41777489dc4f708412bbe.dir
+      size: 3269
+      nfiles: 7
     - path: data/features
       hash: md5
       md5: 65ddfb96b0873e3e6d64852672c114ba.dir
@@ -3117,29 +3395,32 @@ stages:
       hash: md5
       md5: b4149f1d88799cbea5853f7135d3a31d
       size: 854650
+      isexec: true
     - path: src/data
       hash: md5
-      md5: 96a31f85c289512b548544236b23c423.dir
-      size: 9367
+      md5: 2dd4910bbf8f002643cca33c00b21b5f.dir
+      size: 9488
       nfiles: 2
     - path: src/evaluation
       hash: md5
-      md5: 3a94ba41213f20e61a9653a7913f51e2.dir
-      size: 2044
-      nfiles: 2
+      md5: 99cca19f51930e299c5d8f19742a3cd4.dir
+      size: 37808
+      nfiles: 5
     - path: src/models
       hash: md5
-      md5: 24571de71929c806868a9aea52298d9d.dir
-      size: 20719
+      md5: b40c1f5b0d2cb69d5e243984e2f9e64a.dir
+      size: 21149
       nfiles: 11
     - path: src/training/common.py
       hash: md5
-      md5: c108608a3c3ad9f20f14e6cc71479506
-      size: 3729
+      md5: 21a093514d69d56a329ac896a157f278
+      size: 4919
+      isexec: true
     - path: src/training/train.py
       hash: md5
-      md5: 61099605dc0e730a0f4484249f6e4092
-      size: 6962
+      md5: 3ea575d3e34cefe6ab4a6fc90daf02a4
+      size: 8074
+      isexec: true
     params:
       configs/params.yaml:
         fusion:
@@ -3215,6 +3496,8 @@ stages:
           - 42
           - 43
           - 44
+          - 45
+          - 46
           epochs: 25
           batch_size: 1024
           lr: 0.001
@@ -3230,15 +3513,22 @@ stages:
           num_threads: 4
           relevance_threshold: 4.0
           author: Fedi Berrima & Nadia Akhsay
+          use_tuned: true
+          tuned_dir: configs/tuned
     outs:
     - path: models/late/s43
       hash: md5
-      md5: 19573f066d437cf5c4d58af0f06dd082.dir
-      size: 11893109
+      md5: 060edbd8a0cbc5bbdbafdc653232cc09.dir
+      size: 5779802
       nfiles: 3
   train@late-44:
     cmd: python -m src.training.train --model late --seed 44
     deps:
+    - path: configs/tuned
+      hash: md5
+      md5: 2b263f10b6d41777489dc4f708412bbe.dir
+      size: 3269
+      nfiles: 7
     - path: data/features
       hash: md5
       md5: 65ddfb96b0873e3e6d64852672c114ba.dir
@@ -3248,29 +3538,32 @@ stages:
       hash: md5
       md5: b4149f1d88799cbea5853f7135d3a31d
       size: 854650
+      isexec: true
     - path: src/data
       hash: md5
-      md5: 96a31f85c289512b548544236b23c423.dir
-      size: 9367
+      md5: 2dd4910bbf8f002643cca33c00b21b5f.dir
+      size: 9488
       nfiles: 2
     - path: src/evaluation
       hash: md5
-      md5: 3a94ba41213f20e61a9653a7913f51e2.dir
-      size: 2044
-      nfiles: 2
+      md5: 99cca19f51930e299c5d8f19742a3cd4.dir
+      size: 37808
+      nfiles: 5
     - path: src/models
       hash: md5
-      md5: 24571de71929c806868a9aea52298d9d.dir
-      size: 20719
+      md5: b40c1f5b0d2cb69d5e243984e2f9e64a.dir
+      size: 21149
       nfiles: 11
     - path: src/training/common.py
       hash: md5
-      md5: c108608a3c3ad9f20f14e6cc71479506
-      size: 3729
+      md5: 21a093514d69d56a329ac896a157f278
+      size: 4919
+      isexec: true
     - path: src/training/train.py
       hash: md5
-      md5: 61099605dc0e730a0f4484249f6e4092
-      size: 6962
+      md5: 3ea575d3e34cefe6ab4a6fc90daf02a4
+      size: 8074
+      isexec: true
     params:
       configs/params.yaml:
         fusion:
@@ -3346,6 +3639,8 @@ stages:
           - 42
           - 43
           - 44
+          - 45
+          - 46
           epochs: 25
           batch_size: 1024
           lr: 0.001
@@ -3361,15 +3656,22 @@ stages:
           num_threads: 4
           relevance_threshold: 4.0
           author: Fedi Berrima & Nadia Akhsay
+          use_tuned: true
+          tuned_dir: configs/tuned
     outs:
     - path: models/late/s44
       hash: md5
-      md5: c82b756429764a0a0db4025a430bcf22.dir
-      size: 11892893
+      md5: a81a1525869ace67233cbf75a095bb4b.dir
+      size: 5778673
       nfiles: 3
   train@gmu-42:
     cmd: python -m src.training.train --model gmu --seed 42
     deps:
+    - path: configs/tuned
+      hash: md5
+      md5: 2b263f10b6d41777489dc4f708412bbe.dir
+      size: 3269
+      nfiles: 7
     - path: data/features
       hash: md5
       md5: 65ddfb96b0873e3e6d64852672c114ba.dir
@@ -3379,29 +3681,32 @@ stages:
       hash: md5
       md5: b4149f1d88799cbea5853f7135d3a31d
       size: 854650
+      isexec: true
     - path: src/data
       hash: md5
-      md5: 96a31f85c289512b548544236b23c423.dir
-      size: 9367
+      md5: 2dd4910bbf8f002643cca33c00b21b5f.dir
+      size: 9488
       nfiles: 2
     - path: src/evaluation
       hash: md5
-      md5: 3a94ba41213f20e61a9653a7913f51e2.dir
-      size: 2044
-      nfiles: 2
+      md5: 99cca19f51930e299c5d8f19742a3cd4.dir
+      size: 37808
+      nfiles: 5
     - path: src/models
       hash: md5
-      md5: 24571de71929c806868a9aea52298d9d.dir
-      size: 20719
+      md5: b40c1f5b0d2cb69d5e243984e2f9e64a.dir
+      size: 21149
       nfiles: 11
     - path: src/training/common.py
       hash: md5
-      md5: c108608a3c3ad9f20f14e6cc71479506
-      size: 3729
+      md5: 21a093514d69d56a329ac896a157f278
+      size: 4919
+      isexec: true
     - path: src/training/train.py
       hash: md5
-      md5: 61099605dc0e730a0f4484249f6e4092
-      size: 6962
+      md5: 3ea575d3e34cefe6ab4a6fc90daf02a4
+      size: 8074
+      isexec: true
     params:
       configs/params.yaml:
         fusion:
@@ -3477,6 +3782,8 @@ stages:
           - 42
           - 43
           - 44
+          - 45
+          - 46
           epochs: 25
           batch_size: 1024
           lr: 0.001
@@ -3492,15 +3799,22 @@ stages:
           num_threads: 4
           relevance_threshold: 4.0
           author: Fedi Berrima & Nadia Akhsay
+          use_tuned: true
+          tuned_dir: configs/tuned
     outs:
     - path: models/gmu/s42
       hash: md5
-      md5: 83a660489e1760d6379f9eb7aadc2539.dir
-      size: 17411755
+      md5: 6b9008e04dc5a33b6b2ba22b06841086.dir
+      size: 7163232
       nfiles: 3
   train@gmu-43:
     cmd: python -m src.training.train --model gmu --seed 43
     deps:
+    - path: configs/tuned
+      hash: md5
+      md5: 2b263f10b6d41777489dc4f708412bbe.dir
+      size: 3269
+      nfiles: 7
     - path: data/features
       hash: md5
       md5: 65ddfb96b0873e3e6d64852672c114ba.dir
@@ -3510,29 +3824,32 @@ stages:
       hash: md5
       md5: b4149f1d88799cbea5853f7135d3a31d
       size: 854650
+      isexec: true
     - path: src/data
       hash: md5
-      md5: 96a31f85c289512b548544236b23c423.dir
-      size: 9367
+      md5: 2dd4910bbf8f002643cca33c00b21b5f.dir
+      size: 9488
       nfiles: 2
     - path: src/evaluation
       hash: md5
-      md5: 3a94ba41213f20e61a9653a7913f51e2.dir
-      size: 2044
-      nfiles: 2
+      md5: 99cca19f51930e299c5d8f19742a3cd4.dir
+      size: 37808
+      nfiles: 5
     - path: src/models
       hash: md5
-      md5: 24571de71929c806868a9aea52298d9d.dir
-      size: 20719
+      md5: b40c1f5b0d2cb69d5e243984e2f9e64a.dir
+      size: 21149
       nfiles: 11
     - path: src/training/common.py
       hash: md5
-      md5: c108608a3c3ad9f20f14e6cc71479506
-      size: 3729
+      md5: 21a093514d69d56a329ac896a157f278
+      size: 4919
+      isexec: true
     - path: src/training/train.py
       hash: md5
-      md5: 61099605dc0e730a0f4484249f6e4092
-      size: 6962
+      md5: 3ea575d3e34cefe6ab4a6fc90daf02a4
+      size: 8074
+      isexec: true
     params:
       configs/params.yaml:
         fusion:
@@ -3608,6 +3925,8 @@ stages:
           - 42
           - 43
           - 44
+          - 45
+          - 46
           epochs: 25
           batch_size: 1024
           lr: 0.001
@@ -3623,15 +3942,22 @@ stages:
           num_threads: 4
           relevance_threshold: 4.0
           author: Fedi Berrima & Nadia Akhsay
+          use_tuned: true
+          tuned_dir: configs/tuned
     outs:
     - path: models/gmu/s43
       hash: md5
-      md5: ab2a8d3b87a58c4080c8bef8e7165c24.dir
-      size: 17412164
+      md5: 49061054f383d913125f4a8c15e229c0.dir
+      size: 7163007
       nfiles: 3
   train@gmu-44:
     cmd: python -m src.training.train --model gmu --seed 44
     deps:
+    - path: configs/tuned
+      hash: md5
+      md5: 2b263f10b6d41777489dc4f708412bbe.dir
+      size: 3269
+      nfiles: 7
     - path: data/features
       hash: md5
       md5: 65ddfb96b0873e3e6d64852672c114ba.dir
@@ -3641,29 +3967,32 @@ stages:
       hash: md5
       md5: b4149f1d88799cbea5853f7135d3a31d
       size: 854650
+      isexec: true
     - path: src/data
       hash: md5
-      md5: 96a31f85c289512b548544236b23c423.dir
-      size: 9367
+      md5: 2dd4910bbf8f002643cca33c00b21b5f.dir
+      size: 9488
       nfiles: 2
     - path: src/evaluation
       hash: md5
-      md5: 3a94ba41213f20e61a9653a7913f51e2.dir
-      size: 2044
-      nfiles: 2
+      md5: 99cca19f51930e299c5d8f19742a3cd4.dir
+      size: 37808
+      nfiles: 5
     - path: src/models
       hash: md5
-      md5: 24571de71929c806868a9aea52298d9d.dir
-      size: 20719
+      md5: b40c1f5b0d2cb69d5e243984e2f9e64a.dir
+      size: 21149
       nfiles: 11
     - path: src/training/common.py
       hash: md5
-      md5: c108608a3c3ad9f20f14e6cc71479506
-      size: 3729
+      md5: 21a093514d69d56a329ac896a157f278
+      size: 4919
+      isexec: true
     - path: src/training/train.py
       hash: md5
-      md5: 61099605dc0e730a0f4484249f6e4092
-      size: 6962
+      md5: 3ea575d3e34cefe6ab4a6fc90daf02a4
+      size: 8074
+      isexec: true
     params:
       configs/params.yaml:
         fusion:
@@ -3739,6 +4068,8 @@ stages:
           - 42
           - 43
           - 44
+          - 45
+          - 46
           epochs: 25
           batch_size: 1024
           lr: 0.001
@@ -3754,11 +4085,13 @@ stages:
           num_threads: 4
           relevance_threshold: 4.0
           author: Fedi Berrima & Nadia Akhsay
+          use_tuned: true
+          tuned_dir: configs/tuned
     outs:
     - path: models/gmu/s44
       hash: md5
-      md5: b85e80574f554983b66acc00e5d89518.dir
-      size: 17412588
+      md5: d9f5e338d6d3bc1d2fa6278a2e10c802.dir
+      size: 7163458
       nfiles: 3
   evaluate@bias-42:
     cmd: python -m src.training.evaluate --model bias --seed 42
@@ -3772,33 +4105,35 @@ stages:
       hash: md5
       md5: b4149f1d88799cbea5853f7135d3a31d
       size: 854650
+      isexec: true
     - path: models/bias/s42
       hash: md5
-      md5: 70a5c2498669f1add01e6719043702a4.dir
-      size: 578585
+      md5: af7d0e60f76d6e632b7254ee41a5d290.dir
+      size: 578598
       nfiles: 3
     - path: src/evaluation
       hash: md5
-      md5: 3a94ba41213f20e61a9653a7913f51e2.dir
-      size: 2044
-      nfiles: 2
+      md5: 99cca19f51930e299c5d8f19742a3cd4.dir
+      size: 37808
+      nfiles: 5
     - path: src/training/evaluate.py
       hash: md5
-      md5: c14585a6b0a55101b8f03b69ccd03efe
-      size: 5291
+      md5: 57d46a3ce83bf6dac042017e1447b043
+      size: 5408
+      isexec: true
     params:
       configs/params.yaml:
         train.relevance_threshold: 4.0
     outs:
     - path: models/eval/bias_s42
       hash: md5
-      md5: 76f23fc2c57e0e7f889babc9ab8ddb81.dir
-      size: 76401
+      md5: 5cef354c22fa047e5cf9ff835865f828.dir
+      size: 79189
       nfiles: 2
     - path: reports/metrics/bias_s42.json
       hash: md5
-      md5: 9cdb3b3bebad8f4a5c32a72f9d6bab96
-      size: 975
+      md5: 8d7e257c84e7876bfc2077bb7f22b5d6
+      size: 939
   evaluate@bias-43:
     cmd: python -m src.training.evaluate --model bias --seed 43
     deps:
@@ -3811,33 +4146,35 @@ stages:
       hash: md5
       md5: b4149f1d88799cbea5853f7135d3a31d
       size: 854650
+      isexec: true
     - path: models/bias/s43
       hash: md5
-      md5: c90a4381d2c16f5c65bc122983454c4a.dir
-      size: 577672
+      md5: 3d4d236d128b69604157ad3ecad1997b.dir
+      size: 577698
       nfiles: 3
     - path: src/evaluation
       hash: md5
-      md5: 3a94ba41213f20e61a9653a7913f51e2.dir
-      size: 2044
-      nfiles: 2
+      md5: 99cca19f51930e299c5d8f19742a3cd4.dir
+      size: 37808
+      nfiles: 5
     - path: src/training/evaluate.py
       hash: md5
-      md5: c14585a6b0a55101b8f03b69ccd03efe
-      size: 5291
+      md5: 57d46a3ce83bf6dac042017e1447b043
+      size: 5408
+      isexec: true
     params:
       configs/params.yaml:
         train.relevance_threshold: 4.0
     outs:
     - path: models/eval/bias_s43
       hash: md5
-      md5: d8110053a7bfc48f828f4d81ba62e95f.dir
-      size: 76425
+      md5: 9d3629924ddf112d36ac568aebd0e940.dir
+      size: 79387
       nfiles: 2
     - path: reports/metrics/bias_s43.json
       hash: md5
-      md5: d9ad3e699b437fadcd8a4407045dc291
-      size: 976
+      md5: 18a2b320d72cda293b8f40536c1e75d1
+      size: 938
   evaluate@bias-44:
     cmd: python -m src.training.evaluate --model bias --seed 44
     deps:
@@ -3850,33 +4187,35 @@ stages:
       hash: md5
       md5: b4149f1d88799cbea5853f7135d3a31d
       size: 854650
+      isexec: true
     - path: models/bias/s44
       hash: md5
-      md5: de63430dd6cb44fff9c5b0060d10f19d.dir
-      size: 576608
+      md5: 1f3ce327887402b80442c067ad83a0ef.dir
+      size: 576639
       nfiles: 3
     - path: src/evaluation
       hash: md5
-      md5: 3a94ba41213f20e61a9653a7913f51e2.dir
-      size: 2044
-      nfiles: 2
+      md5: 99cca19f51930e299c5d8f19742a3cd4.dir
+      size: 37808
+      nfiles: 5
     - path: src/training/evaluate.py
       hash: md5
-      md5: c14585a6b0a55101b8f03b69ccd03efe
-      size: 5291
+      md5: 57d46a3ce83bf6dac042017e1447b043
+      size: 5408
+      isexec: true
     params:
       configs/params.yaml:
         train.relevance_threshold: 4.0
     outs:
     - path: models/eval/bias_s44
       hash: md5
-      md5: a80dd04fca9a1003881b6938584e24ae.dir
-      size: 76518
+      md5: 436598e99ac32eb504882a6aa24b8624.dir
+      size: 79261
       nfiles: 2
     - path: reports/metrics/bias_s44.json
       hash: md5
-      md5: c90354c7a7ea9c49e6f60a7c15ccd2f2
-      size: 975
+      md5: 2faed76a0b05a021ae47b7fc688173a4
+      size: 937
   evaluate@text-42:
     cmd: python -m src.training.evaluate --model text --seed 42
     deps:
@@ -3889,33 +4228,35 @@ stages:
       hash: md5
       md5: b4149f1d88799cbea5853f7135d3a31d
       size: 854650
+      isexec: true
     - path: models/text/s42
       hash: md5
-      md5: bb69be59f8b943d1e3db06979aaded1e.dir
-      size: 1736942
+      md5: 17c8c32bfba4b184162bfee7c2cf4536.dir
+      size: 1738075
       nfiles: 3
     - path: src/evaluation
       hash: md5
-      md5: 3a94ba41213f20e61a9653a7913f51e2.dir
-      size: 2044
-      nfiles: 2
+      md5: 99cca19f51930e299c5d8f19742a3cd4.dir
+      size: 37808
+      nfiles: 5
     - path: src/training/evaluate.py
       hash: md5
-      md5: c14585a6b0a55101b8f03b69ccd03efe
-      size: 5291
+      md5: 57d46a3ce83bf6dac042017e1447b043
+      size: 5408
+      isexec: true
     params:
       configs/params.yaml:
         train.relevance_threshold: 4.0
     outs:
     - path: models/eval/text_s42
       hash: md5
-      md5: 04c3e29c8626bc2e58fa47ae43163801.dir
-      size: 80704
+      md5: 554741315192863d9b5ba318f0fa195a.dir
+      size: 83038
       nfiles: 2
     - path: reports/metrics/text_s42.json
       hash: md5
-      md5: 1cd59849de1b3c37a65feb46d466a716
-      size: 992
+      md5: cd41d2ec9ee2010716f45698082b85ef
+      size: 955
   evaluate@text-43:
     cmd: python -m src.training.evaluate --model text --seed 43
     deps:
@@ -3928,33 +4269,35 @@ stages:
       hash: md5
       md5: b4149f1d88799cbea5853f7135d3a31d
       size: 854650
+      isexec: true
     - path: models/text/s43
       hash: md5
-      md5: bc2bbd1ffdbbdccd269f2c00db525563.dir
-      size: 1736950
+      md5: 5ca03738ab90e5c22661e8a36aa6cf73.dir
+      size: 1737104
       nfiles: 3
     - path: src/evaluation
       hash: md5
-      md5: 3a94ba41213f20e61a9653a7913f51e2.dir
-      size: 2044
-      nfiles: 2
+      md5: 99cca19f51930e299c5d8f19742a3cd4.dir
+      size: 37808
+      nfiles: 5
     - path: src/training/evaluate.py
       hash: md5
-      md5: c14585a6b0a55101b8f03b69ccd03efe
-      size: 5291
+      md5: 57d46a3ce83bf6dac042017e1447b043
+      size: 5408
+      isexec: true
     params:
       configs/params.yaml:
         train.relevance_threshold: 4.0
     outs:
     - path: models/eval/text_s43
       hash: md5
-      md5: be97837de59e96b7ca06c3b1a8c3506f.dir
-      size: 80780
+      md5: f823eb5cae550859c99ffa6d457d919e.dir
+      size: 83136
       nfiles: 2
     - path: reports/metrics/text_s43.json
       hash: md5
-      md5: 21802021e099ef0927db700325b31d80
-      size: 996
+      md5: 247089ab2efa362748df14be9a975348
+      size: 953
   evaluate@text-44:
     cmd: python -m src.training.evaluate --model text --seed 44
     deps:
@@ -3967,33 +4310,35 @@ stages:
       hash: md5
       md5: b4149f1d88799cbea5853f7135d3a31d
       size: 854650
+      isexec: true
     - path: models/text/s44
       hash: md5
-      md5: c7faeb4f3af1e7f53633b44aa6095a2c.dir
-      size: 1737135
+      md5: 9b3eb765740b6e4952dd4cf2960d95a7.dir
+      size: 1738250
       nfiles: 3
     - path: src/evaluation
       hash: md5
-      md5: 3a94ba41213f20e61a9653a7913f51e2.dir
-      size: 2044
-      nfiles: 2
+      md5: 99cca19f51930e299c5d8f19742a3cd4.dir
+      size: 37808
+      nfiles: 5
     - path: src/training/evaluate.py
       hash: md5
-      md5: c14585a6b0a55101b8f03b69ccd03efe
-      size: 5291
+      md5: 57d46a3ce83bf6dac042017e1447b043
+      size: 5408
+      isexec: true
     params:
       configs/params.yaml:
         train.relevance_threshold: 4.0
     outs:
     - path: models/eval/text_s44
       hash: md5
-      md5: 91e27f1b76af58459409daed1dfd1532.dir
-      size: 80909
+      md5: 4820f8f706b85b29d08938c7afe63521.dir
+      size: 84026
       nfiles: 2
     - path: reports/metrics/text_s44.json
       hash: md5
-      md5: 828ba4f1c3659d4bc75e908611360125
-      size: 994
+      md5: e0b1e286f8cd05f722b7f79919e1bea1
+      size: 955
   evaluate@image-42:
     cmd: python -m src.training.evaluate --model image --seed 42
     deps:
@@ -4006,33 +4351,35 @@ stages:
       hash: md5
       md5: b4149f1d88799cbea5853f7135d3a31d
       size: 854650
+      isexec: true
     - path: models/image/s42
       hash: md5
-      md5: 010c685f20f3a9925c8fcfa166f1cce9.dir
-      size: 3453724
+      md5: 62baf1711a8e5fec61c19c657d40e6ae.dir
+      size: 735945
       nfiles: 3
     - path: src/evaluation
       hash: md5
-      md5: 3a94ba41213f20e61a9653a7913f51e2.dir
-      size: 2044
-      nfiles: 2
+      md5: 99cca19f51930e299c5d8f19742a3cd4.dir
+      size: 37808
+      nfiles: 5
     - path: src/training/evaluate.py
       hash: md5
-      md5: c14585a6b0a55101b8f03b69ccd03efe
-      size: 5291
+      md5: 57d46a3ce83bf6dac042017e1447b043
+      size: 5408
+      isexec: true
     params:
       configs/params.yaml:
         train.relevance_threshold: 4.0
     outs:
     - path: models/eval/image_s42
       hash: md5
-      md5: d0674e4ab8e9df98514177f42d570c0b.dir
-      size: 81039
+      md5: 213ee5e806053daf8c8ced27ee98282e.dir
+      size: 82944
       nfiles: 2
     - path: reports/metrics/image_s42.json
       hash: md5
-      md5: 9ba64ce0b0847eadcfa84a36be04ecc2
-      size: 990
+      md5: 3ae056e4ab3fa2de411a43c0ad64b8dc
+      size: 958
   evaluate@image-43:
     cmd: python -m src.training.evaluate --model image --seed 43
     deps:
@@ -4045,33 +4392,35 @@ stages:
       hash: md5
       md5: b4149f1d88799cbea5853f7135d3a31d
       size: 854650
+      isexec: true
     - path: models/image/s43
       hash: md5
-      md5: e22aedfc382b87a0e4176d284a951834.dir
-      size: 3454076
+      md5: 2156f6e3224b2914b8fd30f8c895d760.dir
+      size: 736332
       nfiles: 3
     - path: src/evaluation
       hash: md5
-      md5: 3a94ba41213f20e61a9653a7913f51e2.dir
-      size: 2044
-      nfiles: 2
+      md5: 99cca19f51930e299c5d8f19742a3cd4.dir
+      size: 37808
+      nfiles: 5
     - path: src/training/evaluate.py
       hash: md5
-      md5: c14585a6b0a55101b8f03b69ccd03efe
-      size: 5291
+      md5: 57d46a3ce83bf6dac042017e1447b043
+      size: 5408
+      isexec: true
     params:
       configs/params.yaml:
         train.relevance_threshold: 4.0
     outs:
     - path: models/eval/image_s43
       hash: md5
-      md5: 36acee7eaeef4dbf7f95cb70ba10ec5d.dir
-      size: 81147
+      md5: c85156e1384a4461604e371a45411aab.dir
+      size: 82949
       nfiles: 2
     - path: reports/metrics/image_s43.json
       hash: md5
-      md5: 8a6610aa8fba3171d76189a6669bc20f
-      size: 994
+      md5: 805742cddebffc0b06bec8d72a1d0282
+      size: 949
   evaluate@image-44:
     cmd: python -m src.training.evaluate --model image --seed 44
     deps:
@@ -4084,33 +4433,35 @@ stages:
       hash: md5
       md5: b4149f1d88799cbea5853f7135d3a31d
       size: 854650
+      isexec: true
     - path: models/image/s44
       hash: md5
-      md5: 37e66b7adeb308e7707ce7ef2b0b5c34.dir
-      size: 3453721
+      md5: b6e6a48d4b69c367c434cf197ce56c37.dir
+      size: 736720
       nfiles: 3
     - path: src/evaluation
       hash: md5
-      md5: 3a94ba41213f20e61a9653a7913f51e2.dir
-      size: 2044
-      nfiles: 2
+      md5: 99cca19f51930e299c5d8f19742a3cd4.dir
+      size: 37808
+      nfiles: 5
     - path: src/training/evaluate.py
       hash: md5
-      md5: c14585a6b0a55101b8f03b69ccd03efe
-      size: 5291
+      md5: 57d46a3ce83bf6dac042017e1447b043
+      size: 5408
+      isexec: true
     params:
       configs/params.yaml:
         train.relevance_threshold: 4.0
     outs:
     - path: models/eval/image_s44
       hash: md5
-      md5: 87639f5ecc2b80558c254ee62c187ffe.dir
-      size: 79650
+      md5: eeaa62d93b8a289df096258ad98e966c.dir
+      size: 82953
       nfiles: 2
     - path: reports/metrics/image_s44.json
       hash: md5
-      md5: b9cb01d6a1ea820626883c36ee7e3827
-      size: 996
+      md5: 2cb782b7c90b3057b2c9bc3d3d2a704d
+      size: 950
   evaluate@meta-42:
     cmd: python -m src.training.evaluate --model meta --seed 42
     deps:
@@ -4123,33 +4474,35 @@ stages:
       hash: md5
       md5: b4149f1d88799cbea5853f7135d3a31d
       size: 854650
+      isexec: true
     - path: models/meta/s42
       hash: md5
-      md5: 48d24f36ba148b2681873d3534e20e11.dir
-      size: 1494335
+      md5: 8e8df6597186e844fc7f25cccfe5aef6.dir
+      size: 252120
       nfiles: 3
     - path: src/evaluation
       hash: md5
-      md5: 3a94ba41213f20e61a9653a7913f51e2.dir
-      size: 2044
-      nfiles: 2
+      md5: 99cca19f51930e299c5d8f19742a3cd4.dir
+      size: 37808
+      nfiles: 5
     - path: src/training/evaluate.py
       hash: md5
-      md5: c14585a6b0a55101b8f03b69ccd03efe
-      size: 5291
+      md5: 57d46a3ce83bf6dac042017e1447b043
+      size: 5408
+      isexec: true
     params:
       configs/params.yaml:
         train.relevance_threshold: 4.0
     outs:
     - path: models/eval/meta_s42
       hash: md5
-      md5: ce6bae09944d08c57594a835c469dd7d.dir
-      size: 80188
+      md5: e04a7f480aacdf7aa7a09a029dbe9abe.dir
+      size: 82699
       nfiles: 2
     - path: reports/metrics/meta_s42.json
       hash: md5
-      md5: 921f99a951df27a923f1b20836cc66b3
-      size: 992
+      md5: fac88ae3a23734d57358e64c4e080281
+      size: 953
   evaluate@meta-43:
     cmd: python -m src.training.evaluate --model meta --seed 43
     deps:
@@ -4162,33 +4515,35 @@ stages:
       hash: md5
       md5: b4149f1d88799cbea5853f7135d3a31d
       size: 854650
+      isexec: true
     - path: models/meta/s43
       hash: md5
-      md5: 8cbe03c1f2f7a501209195b437722439.dir
-      size: 1495050
+      md5: 13809bceee8adeafc2af7a637bd2592a.dir
+      size: 251968
       nfiles: 3
     - path: src/evaluation
       hash: md5
-      md5: 3a94ba41213f20e61a9653a7913f51e2.dir
-      size: 2044
-      nfiles: 2
+      md5: 99cca19f51930e299c5d8f19742a3cd4.dir
+      size: 37808
+      nfiles: 5
     - path: src/training/evaluate.py
       hash: md5
-      md5: c14585a6b0a55101b8f03b69ccd03efe
-      size: 5291
+      md5: 57d46a3ce83bf6dac042017e1447b043
+      size: 5408
+      isexec: true
     params:
       configs/params.yaml:
         train.relevance_threshold: 4.0
     outs:
     - path: models/eval/meta_s43
       hash: md5
-      md5: 6ec79865dcd8dc1907484c47be3117a7.dir
-      size: 80457
+      md5: f44d87bf1a97159e6af986eb3bb83d25.dir
+      size: 82680
       nfiles: 2
     - path: reports/metrics/meta_s43.json
       hash: md5
-      md5: 53ff8f59a83405daa6e356b4541ca2cc
-      size: 992
+      md5: 82ab7c4d957a7f46884e6bd2099e366d
+      size: 950
   evaluate@meta-44:
     cmd: python -m src.training.evaluate --model meta --seed 44
     deps:
@@ -4201,33 +4556,35 @@ stages:
       hash: md5
       md5: b4149f1d88799cbea5853f7135d3a31d
       size: 854650
+      isexec: true
     - path: models/meta/s44
       hash: md5
-      md5: 817085f13828ed580c864de69deefa63.dir
-      size: 1494868
+      md5: 255d79efde3afa01671ed28adb809385.dir
+      size: 251369
       nfiles: 3
     - path: src/evaluation
       hash: md5
-      md5: 3a94ba41213f20e61a9653a7913f51e2.dir
-      size: 2044
-      nfiles: 2
+      md5: 99cca19f51930e299c5d8f19742a3cd4.dir
+      size: 37808
+      nfiles: 5
     - path: src/training/evaluate.py
       hash: md5
-      md5: c14585a6b0a55101b8f03b69ccd03efe
-      size: 5291
+      md5: 57d46a3ce83bf6dac042017e1447b043
+      size: 5408
+      isexec: true
     params:
       configs/params.yaml:
         train.relevance_threshold: 4.0
     outs:
     - path: models/eval/meta_s44
       hash: md5
-      md5: 20aff35d8557a6ca5cb009269c781aa7.dir
-      size: 80104
+      md5: b0bdc9264b4a494b8b1771f4c9d03b51.dir
+      size: 82220
       nfiles: 2
     - path: reports/metrics/meta_s44.json
       hash: md5
-      md5: 50f3d6c566c3c2fb6a9a5c2ea2b86261
-      size: 992
+      md5: 6df0399e64a26ede03e80528e0c31644
+      size: 951
   evaluate@id-42:
     cmd: python -m src.training.evaluate --model id --seed 42
     deps:
@@ -4240,33 +4597,35 @@ stages:
       hash: md5
       md5: b4149f1d88799cbea5853f7135d3a31d
       size: 854650
+      isexec: true
     - path: models/id/s42
       hash: md5
-      md5: a94abedc14cbed570b1c869bb35f0876.dir
-      size: 9210778
+      md5: bfb83da0f6ea19fd2d3507261a4e411d.dir
+      size: 9210847
       nfiles: 3
     - path: src/evaluation
       hash: md5
-      md5: 3a94ba41213f20e61a9653a7913f51e2.dir
-      size: 2044
-      nfiles: 2
+      md5: 99cca19f51930e299c5d8f19742a3cd4.dir
+      size: 37808
+      nfiles: 5
     - path: src/training/evaluate.py
       hash: md5
-      md5: c14585a6b0a55101b8f03b69ccd03efe
-      size: 5291
+      md5: 57d46a3ce83bf6dac042017e1447b043
+      size: 5408
+      isexec: true
     params:
       configs/params.yaml:
         train.relevance_threshold: 4.0
     outs:
     - path: models/eval/id_s42
       hash: md5
-      md5: b79b7396a67b2fe803f8ad8700fd6db4.dir
-      size: 79119
+      md5: 7af043f4a3fd2af62d250668526f291a.dir
+      size: 82895
       nfiles: 2
     - path: reports/metrics/id_s42.json
       hash: md5
-      md5: 08d8d080367e4e84e42fd6b5b4014824
-      size: 991
+      md5: 70018841cb926477c49b529d5b09a3e4
+      size: 953
   evaluate@id-43:
     cmd: python -m src.training.evaluate --model id --seed 43
     deps:
@@ -4279,33 +4638,35 @@ stages:
       hash: md5
       md5: b4149f1d88799cbea5853f7135d3a31d
       size: 854650
+      isexec: true
     - path: models/id/s43
       hash: md5
-      md5: bbbf781e76ef02f4e61015de20766b6e.dir
-      size: 9211664
+      md5: d50fc1fc6bd9739901976647c9602abe.dir
+      size: 9210463
       nfiles: 3
     - path: src/evaluation
       hash: md5
-      md5: 3a94ba41213f20e61a9653a7913f51e2.dir
-      size: 2044
-      nfiles: 2
+      md5: 99cca19f51930e299c5d8f19742a3cd4.dir
+      size: 37808
+      nfiles: 5
     - path: src/training/evaluate.py
       hash: md5
-      md5: c14585a6b0a55101b8f03b69ccd03efe
-      size: 5291
+      md5: 57d46a3ce83bf6dac042017e1447b043
+      size: 5408
+      isexec: true
     params:
       configs/params.yaml:
         train.relevance_threshold: 4.0
     outs:
     - path: models/eval/id_s43
       hash: md5
-      md5: ead3cba172cb3f22822f53acfc95b37d.dir
-      size: 79739
+      md5: aba070d4e3bc9a2ab9c7cddb0745be35.dir
+      size: 82152
       nfiles: 2
     - path: reports/metrics/id_s43.json
       hash: md5
-      md5: 70c0b9b502becc89e8adf5606308a503
-      size: 992
+      md5: c9d378cb213bdfc8db069df3139c4773
+      size: 951
   evaluate@id-44:
     cmd: python -m src.training.evaluate --model id --seed 44
     deps:
@@ -4318,33 +4679,35 @@ stages:
       hash: md5
       md5: b4149f1d88799cbea5853f7135d3a31d
       size: 854650
+      isexec: true
     - path: models/id/s44
       hash: md5
-      md5: f0807bbb92be1ab809bf4910bed08c2e.dir
-      size: 9211306
+      md5: cb3eaeac7c2a5bc91ea5203efa2737d4.dir
+      size: 9210845
       nfiles: 3
     - path: src/evaluation
       hash: md5
-      md5: 3a94ba41213f20e61a9653a7913f51e2.dir
-      size: 2044
-      nfiles: 2
+      md5: 99cca19f51930e299c5d8f19742a3cd4.dir
+      size: 37808
+      nfiles: 5
     - path: src/training/evaluate.py
       hash: md5
-      md5: c14585a6b0a55101b8f03b69ccd03efe
-      size: 5291
+      md5: 57d46a3ce83bf6dac042017e1447b043
+      size: 5408
+      isexec: true
     params:
       configs/params.yaml:
         train.relevance_threshold: 4.0
     outs:
     - path: models/eval/id_s44
       hash: md5
-      md5: 055fd2cf663812e94f3b53eb5f3a2565.dir
-      size: 76571
+      md5: 2df28b2daca75f751a2a55a9befd9b0e.dir
+      size: 82742
       nfiles: 2
     - path: reports/metrics/id_s44.json
       hash: md5
-      md5: bb1dbc7cc8c6f6fd81e0434e68c0b693
-      size: 990
+      md5: fd692e37fdb0130636a9dee25aa7abca
+      size: 951
   evaluate@concat-42:
     cmd: python -m src.training.evaluate --model concat --seed 42
     deps:
@@ -4357,33 +4720,35 @@ stages:
       hash: md5
       md5: b4149f1d88799cbea5853f7135d3a31d
       size: 854650
+      isexec: true
     - path: models/concat/s42
       hash: md5
-      md5: 6be6905527a837e25c60516dcbfd3ec6.dir
-      size: 13209098
+      md5: 4557a3b1f775cafe8ae7e20720a1e188.dir
+      size: 6109941
       nfiles: 3
     - path: src/evaluation
       hash: md5
-      md5: 3a94ba41213f20e61a9653a7913f51e2.dir
-      size: 2044
-      nfiles: 2
+      md5: 99cca19f51930e299c5d8f19742a3cd4.dir
+      size: 37808
+      nfiles: 5
     - path: src/training/evaluate.py
       hash: md5
-      md5: c14585a6b0a55101b8f03b69ccd03efe
-      size: 5291
+      md5: 57d46a3ce83bf6dac042017e1447b043
+      size: 5408
+      isexec: true
     params:
       configs/params.yaml:
         train.relevance_threshold: 4.0
     outs:
     - path: models/eval/concat_s42
       hash: md5
-      md5: 13240ffd6653418b64014d8188436593.dir
-      size: 80444
+      md5: 431c4810771c4af4868f4ac9ac7e0796.dir
+      size: 82252
       nfiles: 2
     - path: reports/metrics/concat_s42.json
       hash: md5
-      md5: b7bd3b0210023453b0254f7f6cf2d12f
-      size: 3655
+      md5: c9c99846bbc64ba549037fde69ef6c8a
+      size: 3523
   evaluate@concat-43:
     cmd: python -m src.training.evaluate --model concat --seed 43
     deps:
@@ -4396,33 +4761,35 @@ stages:
       hash: md5
       md5: b4149f1d88799cbea5853f7135d3a31d
       size: 854650
+      isexec: true
     - path: models/concat/s43
       hash: md5
-      md5: 51d009ca5cacc59d8ef93e550ad67136.dir
-      size: 13208894
+      md5: 195a26bfe3b78f7607e14a8c529ee4c2.dir
+      size: 6109949
       nfiles: 3
     - path: src/evaluation
       hash: md5
-      md5: 3a94ba41213f20e61a9653a7913f51e2.dir
-      size: 2044
-      nfiles: 2
+      md5: 99cca19f51930e299c5d8f19742a3cd4.dir
+      size: 37808
+      nfiles: 5
     - path: src/training/evaluate.py
       hash: md5
-      md5: c14585a6b0a55101b8f03b69ccd03efe
-      size: 5291
+      md5: 57d46a3ce83bf6dac042017e1447b043
+      size: 5408
+      isexec: true
     params:
       configs/params.yaml:
         train.relevance_threshold: 4.0
     outs:
     - path: models/eval/concat_s43
       hash: md5
-      md5: 4d737afb27a8dc270e48190a5d900b92.dir
-      size: 80068
+      md5: 336cee7dfbc307dff5c77026f355fff5.dir
+      size: 83033
       nfiles: 2
     - path: reports/metrics/concat_s43.json
       hash: md5
-      md5: e06ebb81f81b564c8930a6b03e59cda6
-      size: 3660
+      md5: 7e4cb6530bb9830bacd1c51c5622f591
+      size: 3518
   evaluate@concat-44:
     cmd: python -m src.training.evaluate --model concat --seed 44
     deps:
@@ -4435,33 +4802,35 @@ stages:
       hash: md5
       md5: b4149f1d88799cbea5853f7135d3a31d
       size: 854650
+      isexec: true
     - path: models/concat/s44
       hash: md5
-      md5: 1be1821d3afb78a58ff0ce32ec675299.dir
-      size: 13208277
+      md5: 802d9fcdcf4d4042e23be1ee32230d7b.dir
+      size: 6110404
       nfiles: 3
     - path: src/evaluation
       hash: md5
-      md5: 3a94ba41213f20e61a9653a7913f51e2.dir
-      size: 2044
-      nfiles: 2
+      md5: 99cca19f51930e299c5d8f19742a3cd4.dir
+      size: 37808
+      nfiles: 5
     - path: src/training/evaluate.py
       hash: md5
-      md5: c14585a6b0a55101b8f03b69ccd03efe
-      size: 5291
+      md5: 57d46a3ce83bf6dac042017e1447b043
+      size: 5408
+      isexec: true
     params:
       configs/params.yaml:
         train.relevance_threshold: 4.0
     outs:
     - path: models/eval/concat_s44
       hash: md5
-      md5: 8038d5ca618078e3acee096db01a02ea.dir
-      size: 79067
+      md5: eb9ae21786b6a270bbdf1fe345e1bddf.dir
+      size: 81967
       nfiles: 2
     - path: reports/metrics/concat_s44.json
       hash: md5
-      md5: d16916d3787f90afb28a2a3a6ffcfe89
-      size: 3655
+      md5: 776cb90488d31d8c91acd2acb55da109
+      size: 3519
   evaluate@late-42:
     cmd: python -m src.training.evaluate --model late --seed 42
     deps:
@@ -4474,33 +4843,35 @@ stages:
       hash: md5
       md5: b4149f1d88799cbea5853f7135d3a31d
       size: 854650
+      isexec: true
     - path: models/late/s42
       hash: md5
-      md5: b9c5714f30097e35fdea0eb8c4219a99.dir
-      size: 11892700
+      md5: 292a947b7898893a2a01049218c630a0.dir
+      size: 5778882
       nfiles: 3
     - path: src/evaluation
       hash: md5
-      md5: 3a94ba41213f20e61a9653a7913f51e2.dir
-      size: 2044
-      nfiles: 2
+      md5: 99cca19f51930e299c5d8f19742a3cd4.dir
+      size: 37808
+      nfiles: 5
     - path: src/training/evaluate.py
       hash: md5
-      md5: c14585a6b0a55101b8f03b69ccd03efe
-      size: 5291
+      md5: 57d46a3ce83bf6dac042017e1447b043
+      size: 5408
+      isexec: true
     params:
       configs/params.yaml:
         train.relevance_threshold: 4.0
     outs:
     - path: models/eval/late_s42
       hash: md5
-      md5: 1de4743750a8f49ae8927eec5e0768c8.dir
-      size: 79915
+      md5: 7cee578512a3e9536d33a82f312a6cc6.dir
+      size: 82797
       nfiles: 2
     - path: reports/metrics/late_s42.json
       hash: md5
-      md5: 0304c98a82373222a6cd9811904522dc
-      size: 3662
+      md5: d9db74fdaa7742508367000450c51019
+      size: 3527
   evaluate@late-43:
     cmd: python -m src.training.evaluate --model late --seed 43
     deps:
@@ -4513,33 +4884,35 @@ stages:
       hash: md5
       md5: b4149f1d88799cbea5853f7135d3a31d
       size: 854650
+      isexec: true
     - path: models/late/s43
       hash: md5
-      md5: 19573f066d437cf5c4d58af0f06dd082.dir
-      size: 11893109
+      md5: 060edbd8a0cbc5bbdbafdc653232cc09.dir
+      size: 5779802
       nfiles: 3
     - path: src/evaluation
       hash: md5
-      md5: 3a94ba41213f20e61a9653a7913f51e2.dir
-      size: 2044
-      nfiles: 2
+      md5: 99cca19f51930e299c5d8f19742a3cd4.dir
+      size: 37808
+      nfiles: 5
     - path: src/training/evaluate.py
       hash: md5
-      md5: c14585a6b0a55101b8f03b69ccd03efe
-      size: 5291
+      md5: 57d46a3ce83bf6dac042017e1447b043
+      size: 5408
+      isexec: true
     params:
       configs/params.yaml:
         train.relevance_threshold: 4.0
     outs:
     - path: models/eval/late_s43
       hash: md5
-      md5: fa2d2a63ebb6ba32ff64e92efefa02c4.dir
-      size: 79944
+      md5: 29ac6ad3e4da08c6d67b6691d77ab2b7.dir
+      size: 82683
       nfiles: 2
     - path: reports/metrics/late_s43.json
       hash: md5
-      md5: 7bfbc1132a83dcdb3e9deff53ef89410
-      size: 3654
+      md5: 8dce37d92527d7e2bb8f0322bc460a72
+      size: 3519
   evaluate@late-44:
     cmd: python -m src.training.evaluate --model late --seed 44
     deps:
@@ -4552,33 +4925,35 @@ stages:
       hash: md5
       md5: b4149f1d88799cbea5853f7135d3a31d
       size: 854650
+      isexec: true
     - path: models/late/s44
       hash: md5
-      md5: c82b756429764a0a0db4025a430bcf22.dir
-      size: 11892893
+      md5: a81a1525869ace67233cbf75a095bb4b.dir
+      size: 5778673
       nfiles: 3
     - path: src/evaluation
       hash: md5
-      md5: 3a94ba41213f20e61a9653a7913f51e2.dir
-      size: 2044
-      nfiles: 2
+      md5: 99cca19f51930e299c5d8f19742a3cd4.dir
+      size: 37808
+      nfiles: 5
     - path: src/training/evaluate.py
       hash: md5
-      md5: c14585a6b0a55101b8f03b69ccd03efe
-      size: 5291
+      md5: 57d46a3ce83bf6dac042017e1447b043
+      size: 5408
+      isexec: true
     params:
       configs/params.yaml:
         train.relevance_threshold: 4.0
     outs:
     - path: models/eval/late_s44
       hash: md5
-      md5: 87335cadc8111633e62edca119fbd9ed.dir
-      size: 79930
+      md5: cfd12a2422d7d82a99813b383451936d.dir
+      size: 82629
       nfiles: 2
     - path: reports/metrics/late_s44.json
       hash: md5
-      md5: 4a94bdaf0dd47c803cf76caabdeeb22b
-      size: 3653
+      md5: 07331f4ce90eb3981602916922e62b63
+      size: 3525
   evaluate@gmu-42:
     cmd: python -m src.training.evaluate --model gmu --seed 42
     deps:
@@ -4591,33 +4966,35 @@ stages:
       hash: md5
       md5: b4149f1d88799cbea5853f7135d3a31d
       size: 854650
+      isexec: true
     - path: models/gmu/s42
       hash: md5
-      md5: 83a660489e1760d6379f9eb7aadc2539.dir
-      size: 17411755
+      md5: 6b9008e04dc5a33b6b2ba22b06841086.dir
+      size: 7163232
       nfiles: 3
     - path: src/evaluation
       hash: md5
-      md5: 3a94ba41213f20e61a9653a7913f51e2.dir
-      size: 2044
-      nfiles: 2
+      md5: 99cca19f51930e299c5d8f19742a3cd4.dir
+      size: 37808
+      nfiles: 5
     - path: src/training/evaluate.py
       hash: md5
-      md5: c14585a6b0a55101b8f03b69ccd03efe
-      size: 5291
+      md5: 57d46a3ce83bf6dac042017e1447b043
+      size: 5408
+      isexec: true
     params:
       configs/params.yaml:
         train.relevance_threshold: 4.0
     outs:
     - path: models/eval/gmu_s42
       hash: md5
-      md5: 7bbd07cb4ca20c87ea40f4006f51334a.dir
-      size: 79865
+      md5: 8c92c7ede2658396ac75655df6910e09.dir
+      size: 82098
       nfiles: 2
     - path: reports/metrics/gmu_s42.json
       hash: md5
-      md5: 6a215896ec81ee35f67b305202fd5023
-      size: 3642
+      md5: c883ad9b01a2f96d34e887f2d50dada4
+      size: 3519
   evaluate@gmu-43:
     cmd: python -m src.training.evaluate --model gmu --seed 43
     deps:
@@ -4630,33 +5007,35 @@ stages:
       hash: md5
       md5: b4149f1d88799cbea5853f7135d3a31d
       size: 854650
+      isexec: true
     - path: models/gmu/s43
       hash: md5
-      md5: ab2a8d3b87a58c4080c8bef8e7165c24.dir
-      size: 17412164
+      md5: 49061054f383d913125f4a8c15e229c0.dir
+      size: 7163007
       nfiles: 3
     - path: src/evaluation
       hash: md5
-      md5: 3a94ba41213f20e61a9653a7913f51e2.dir
-      size: 2044
-      nfiles: 2
+      md5: 99cca19f51930e299c5d8f19742a3cd4.dir
+      size: 37808
+      nfiles: 5
     - path: src/training/evaluate.py
       hash: md5
-      md5: c14585a6b0a55101b8f03b69ccd03efe
-      size: 5291
+      md5: 57d46a3ce83bf6dac042017e1447b043
+      size: 5408
+      isexec: true
     params:
       configs/params.yaml:
         train.relevance_threshold: 4.0
     outs:
     - path: models/eval/gmu_s43
       hash: md5
-      md5: ba2e0488461ffadface5543e55438577.dir
-      size: 81070
+      md5: 7d37818dd36d331758477b987ecb63e5.dir
+      size: 81734
       nfiles: 2
     - path: reports/metrics/gmu_s43.json
       hash: md5
-      md5: bd6e4e77b9f662758d2b785771e70798
-      size: 3650
+      md5: f1b5978fe25bdf81a0e187c18ed1f0e7
+      size: 3515
   evaluate@gmu-44:
     cmd: python -m src.training.evaluate --model gmu --seed 44
     deps:
@@ -4669,50 +5048,53 @@ stages:
       hash: md5
       md5: b4149f1d88799cbea5853f7135d3a31d
       size: 854650
+      isexec: true
     - path: models/gmu/s44
       hash: md5
-      md5: b85e80574f554983b66acc00e5d89518.dir
-      size: 17412588
+      md5: d9f5e338d6d3bc1d2fa6278a2e10c802.dir
+      size: 7163458
       nfiles: 3
     - path: src/evaluation
       hash: md5
-      md5: 3a94ba41213f20e61a9653a7913f51e2.dir
-      size: 2044
-      nfiles: 2
+      md5: 99cca19f51930e299c5d8f19742a3cd4.dir
+      size: 37808
+      nfiles: 5
     - path: src/training/evaluate.py
       hash: md5
-      md5: c14585a6b0a55101b8f03b69ccd03efe
-      size: 5291
+      md5: 57d46a3ce83bf6dac042017e1447b043
+      size: 5408
+      isexec: true
     params:
       configs/params.yaml:
         train.relevance_threshold: 4.0
     outs:
     - path: models/eval/gmu_s44
       hash: md5
-      md5: dc5cf55d1882fa54d799fa621f1ce6b2.dir
-      size: 80349
+      md5: 55cba904d6669569bd42659452e17977.dir
+      size: 82026
       nfiles: 2
     - path: reports/metrics/gmu_s44.json
       hash: md5
-      md5: 50bfbcba766ef6e0570c8d3e329aec05
-      size: 3658
+      md5: 09d8f0336861aabcd16224741f992b0f
+      size: 3522
   compare:
     cmd: python -m src.training.compare
     deps:
     - path: models/eval
       hash: md5
-      md5: a247506cf1dfc77ed894053884b42111.dir
-      size: 1910403
-      nfiles: 48
+      md5: 16537cc99918380e4f139d1893c82c24.dir
+      size: 3281890
+      nfiles: 80
     - path: reports/metrics
       hash: md5
-      md5: 629bafdaef453bf502115aa315c4c613.dir
-      size: 47726
-      nfiles: 24
+      md5: 1ec24709dfe4675e8008ec12fc8f8399.dir
+      size: 76569
+      nfiles: 40
     - path: src/training/compare.py
       hash: md5
-      md5: 4d5c15b8b6cfe672a6cb18f7e5f011df
-      size: 11692
+      md5: 11a0d3db370ddbb45724f244f5b2ac8a
+      size: 14075
+      isexec: true
     params:
       configs/params.yaml:
         train.models:
@@ -4728,28 +5110,3998 @@ stages:
         - 42
         - 43
         - 44
+        - 45
+        - 46
     outs:
     - path: reports/metrics.json
       hash: md5
-      md5: f217a8a801f822d89d15e79877e63381
-      size: 1389
+      md5: f58e9f1fa3f53d816c6dd9f429586ade
+      size: 1339
     - path: reports/plots/learning_curves.csv
       hash: md5
-      md5: ee780658dc0e203f3f3351a555b1ab7d
-      size: 10003
+      md5: af69d339348188f102cb349c30ec5217
+      size: 19546
     - path: reports/plots/learning_curves.png
       hash: md5
-      md5: 8ae0185e90b75f92eda49db837d942c4
-      size: 93673
+      md5: c6484b271b11558e1ed10a658bf5b604
+      size: 86298
     - path: reports/plots/results_rmse.png
       hash: md5
-      md5: 947dab7b30c469a1338fcae5f308a177
-      size: 34120
+      md5: eebb999a5ed3c25ee3d9f131dcf1ce54
+      size: 40518
     - path: reports/results.json
       hash: md5
-      md5: 777189ecbd74570e619d4bedc97fabf2
-      size: 20536
+      md5: 785228dfe060d1ad86741fd121cec27d
+      size: 22514
     - path: reports/results.md
       hash: md5
-      md5: ee9f0d6b2572253ee6448e1c7fc73402
-      size: 3728
+      md5: 9ffcf78168a6494724bca207cfe348ce
+      size: 4181
+  features_light:
+    cmd: python -m src.features.extract --set features.backend=light --set 
+      paths.features=data/features_light
+    deps:
+    - path: data/processed
+      hash: md5
+      md5: 8a313b0d441fac132569384a4237448e.dir
+      size: 5000689
+      nfiles: 3
+    - path: src/features/extract.py
+      hash: md5
+      md5: b5bda70ff18d4443c0389e4506043acd
+      size: 10209
+      isexec: true
+    outs:
+    - path: data/features_light
+      hash: md5
+      md5: d8e1d5dbfad4f00c0796de8b235604c4.dir
+      size: 29825912
+      nfiles: 2
+  corrupt_features:
+    cmd: python -m src.features.corrupt
+    deps:
+    - path: data/processed
+      hash: md5
+      md5: 8a313b0d441fac132569384a4237448e.dir
+      size: 5000689
+      nfiles: 3
+    - path: data/raw/posters
+      hash: md5
+      md5: 4e1dd323b18ca9fe6326595a646561a3.dir
+      size: 500549070
+      nfiles: 9647
+    - path: src/features/corrupt.py
+      hash: md5
+      md5: 8ed41c9fa3978963a24578e087b59b8f
+      size: 7081
+      isexec: true
+    params:
+      configs/params.yaml:
+        features:
+          backend: pretrained
+          text_dim: 384
+          image_thumb: 16
+          batch_size: 64
+          pretrained:
+            image_model: resnet50
+            text_model: sentence-transformers/all-MiniLM-L6-v2
+          augment:
+            word_dropout: 0.15
+    outs:
+    - path: data/features_corrupted
+      hash: md5
+      md5: f75362cfb089443d4a6083666e972fb8.dir
+      size: 316337633
+      nfiles: 2
+  optimize@text:
+    cmd: python -m src.tuning.optimize --model text
+    deps:
+    - path: data/features
+      hash: md5
+      md5: 65ddfb96b0873e3e6d64852672c114ba.dir
+      size: 123660193
+      nfiles: 2
+    - path: data/processed/ratings.parquet
+      hash: md5
+      md5: b4149f1d88799cbea5853f7135d3a31d
+      size: 854650
+      isexec: true
+    - path: src/data
+      hash: md5
+      md5: 2dd4910bbf8f002643cca33c00b21b5f.dir
+      size: 9488
+      nfiles: 2
+    - path: src/models
+      hash: md5
+      md5: b40c1f5b0d2cb69d5e243984e2f9e64a.dir
+      size: 21149
+      nfiles: 11
+    - path: src/training/train.py
+      hash: md5
+      md5: 3ea575d3e34cefe6ab4a6fc90daf02a4
+      size: 8074
+      isexec: true
+    - path: src/tuning
+      hash: md5
+      md5: c7e7cf012effad8665a42cda7bdd1510.dir
+      size: 7630
+      nfiles: 2
+    params:
+      configs/params.yaml:
+        fusion:
+          d_model: 256
+          meta_hidden: 128
+          dropout: 0.2
+          modality_dropout: 0.3
+          id_dropout: 0.5
+          n_heads: 4
+          lambda_contrastive: 0.1
+          lambda_unimodal: 0.3
+          temperature: 0.07
+        models:
+          bias:
+            modalities: []
+            fusion: none
+            tag: baseline-biais
+          text:
+            modalities:
+            - text
+            fusion: single
+            tag: unimodal-texte
+          image:
+            modalities:
+            - image
+            fusion: single
+            tag: unimodal-image
+          meta:
+            modalities:
+            - meta
+            fusion: single
+            tag: unimodal-meta
+          id:
+            modalities:
+            - id
+            fusion: single
+            tag: collaboratif-id
+          concat:
+            modalities:
+            - text
+            - image
+            - meta
+            - id
+            fusion: concat
+            tag: fusion-simple
+          late:
+            modalities:
+            - text
+            - image
+            - meta
+            - id
+            fusion: late
+            tag: fusion-tardive
+          gmu:
+            modalities:
+            - text
+            - image
+            - meta
+            - id
+            fusion: gmu
+            tag: fusion-retenue
+        tuning:
+          models:
+          - text
+          - image
+          - meta
+          - id
+          - concat
+          - late
+          - gmu
+          n_trials: 12
+          max_epochs: 10
+          startup_trials: 4
+          warmup_epochs: 2
+          seed: 42
+    outs:
+    - path: configs/tuned/text.yaml
+      hash: md5
+      md5: eb5f357dec84385b067367a836f350a3
+      size: 395
+    - path: reports/tuning/text.json
+      hash: md5
+      md5: ed1eb9f48f60a33006f026cbbf9a0652
+      size: 8180
+  optimize@image:
+    cmd: python -m src.tuning.optimize --model image
+    deps:
+    - path: data/features
+      hash: md5
+      md5: 65ddfb96b0873e3e6d64852672c114ba.dir
+      size: 123660193
+      nfiles: 2
+    - path: data/processed/ratings.parquet
+      hash: md5
+      md5: b4149f1d88799cbea5853f7135d3a31d
+      size: 854650
+      isexec: true
+    - path: src/data
+      hash: md5
+      md5: 2dd4910bbf8f002643cca33c00b21b5f.dir
+      size: 9488
+      nfiles: 2
+    - path: src/models
+      hash: md5
+      md5: b40c1f5b0d2cb69d5e243984e2f9e64a.dir
+      size: 21149
+      nfiles: 11
+    - path: src/training/train.py
+      hash: md5
+      md5: 3ea575d3e34cefe6ab4a6fc90daf02a4
+      size: 8074
+      isexec: true
+    - path: src/tuning
+      hash: md5
+      md5: c7e7cf012effad8665a42cda7bdd1510.dir
+      size: 7630
+      nfiles: 2
+    params:
+      configs/params.yaml:
+        fusion:
+          d_model: 256
+          meta_hidden: 128
+          dropout: 0.2
+          modality_dropout: 0.3
+          id_dropout: 0.5
+          n_heads: 4
+          lambda_contrastive: 0.1
+          lambda_unimodal: 0.3
+          temperature: 0.07
+        models:
+          bias:
+            modalities: []
+            fusion: none
+            tag: baseline-biais
+          text:
+            modalities:
+            - text
+            fusion: single
+            tag: unimodal-texte
+          image:
+            modalities:
+            - image
+            fusion: single
+            tag: unimodal-image
+          meta:
+            modalities:
+            - meta
+            fusion: single
+            tag: unimodal-meta
+          id:
+            modalities:
+            - id
+            fusion: single
+            tag: collaboratif-id
+          concat:
+            modalities:
+            - text
+            - image
+            - meta
+            - id
+            fusion: concat
+            tag: fusion-simple
+          late:
+            modalities:
+            - text
+            - image
+            - meta
+            - id
+            fusion: late
+            tag: fusion-tardive
+          gmu:
+            modalities:
+            - text
+            - image
+            - meta
+            - id
+            fusion: gmu
+            tag: fusion-retenue
+        tuning:
+          models:
+          - text
+          - image
+          - meta
+          - id
+          - concat
+          - late
+          - gmu
+          n_trials: 12
+          max_epochs: 10
+          startup_trials: 4
+          warmup_epochs: 2
+          seed: 42
+    outs:
+    - path: configs/tuned/image.yaml
+      hash: md5
+      md5: 858459bd6a8bb8e3f3842b97e6c61185
+      size: 399
+    - path: reports/tuning/image.json
+      hash: md5
+      md5: 95e3a924a51cb6cd9331008662700c04
+      size: 8123
+  optimize@meta:
+    cmd: python -m src.tuning.optimize --model meta
+    deps:
+    - path: data/features
+      hash: md5
+      md5: 65ddfb96b0873e3e6d64852672c114ba.dir
+      size: 123660193
+      nfiles: 2
+    - path: data/processed/ratings.parquet
+      hash: md5
+      md5: b4149f1d88799cbea5853f7135d3a31d
+      size: 854650
+      isexec: true
+    - path: src/data
+      hash: md5
+      md5: 2dd4910bbf8f002643cca33c00b21b5f.dir
+      size: 9488
+      nfiles: 2
+    - path: src/models
+      hash: md5
+      md5: b40c1f5b0d2cb69d5e243984e2f9e64a.dir
+      size: 21149
+      nfiles: 11
+    - path: src/training/train.py
+      hash: md5
+      md5: 3ea575d3e34cefe6ab4a6fc90daf02a4
+      size: 8074
+      isexec: true
+    - path: src/tuning
+      hash: md5
+      md5: c7e7cf012effad8665a42cda7bdd1510.dir
+      size: 7630
+      nfiles: 2
+    params:
+      configs/params.yaml:
+        fusion:
+          d_model: 256
+          meta_hidden: 128
+          dropout: 0.2
+          modality_dropout: 0.3
+          id_dropout: 0.5
+          n_heads: 4
+          lambda_contrastive: 0.1
+          lambda_unimodal: 0.3
+          temperature: 0.07
+        models:
+          bias:
+            modalities: []
+            fusion: none
+            tag: baseline-biais
+          text:
+            modalities:
+            - text
+            fusion: single
+            tag: unimodal-texte
+          image:
+            modalities:
+            - image
+            fusion: single
+            tag: unimodal-image
+          meta:
+            modalities:
+            - meta
+            fusion: single
+            tag: unimodal-meta
+          id:
+            modalities:
+            - id
+            fusion: single
+            tag: collaboratif-id
+          concat:
+            modalities:
+            - text
+            - image
+            - meta
+            - id
+            fusion: concat
+            tag: fusion-simple
+          late:
+            modalities:
+            - text
+            - image
+            - meta
+            - id
+            fusion: late
+            tag: fusion-tardive
+          gmu:
+            modalities:
+            - text
+            - image
+            - meta
+            - id
+            fusion: gmu
+            tag: fusion-retenue
+        tuning:
+          models:
+          - text
+          - image
+          - meta
+          - id
+          - concat
+          - late
+          - gmu
+          n_trials: 12
+          max_epochs: 10
+          startup_trials: 4
+          warmup_epochs: 2
+          seed: 42
+    outs:
+    - path: configs/tuned/meta.yaml
+      hash: md5
+      md5: b1f541b2c431c42eb9b1f336c4196152
+      size: 394
+    - path: reports/tuning/meta.json
+      hash: md5
+      md5: f42b161cd7cd6e333bfac8cb1a6139db
+      size: 7870
+  optimize@id:
+    cmd: python -m src.tuning.optimize --model id
+    deps:
+    - path: data/features
+      hash: md5
+      md5: 65ddfb96b0873e3e6d64852672c114ba.dir
+      size: 123660193
+      nfiles: 2
+    - path: data/processed/ratings.parquet
+      hash: md5
+      md5: b4149f1d88799cbea5853f7135d3a31d
+      size: 854650
+      isexec: true
+    - path: src/data
+      hash: md5
+      md5: 2dd4910bbf8f002643cca33c00b21b5f.dir
+      size: 9488
+      nfiles: 2
+    - path: src/models
+      hash: md5
+      md5: b40c1f5b0d2cb69d5e243984e2f9e64a.dir
+      size: 21149
+      nfiles: 11
+    - path: src/training/train.py
+      hash: md5
+      md5: 3ea575d3e34cefe6ab4a6fc90daf02a4
+      size: 8074
+      isexec: true
+    - path: src/tuning
+      hash: md5
+      md5: c7e7cf012effad8665a42cda7bdd1510.dir
+      size: 7630
+      nfiles: 2
+    params:
+      configs/params.yaml:
+        fusion:
+          d_model: 256
+          meta_hidden: 128
+          dropout: 0.2
+          modality_dropout: 0.3
+          id_dropout: 0.5
+          n_heads: 4
+          lambda_contrastive: 0.1
+          lambda_unimodal: 0.3
+          temperature: 0.07
+        models:
+          bias:
+            modalities: []
+            fusion: none
+            tag: baseline-biais
+          text:
+            modalities:
+            - text
+            fusion: single
+            tag: unimodal-texte
+          image:
+            modalities:
+            - image
+            fusion: single
+            tag: unimodal-image
+          meta:
+            modalities:
+            - meta
+            fusion: single
+            tag: unimodal-meta
+          id:
+            modalities:
+            - id
+            fusion: single
+            tag: collaboratif-id
+          concat:
+            modalities:
+            - text
+            - image
+            - meta
+            - id
+            fusion: concat
+            tag: fusion-simple
+          late:
+            modalities:
+            - text
+            - image
+            - meta
+            - id
+            fusion: late
+            tag: fusion-tardive
+          gmu:
+            modalities:
+            - text
+            - image
+            - meta
+            - id
+            fusion: gmu
+            tag: fusion-retenue
+        tuning:
+          models:
+          - text
+          - image
+          - meta
+          - id
+          - concat
+          - late
+          - gmu
+          n_trials: 12
+          max_epochs: 10
+          startup_trials: 4
+          warmup_epochs: 2
+          seed: 42
+    outs:
+    - path: configs/tuned/id.yaml
+      hash: md5
+      md5: f52b7bacae2857e599cdc33706d71774
+      size: 348
+    - path: reports/tuning/id.json
+      hash: md5
+      md5: bc72866ad2ee9c44b1751102bd1f603d
+      size: 6721
+  optimize@concat:
+    cmd: python -m src.tuning.optimize --model concat
+    deps:
+    - path: data/features
+      hash: md5
+      md5: 65ddfb96b0873e3e6d64852672c114ba.dir
+      size: 123660193
+      nfiles: 2
+    - path: data/processed/ratings.parquet
+      hash: md5
+      md5: b4149f1d88799cbea5853f7135d3a31d
+      size: 854650
+      isexec: true
+    - path: src/data
+      hash: md5
+      md5: 2dd4910bbf8f002643cca33c00b21b5f.dir
+      size: 9488
+      nfiles: 2
+    - path: src/models
+      hash: md5
+      md5: b40c1f5b0d2cb69d5e243984e2f9e64a.dir
+      size: 21149
+      nfiles: 11
+    - path: src/training/train.py
+      hash: md5
+      md5: 3ea575d3e34cefe6ab4a6fc90daf02a4
+      size: 8074
+      isexec: true
+    - path: src/tuning
+      hash: md5
+      md5: c7e7cf012effad8665a42cda7bdd1510.dir
+      size: 7630
+      nfiles: 2
+    params:
+      configs/params.yaml:
+        fusion:
+          d_model: 256
+          meta_hidden: 128
+          dropout: 0.2
+          modality_dropout: 0.3
+          id_dropout: 0.5
+          n_heads: 4
+          lambda_contrastive: 0.1
+          lambda_unimodal: 0.3
+          temperature: 0.07
+        models:
+          bias:
+            modalities: []
+            fusion: none
+            tag: baseline-biais
+          text:
+            modalities:
+            - text
+            fusion: single
+            tag: unimodal-texte
+          image:
+            modalities:
+            - image
+            fusion: single
+            tag: unimodal-image
+          meta:
+            modalities:
+            - meta
+            fusion: single
+            tag: unimodal-meta
+          id:
+            modalities:
+            - id
+            fusion: single
+            tag: collaboratif-id
+          concat:
+            modalities:
+            - text
+            - image
+            - meta
+            - id
+            fusion: concat
+            tag: fusion-simple
+          late:
+            modalities:
+            - text
+            - image
+            - meta
+            - id
+            fusion: late
+            tag: fusion-tardive
+          gmu:
+            modalities:
+            - text
+            - image
+            - meta
+            - id
+            fusion: gmu
+            tag: fusion-retenue
+        tuning:
+          models:
+          - text
+          - image
+          - meta
+          - id
+          - concat
+          - late
+          - gmu
+          n_trials: 12
+          max_epochs: 10
+          startup_trials: 4
+          warmup_epochs: 2
+          seed: 42
+    outs:
+    - path: configs/tuned/concat.yaml
+      hash: md5
+      md5: 3dec636a2217f4b97a0f60f555fb1904
+      size: 581
+    - path: reports/tuning/concat.json
+      hash: md5
+      md5: d9f97419a7cdbbbead05fcb1fe7e33f3
+      size: 10343
+  optimize@late:
+    cmd: python -m src.tuning.optimize --model late
+    deps:
+    - path: data/features
+      hash: md5
+      md5: 65ddfb96b0873e3e6d64852672c114ba.dir
+      size: 123660193
+      nfiles: 2
+    - path: data/processed/ratings.parquet
+      hash: md5
+      md5: b4149f1d88799cbea5853f7135d3a31d
+      size: 854650
+      isexec: true
+    - path: src/data
+      hash: md5
+      md5: 2dd4910bbf8f002643cca33c00b21b5f.dir
+      size: 9488
+      nfiles: 2
+    - path: src/models
+      hash: md5
+      md5: b40c1f5b0d2cb69d5e243984e2f9e64a.dir
+      size: 21149
+      nfiles: 11
+    - path: src/training/train.py
+      hash: md5
+      md5: 3ea575d3e34cefe6ab4a6fc90daf02a4
+      size: 8074
+      isexec: true
+    - path: src/tuning
+      hash: md5
+      md5: c7e7cf012effad8665a42cda7bdd1510.dir
+      size: 7630
+      nfiles: 2
+    params:
+      configs/params.yaml:
+        fusion:
+          d_model: 256
+          meta_hidden: 128
+          dropout: 0.2
+          modality_dropout: 0.3
+          id_dropout: 0.5
+          n_heads: 4
+          lambda_contrastive: 0.1
+          lambda_unimodal: 0.3
+          temperature: 0.07
+        models:
+          bias:
+            modalities: []
+            fusion: none
+            tag: baseline-biais
+          text:
+            modalities:
+            - text
+            fusion: single
+            tag: unimodal-texte
+          image:
+            modalities:
+            - image
+            fusion: single
+            tag: unimodal-image
+          meta:
+            modalities:
+            - meta
+            fusion: single
+            tag: unimodal-meta
+          id:
+            modalities:
+            - id
+            fusion: single
+            tag: collaboratif-id
+          concat:
+            modalities:
+            - text
+            - image
+            - meta
+            - id
+            fusion: concat
+            tag: fusion-simple
+          late:
+            modalities:
+            - text
+            - image
+            - meta
+            - id
+            fusion: late
+            tag: fusion-tardive
+          gmu:
+            modalities:
+            - text
+            - image
+            - meta
+            - id
+            fusion: gmu
+            tag: fusion-retenue
+        tuning:
+          models:
+          - text
+          - image
+          - meta
+          - id
+          - concat
+          - late
+          - gmu
+          n_trials: 12
+          max_epochs: 10
+          startup_trials: 4
+          warmup_epochs: 2
+          seed: 42
+    outs:
+    - path: configs/tuned/late.yaml
+      hash: md5
+      md5: 0d3b5586d8b0b7c098e596b67d3500f5
+      size: 577
+    - path: reports/tuning/late.json
+      hash: md5
+      md5: b73b8c6f77142a5e2325dcc0c572d571
+      size: 10695
+  optimize@gmu:
+    cmd: python -m src.tuning.optimize --model gmu
+    deps:
+    - path: data/features
+      hash: md5
+      md5: 65ddfb96b0873e3e6d64852672c114ba.dir
+      size: 123660193
+      nfiles: 2
+    - path: data/processed/ratings.parquet
+      hash: md5
+      md5: b4149f1d88799cbea5853f7135d3a31d
+      size: 854650
+      isexec: true
+    - path: src/data
+      hash: md5
+      md5: 2dd4910bbf8f002643cca33c00b21b5f.dir
+      size: 9488
+      nfiles: 2
+    - path: src/models
+      hash: md5
+      md5: b40c1f5b0d2cb69d5e243984e2f9e64a.dir
+      size: 21149
+      nfiles: 11
+    - path: src/training/train.py
+      hash: md5
+      md5: 3ea575d3e34cefe6ab4a6fc90daf02a4
+      size: 8074
+      isexec: true
+    - path: src/tuning
+      hash: md5
+      md5: c7e7cf012effad8665a42cda7bdd1510.dir
+      size: 7630
+      nfiles: 2
+    params:
+      configs/params.yaml:
+        fusion:
+          d_model: 256
+          meta_hidden: 128
+          dropout: 0.2
+          modality_dropout: 0.3
+          id_dropout: 0.5
+          n_heads: 4
+          lambda_contrastive: 0.1
+          lambda_unimodal: 0.3
+          temperature: 0.07
+        models:
+          bias:
+            modalities: []
+            fusion: none
+            tag: baseline-biais
+          text:
+            modalities:
+            - text
+            fusion: single
+            tag: unimodal-texte
+          image:
+            modalities:
+            - image
+            fusion: single
+            tag: unimodal-image
+          meta:
+            modalities:
+            - meta
+            fusion: single
+            tag: unimodal-meta
+          id:
+            modalities:
+            - id
+            fusion: single
+            tag: collaboratif-id
+          concat:
+            modalities:
+            - text
+            - image
+            - meta
+            - id
+            fusion: concat
+            tag: fusion-simple
+          late:
+            modalities:
+            - text
+            - image
+            - meta
+            - id
+            fusion: late
+            tag: fusion-tardive
+          gmu:
+            modalities:
+            - text
+            - image
+            - meta
+            - id
+            fusion: gmu
+            tag: fusion-retenue
+        tuning:
+          models:
+          - text
+          - image
+          - meta
+          - id
+          - concat
+          - late
+          - gmu
+          n_trials: 12
+          max_epochs: 10
+          startup_trials: 4
+          warmup_epochs: 2
+          seed: 42
+    outs:
+    - path: configs/tuned/gmu.yaml
+      hash: md5
+      md5: cc508a52f1fba19315299d09334f6c8d
+      size: 575
+    - path: reports/tuning/gmu.json
+      hash: md5
+      md5: c44aa721200681fcb20210b457f8e80d
+      size: 10462
+  train@bias-45:
+    cmd: python -m src.training.train --model bias --seed 45
+    deps:
+    - path: configs/tuned
+      hash: md5
+      md5: 2b263f10b6d41777489dc4f708412bbe.dir
+      size: 3269
+      nfiles: 7
+    - path: data/features
+      hash: md5
+      md5: 65ddfb96b0873e3e6d64852672c114ba.dir
+      size: 123660193
+      nfiles: 2
+    - path: data/processed/ratings.parquet
+      hash: md5
+      md5: b4149f1d88799cbea5853f7135d3a31d
+      size: 854650
+      isexec: true
+    - path: src/data
+      hash: md5
+      md5: 2dd4910bbf8f002643cca33c00b21b5f.dir
+      size: 9488
+      nfiles: 2
+    - path: src/evaluation
+      hash: md5
+      md5: 99cca19f51930e299c5d8f19742a3cd4.dir
+      size: 37808
+      nfiles: 5
+    - path: src/models
+      hash: md5
+      md5: b40c1f5b0d2cb69d5e243984e2f9e64a.dir
+      size: 21149
+      nfiles: 11
+    - path: src/training/common.py
+      hash: md5
+      md5: 21a093514d69d56a329ac896a157f278
+      size: 4919
+      isexec: true
+    - path: src/training/train.py
+      hash: md5
+      md5: 3ea575d3e34cefe6ab4a6fc90daf02a4
+      size: 8074
+      isexec: true
+    params:
+      configs/params.yaml:
+        fusion:
+          d_model: 256
+          meta_hidden: 128
+          dropout: 0.2
+          modality_dropout: 0.3
+          id_dropout: 0.5
+          n_heads: 4
+          lambda_contrastive: 0.1
+          lambda_unimodal: 0.3
+          temperature: 0.07
+        models:
+          bias:
+            modalities: []
+            fusion: none
+            tag: baseline-biais
+          text:
+            modalities:
+            - text
+            fusion: single
+            tag: unimodal-texte
+          image:
+            modalities:
+            - image
+            fusion: single
+            tag: unimodal-image
+          meta:
+            modalities:
+            - meta
+            fusion: single
+            tag: unimodal-meta
+          id:
+            modalities:
+            - id
+            fusion: single
+            tag: collaboratif-id
+          concat:
+            modalities:
+            - text
+            - image
+            - meta
+            - id
+            fusion: concat
+            tag: fusion-simple
+          late:
+            modalities:
+            - text
+            - image
+            - meta
+            - id
+            fusion: late
+            tag: fusion-tardive
+          gmu:
+            modalities:
+            - text
+            - image
+            - meta
+            - id
+            fusion: gmu
+            tag: fusion-retenue
+        train:
+          models:
+          - bias
+          - text
+          - image
+          - meta
+          - id
+          - concat
+          - late
+          - gmu
+          seeds:
+          - 42
+          - 43
+          - 44
+          - 45
+          - 46
+          epochs: 25
+          batch_size: 1024
+          lr: 0.001
+          lr_encoders: 0.0005
+          weight_decay: 0.0001
+          patience: 3
+          grad_clip: 1.0
+          amp: true
+          history_len: 30
+          augment_prob: 0.5
+          meta_noise: 0.05
+          max_rows:
+          num_threads: 4
+          relevance_threshold: 4.0
+          author: Fedi Berrima & Nadia Akhsay
+          use_tuned: true
+          tuned_dir: configs/tuned
+    outs:
+    - path: models/bias/s45
+      hash: md5
+      md5: 3af6e9753ab35b4735630f1abe86974b.dir
+      size: 578588
+      nfiles: 3
+  train@bias-46:
+    cmd: python -m src.training.train --model bias --seed 46
+    deps:
+    - path: configs/tuned
+      hash: md5
+      md5: 2b263f10b6d41777489dc4f708412bbe.dir
+      size: 3269
+      nfiles: 7
+    - path: data/features
+      hash: md5
+      md5: 65ddfb96b0873e3e6d64852672c114ba.dir
+      size: 123660193
+      nfiles: 2
+    - path: data/processed/ratings.parquet
+      hash: md5
+      md5: b4149f1d88799cbea5853f7135d3a31d
+      size: 854650
+      isexec: true
+    - path: src/data
+      hash: md5
+      md5: 2dd4910bbf8f002643cca33c00b21b5f.dir
+      size: 9488
+      nfiles: 2
+    - path: src/evaluation
+      hash: md5
+      md5: 99cca19f51930e299c5d8f19742a3cd4.dir
+      size: 37808
+      nfiles: 5
+    - path: src/models
+      hash: md5
+      md5: b40c1f5b0d2cb69d5e243984e2f9e64a.dir
+      size: 21149
+      nfiles: 11
+    - path: src/training/common.py
+      hash: md5
+      md5: 21a093514d69d56a329ac896a157f278
+      size: 4919
+      isexec: true
+    - path: src/training/train.py
+      hash: md5
+      md5: 3ea575d3e34cefe6ab4a6fc90daf02a4
+      size: 8074
+      isexec: true
+    params:
+      configs/params.yaml:
+        fusion:
+          d_model: 256
+          meta_hidden: 128
+          dropout: 0.2
+          modality_dropout: 0.3
+          id_dropout: 0.5
+          n_heads: 4
+          lambda_contrastive: 0.1
+          lambda_unimodal: 0.3
+          temperature: 0.07
+        models:
+          bias:
+            modalities: []
+            fusion: none
+            tag: baseline-biais
+          text:
+            modalities:
+            - text
+            fusion: single
+            tag: unimodal-texte
+          image:
+            modalities:
+            - image
+            fusion: single
+            tag: unimodal-image
+          meta:
+            modalities:
+            - meta
+            fusion: single
+            tag: unimodal-meta
+          id:
+            modalities:
+            - id
+            fusion: single
+            tag: collaboratif-id
+          concat:
+            modalities:
+            - text
+            - image
+            - meta
+            - id
+            fusion: concat
+            tag: fusion-simple
+          late:
+            modalities:
+            - text
+            - image
+            - meta
+            - id
+            fusion: late
+            tag: fusion-tardive
+          gmu:
+            modalities:
+            - text
+            - image
+            - meta
+            - id
+            fusion: gmu
+            tag: fusion-retenue
+        train:
+          models:
+          - bias
+          - text
+          - image
+          - meta
+          - id
+          - concat
+          - late
+          - gmu
+          seeds:
+          - 42
+          - 43
+          - 44
+          - 45
+          - 46
+          epochs: 25
+          batch_size: 1024
+          lr: 0.001
+          lr_encoders: 0.0005
+          weight_decay: 0.0001
+          patience: 3
+          grad_clip: 1.0
+          amp: true
+          history_len: 30
+          augment_prob: 0.5
+          meta_noise: 0.05
+          max_rows:
+          num_threads: 4
+          relevance_threshold: 4.0
+          author: Fedi Berrima & Nadia Akhsay
+          use_tuned: true
+          tuned_dir: configs/tuned
+    outs:
+    - path: models/bias/s46
+      hash: md5
+      md5: ac5428410db7b26488ef2eef2a0c5011.dir
+      size: 577348
+      nfiles: 3
+  train@text-45:
+    cmd: python -m src.training.train --model text --seed 45
+    deps:
+    - path: configs/tuned
+      hash: md5
+      md5: 2b263f10b6d41777489dc4f708412bbe.dir
+      size: 3269
+      nfiles: 7
+    - path: data/features
+      hash: md5
+      md5: 65ddfb96b0873e3e6d64852672c114ba.dir
+      size: 123660193
+      nfiles: 2
+    - path: data/processed/ratings.parquet
+      hash: md5
+      md5: b4149f1d88799cbea5853f7135d3a31d
+      size: 854650
+      isexec: true
+    - path: src/data
+      hash: md5
+      md5: 2dd4910bbf8f002643cca33c00b21b5f.dir
+      size: 9488
+      nfiles: 2
+    - path: src/evaluation
+      hash: md5
+      md5: 99cca19f51930e299c5d8f19742a3cd4.dir
+      size: 37808
+      nfiles: 5
+    - path: src/models
+      hash: md5
+      md5: b40c1f5b0d2cb69d5e243984e2f9e64a.dir
+      size: 21149
+      nfiles: 11
+    - path: src/training/common.py
+      hash: md5
+      md5: 21a093514d69d56a329ac896a157f278
+      size: 4919
+      isexec: true
+    - path: src/training/train.py
+      hash: md5
+      md5: 3ea575d3e34cefe6ab4a6fc90daf02a4
+      size: 8074
+      isexec: true
+    params:
+      configs/params.yaml:
+        fusion:
+          d_model: 256
+          meta_hidden: 128
+          dropout: 0.2
+          modality_dropout: 0.3
+          id_dropout: 0.5
+          n_heads: 4
+          lambda_contrastive: 0.1
+          lambda_unimodal: 0.3
+          temperature: 0.07
+        models:
+          bias:
+            modalities: []
+            fusion: none
+            tag: baseline-biais
+          text:
+            modalities:
+            - text
+            fusion: single
+            tag: unimodal-texte
+          image:
+            modalities:
+            - image
+            fusion: single
+            tag: unimodal-image
+          meta:
+            modalities:
+            - meta
+            fusion: single
+            tag: unimodal-meta
+          id:
+            modalities:
+            - id
+            fusion: single
+            tag: collaboratif-id
+          concat:
+            modalities:
+            - text
+            - image
+            - meta
+            - id
+            fusion: concat
+            tag: fusion-simple
+          late:
+            modalities:
+            - text
+            - image
+            - meta
+            - id
+            fusion: late
+            tag: fusion-tardive
+          gmu:
+            modalities:
+            - text
+            - image
+            - meta
+            - id
+            fusion: gmu
+            tag: fusion-retenue
+        train:
+          models:
+          - bias
+          - text
+          - image
+          - meta
+          - id
+          - concat
+          - late
+          - gmu
+          seeds:
+          - 42
+          - 43
+          - 44
+          - 45
+          - 46
+          epochs: 25
+          batch_size: 1024
+          lr: 0.001
+          lr_encoders: 0.0005
+          weight_decay: 0.0001
+          patience: 3
+          grad_clip: 1.0
+          amp: true
+          history_len: 30
+          augment_prob: 0.5
+          meta_noise: 0.05
+          max_rows:
+          num_threads: 4
+          relevance_threshold: 4.0
+          author: Fedi Berrima & Nadia Akhsay
+          use_tuned: true
+          tuned_dir: configs/tuned
+    outs:
+    - path: models/text/s45
+      hash: md5
+      md5: 759364db8550ae982974064730df5290.dir
+      size: 1737674
+      nfiles: 3
+  train@text-46:
+    cmd: python -m src.training.train --model text --seed 46
+    deps:
+    - path: configs/tuned
+      hash: md5
+      md5: 2b263f10b6d41777489dc4f708412bbe.dir
+      size: 3269
+      nfiles: 7
+    - path: data/features
+      hash: md5
+      md5: 65ddfb96b0873e3e6d64852672c114ba.dir
+      size: 123660193
+      nfiles: 2
+    - path: data/processed/ratings.parquet
+      hash: md5
+      md5: b4149f1d88799cbea5853f7135d3a31d
+      size: 854650
+      isexec: true
+    - path: src/data
+      hash: md5
+      md5: 2dd4910bbf8f002643cca33c00b21b5f.dir
+      size: 9488
+      nfiles: 2
+    - path: src/evaluation
+      hash: md5
+      md5: 99cca19f51930e299c5d8f19742a3cd4.dir
+      size: 37808
+      nfiles: 5
+    - path: src/models
+      hash: md5
+      md5: b40c1f5b0d2cb69d5e243984e2f9e64a.dir
+      size: 21149
+      nfiles: 11
+    - path: src/training/common.py
+      hash: md5
+      md5: 21a093514d69d56a329ac896a157f278
+      size: 4919
+      isexec: true
+    - path: src/training/train.py
+      hash: md5
+      md5: 3ea575d3e34cefe6ab4a6fc90daf02a4
+      size: 8074
+      isexec: true
+    params:
+      configs/params.yaml:
+        fusion:
+          d_model: 256
+          meta_hidden: 128
+          dropout: 0.2
+          modality_dropout: 0.3
+          id_dropout: 0.5
+          n_heads: 4
+          lambda_contrastive: 0.1
+          lambda_unimodal: 0.3
+          temperature: 0.07
+        models:
+          bias:
+            modalities: []
+            fusion: none
+            tag: baseline-biais
+          text:
+            modalities:
+            - text
+            fusion: single
+            tag: unimodal-texte
+          image:
+            modalities:
+            - image
+            fusion: single
+            tag: unimodal-image
+          meta:
+            modalities:
+            - meta
+            fusion: single
+            tag: unimodal-meta
+          id:
+            modalities:
+            - id
+            fusion: single
+            tag: collaboratif-id
+          concat:
+            modalities:
+            - text
+            - image
+            - meta
+            - id
+            fusion: concat
+            tag: fusion-simple
+          late:
+            modalities:
+            - text
+            - image
+            - meta
+            - id
+            fusion: late
+            tag: fusion-tardive
+          gmu:
+            modalities:
+            - text
+            - image
+            - meta
+            - id
+            fusion: gmu
+            tag: fusion-retenue
+        train:
+          models:
+          - bias
+          - text
+          - image
+          - meta
+          - id
+          - concat
+          - late
+          - gmu
+          seeds:
+          - 42
+          - 43
+          - 44
+          - 45
+          - 46
+          epochs: 25
+          batch_size: 1024
+          lr: 0.001
+          lr_encoders: 0.0005
+          weight_decay: 0.0001
+          patience: 3
+          grad_clip: 1.0
+          amp: true
+          history_len: 30
+          augment_prob: 0.5
+          meta_noise: 0.05
+          max_rows:
+          num_threads: 4
+          relevance_threshold: 4.0
+          author: Fedi Berrima & Nadia Akhsay
+          use_tuned: true
+          tuned_dir: configs/tuned
+    outs:
+    - path: models/text/s46
+      hash: md5
+      md5: 101fd9961bf21e35ff899d5a756d52c9.dir
+      size: 1738642
+      nfiles: 3
+  train@image-45:
+    cmd: python -m src.training.train --model image --seed 45
+    deps:
+    - path: configs/tuned
+      hash: md5
+      md5: 2b263f10b6d41777489dc4f708412bbe.dir
+      size: 3269
+      nfiles: 7
+    - path: data/features
+      hash: md5
+      md5: 65ddfb96b0873e3e6d64852672c114ba.dir
+      size: 123660193
+      nfiles: 2
+    - path: data/processed/ratings.parquet
+      hash: md5
+      md5: b4149f1d88799cbea5853f7135d3a31d
+      size: 854650
+      isexec: true
+    - path: src/data
+      hash: md5
+      md5: 2dd4910bbf8f002643cca33c00b21b5f.dir
+      size: 9488
+      nfiles: 2
+    - path: src/evaluation
+      hash: md5
+      md5: 99cca19f51930e299c5d8f19742a3cd4.dir
+      size: 37808
+      nfiles: 5
+    - path: src/models
+      hash: md5
+      md5: b40c1f5b0d2cb69d5e243984e2f9e64a.dir
+      size: 21149
+      nfiles: 11
+    - path: src/training/common.py
+      hash: md5
+      md5: 21a093514d69d56a329ac896a157f278
+      size: 4919
+      isexec: true
+    - path: src/training/train.py
+      hash: md5
+      md5: 3ea575d3e34cefe6ab4a6fc90daf02a4
+      size: 8074
+      isexec: true
+    params:
+      configs/params.yaml:
+        fusion:
+          d_model: 256
+          meta_hidden: 128
+          dropout: 0.2
+          modality_dropout: 0.3
+          id_dropout: 0.5
+          n_heads: 4
+          lambda_contrastive: 0.1
+          lambda_unimodal: 0.3
+          temperature: 0.07
+        models:
+          bias:
+            modalities: []
+            fusion: none
+            tag: baseline-biais
+          text:
+            modalities:
+            - text
+            fusion: single
+            tag: unimodal-texte
+          image:
+            modalities:
+            - image
+            fusion: single
+            tag: unimodal-image
+          meta:
+            modalities:
+            - meta
+            fusion: single
+            tag: unimodal-meta
+          id:
+            modalities:
+            - id
+            fusion: single
+            tag: collaboratif-id
+          concat:
+            modalities:
+            - text
+            - image
+            - meta
+            - id
+            fusion: concat
+            tag: fusion-simple
+          late:
+            modalities:
+            - text
+            - image
+            - meta
+            - id
+            fusion: late
+            tag: fusion-tardive
+          gmu:
+            modalities:
+            - text
+            - image
+            - meta
+            - id
+            fusion: gmu
+            tag: fusion-retenue
+        train:
+          models:
+          - bias
+          - text
+          - image
+          - meta
+          - id
+          - concat
+          - late
+          - gmu
+          seeds:
+          - 42
+          - 43
+          - 44
+          - 45
+          - 46
+          epochs: 25
+          batch_size: 1024
+          lr: 0.001
+          lr_encoders: 0.0005
+          weight_decay: 0.0001
+          patience: 3
+          grad_clip: 1.0
+          amp: true
+          history_len: 30
+          augment_prob: 0.5
+          meta_noise: 0.05
+          max_rows:
+          num_threads: 4
+          relevance_threshold: 4.0
+          author: Fedi Berrima & Nadia Akhsay
+          use_tuned: true
+          tuned_dir: configs/tuned
+    outs:
+    - path: models/image/s45
+      hash: md5
+      md5: f179ea714f24c6241e7217cd25f28b35.dir
+      size: 736701
+      nfiles: 3
+  train@image-46:
+    cmd: python -m src.training.train --model image --seed 46
+    deps:
+    - path: configs/tuned
+      hash: md5
+      md5: 2b263f10b6d41777489dc4f708412bbe.dir
+      size: 3269
+      nfiles: 7
+    - path: data/features
+      hash: md5
+      md5: 65ddfb96b0873e3e6d64852672c114ba.dir
+      size: 123660193
+      nfiles: 2
+    - path: data/processed/ratings.parquet
+      hash: md5
+      md5: b4149f1d88799cbea5853f7135d3a31d
+      size: 854650
+      isexec: true
+    - path: src/data
+      hash: md5
+      md5: 2dd4910bbf8f002643cca33c00b21b5f.dir
+      size: 9488
+      nfiles: 2
+    - path: src/evaluation
+      hash: md5
+      md5: 99cca19f51930e299c5d8f19742a3cd4.dir
+      size: 37808
+      nfiles: 5
+    - path: src/models
+      hash: md5
+      md5: b40c1f5b0d2cb69d5e243984e2f9e64a.dir
+      size: 21149
+      nfiles: 11
+    - path: src/training/common.py
+      hash: md5
+      md5: 21a093514d69d56a329ac896a157f278
+      size: 4919
+      isexec: true
+    - path: src/training/train.py
+      hash: md5
+      md5: 3ea575d3e34cefe6ab4a6fc90daf02a4
+      size: 8074
+      isexec: true
+    params:
+      configs/params.yaml:
+        fusion:
+          d_model: 256
+          meta_hidden: 128
+          dropout: 0.2
+          modality_dropout: 0.3
+          id_dropout: 0.5
+          n_heads: 4
+          lambda_contrastive: 0.1
+          lambda_unimodal: 0.3
+          temperature: 0.07
+        models:
+          bias:
+            modalities: []
+            fusion: none
+            tag: baseline-biais
+          text:
+            modalities:
+            - text
+            fusion: single
+            tag: unimodal-texte
+          image:
+            modalities:
+            - image
+            fusion: single
+            tag: unimodal-image
+          meta:
+            modalities:
+            - meta
+            fusion: single
+            tag: unimodal-meta
+          id:
+            modalities:
+            - id
+            fusion: single
+            tag: collaboratif-id
+          concat:
+            modalities:
+            - text
+            - image
+            - meta
+            - id
+            fusion: concat
+            tag: fusion-simple
+          late:
+            modalities:
+            - text
+            - image
+            - meta
+            - id
+            fusion: late
+            tag: fusion-tardive
+          gmu:
+            modalities:
+            - text
+            - image
+            - meta
+            - id
+            fusion: gmu
+            tag: fusion-retenue
+        train:
+          models:
+          - bias
+          - text
+          - image
+          - meta
+          - id
+          - concat
+          - late
+          - gmu
+          seeds:
+          - 42
+          - 43
+          - 44
+          - 45
+          - 46
+          epochs: 25
+          batch_size: 1024
+          lr: 0.001
+          lr_encoders: 0.0005
+          weight_decay: 0.0001
+          patience: 3
+          grad_clip: 1.0
+          amp: true
+          history_len: 30
+          augment_prob: 0.5
+          meta_noise: 0.05
+          max_rows:
+          num_threads: 4
+          relevance_threshold: 4.0
+          author: Fedi Berrima & Nadia Akhsay
+          use_tuned: true
+          tuned_dir: configs/tuned
+    outs:
+    - path: models/image/s46
+      hash: md5
+      md5: cbe04840f4ccfd4569c78e3afa70b160.dir
+      size: 737271
+      nfiles: 3
+  train@meta-45:
+    cmd: python -m src.training.train --model meta --seed 45
+    deps:
+    - path: configs/tuned
+      hash: md5
+      md5: 2b263f10b6d41777489dc4f708412bbe.dir
+      size: 3269
+      nfiles: 7
+    - path: data/features
+      hash: md5
+      md5: 65ddfb96b0873e3e6d64852672c114ba.dir
+      size: 123660193
+      nfiles: 2
+    - path: data/processed/ratings.parquet
+      hash: md5
+      md5: b4149f1d88799cbea5853f7135d3a31d
+      size: 854650
+      isexec: true
+    - path: src/data
+      hash: md5
+      md5: 2dd4910bbf8f002643cca33c00b21b5f.dir
+      size: 9488
+      nfiles: 2
+    - path: src/evaluation
+      hash: md5
+      md5: 99cca19f51930e299c5d8f19742a3cd4.dir
+      size: 37808
+      nfiles: 5
+    - path: src/models
+      hash: md5
+      md5: b40c1f5b0d2cb69d5e243984e2f9e64a.dir
+      size: 21149
+      nfiles: 11
+    - path: src/training/common.py
+      hash: md5
+      md5: 21a093514d69d56a329ac896a157f278
+      size: 4919
+      isexec: true
+    - path: src/training/train.py
+      hash: md5
+      md5: 3ea575d3e34cefe6ab4a6fc90daf02a4
+      size: 8074
+      isexec: true
+    params:
+      configs/params.yaml:
+        fusion:
+          d_model: 256
+          meta_hidden: 128
+          dropout: 0.2
+          modality_dropout: 0.3
+          id_dropout: 0.5
+          n_heads: 4
+          lambda_contrastive: 0.1
+          lambda_unimodal: 0.3
+          temperature: 0.07
+        models:
+          bias:
+            modalities: []
+            fusion: none
+            tag: baseline-biais
+          text:
+            modalities:
+            - text
+            fusion: single
+            tag: unimodal-texte
+          image:
+            modalities:
+            - image
+            fusion: single
+            tag: unimodal-image
+          meta:
+            modalities:
+            - meta
+            fusion: single
+            tag: unimodal-meta
+          id:
+            modalities:
+            - id
+            fusion: single
+            tag: collaboratif-id
+          concat:
+            modalities:
+            - text
+            - image
+            - meta
+            - id
+            fusion: concat
+            tag: fusion-simple
+          late:
+            modalities:
+            - text
+            - image
+            - meta
+            - id
+            fusion: late
+            tag: fusion-tardive
+          gmu:
+            modalities:
+            - text
+            - image
+            - meta
+            - id
+            fusion: gmu
+            tag: fusion-retenue
+        train:
+          models:
+          - bias
+          - text
+          - image
+          - meta
+          - id
+          - concat
+          - late
+          - gmu
+          seeds:
+          - 42
+          - 43
+          - 44
+          - 45
+          - 46
+          epochs: 25
+          batch_size: 1024
+          lr: 0.001
+          lr_encoders: 0.0005
+          weight_decay: 0.0001
+          patience: 3
+          grad_clip: 1.0
+          amp: true
+          history_len: 30
+          augment_prob: 0.5
+          meta_noise: 0.05
+          max_rows:
+          num_threads: 4
+          relevance_threshold: 4.0
+          author: Fedi Berrima & Nadia Akhsay
+          use_tuned: true
+          tuned_dir: configs/tuned
+    outs:
+    - path: models/meta/s45
+      hash: md5
+      md5: c52b0f21f4d2dd5aa63793ce4b003ce5.dir
+      size: 251570
+      nfiles: 3
+  train@meta-46:
+    cmd: python -m src.training.train --model meta --seed 46
+    deps:
+    - path: configs/tuned
+      hash: md5
+      md5: 2b263f10b6d41777489dc4f708412bbe.dir
+      size: 3269
+      nfiles: 7
+    - path: data/features
+      hash: md5
+      md5: 65ddfb96b0873e3e6d64852672c114ba.dir
+      size: 123660193
+      nfiles: 2
+    - path: data/processed/ratings.parquet
+      hash: md5
+      md5: b4149f1d88799cbea5853f7135d3a31d
+      size: 854650
+      isexec: true
+    - path: src/data
+      hash: md5
+      md5: 2dd4910bbf8f002643cca33c00b21b5f.dir
+      size: 9488
+      nfiles: 2
+    - path: src/evaluation
+      hash: md5
+      md5: 99cca19f51930e299c5d8f19742a3cd4.dir
+      size: 37808
+      nfiles: 5
+    - path: src/models
+      hash: md5
+      md5: b40c1f5b0d2cb69d5e243984e2f9e64a.dir
+      size: 21149
+      nfiles: 11
+    - path: src/training/common.py
+      hash: md5
+      md5: 21a093514d69d56a329ac896a157f278
+      size: 4919
+      isexec: true
+    - path: src/training/train.py
+      hash: md5
+      md5: 3ea575d3e34cefe6ab4a6fc90daf02a4
+      size: 8074
+      isexec: true
+    params:
+      configs/params.yaml:
+        fusion:
+          d_model: 256
+          meta_hidden: 128
+          dropout: 0.2
+          modality_dropout: 0.3
+          id_dropout: 0.5
+          n_heads: 4
+          lambda_contrastive: 0.1
+          lambda_unimodal: 0.3
+          temperature: 0.07
+        models:
+          bias:
+            modalities: []
+            fusion: none
+            tag: baseline-biais
+          text:
+            modalities:
+            - text
+            fusion: single
+            tag: unimodal-texte
+          image:
+            modalities:
+            - image
+            fusion: single
+            tag: unimodal-image
+          meta:
+            modalities:
+            - meta
+            fusion: single
+            tag: unimodal-meta
+          id:
+            modalities:
+            - id
+            fusion: single
+            tag: collaboratif-id
+          concat:
+            modalities:
+            - text
+            - image
+            - meta
+            - id
+            fusion: concat
+            tag: fusion-simple
+          late:
+            modalities:
+            - text
+            - image
+            - meta
+            - id
+            fusion: late
+            tag: fusion-tardive
+          gmu:
+            modalities:
+            - text
+            - image
+            - meta
+            - id
+            fusion: gmu
+            tag: fusion-retenue
+        train:
+          models:
+          - bias
+          - text
+          - image
+          - meta
+          - id
+          - concat
+          - late
+          - gmu
+          seeds:
+          - 42
+          - 43
+          - 44
+          - 45
+          - 46
+          epochs: 25
+          batch_size: 1024
+          lr: 0.001
+          lr_encoders: 0.0005
+          weight_decay: 0.0001
+          patience: 3
+          grad_clip: 1.0
+          amp: true
+          history_len: 30
+          augment_prob: 0.5
+          meta_noise: 0.05
+          max_rows:
+          num_threads: 4
+          relevance_threshold: 4.0
+          author: Fedi Berrima & Nadia Akhsay
+          use_tuned: true
+          tuned_dir: configs/tuned
+    outs:
+    - path: models/meta/s46
+      hash: md5
+      md5: 6a10dcf43b64f2207ada800a652212ad.dir
+      size: 251754
+      nfiles: 3
+  train@id-45:
+    cmd: python -m src.training.train --model id --seed 45
+    deps:
+    - path: configs/tuned
+      hash: md5
+      md5: 2b263f10b6d41777489dc4f708412bbe.dir
+      size: 3269
+      nfiles: 7
+    - path: data/features
+      hash: md5
+      md5: 65ddfb96b0873e3e6d64852672c114ba.dir
+      size: 123660193
+      nfiles: 2
+    - path: data/processed/ratings.parquet
+      hash: md5
+      md5: b4149f1d88799cbea5853f7135d3a31d
+      size: 854650
+      isexec: true
+    - path: src/data
+      hash: md5
+      md5: 2dd4910bbf8f002643cca33c00b21b5f.dir
+      size: 9488
+      nfiles: 2
+    - path: src/evaluation
+      hash: md5
+      md5: 99cca19f51930e299c5d8f19742a3cd4.dir
+      size: 37808
+      nfiles: 5
+    - path: src/models
+      hash: md5
+      md5: b40c1f5b0d2cb69d5e243984e2f9e64a.dir
+      size: 21149
+      nfiles: 11
+    - path: src/training/common.py
+      hash: md5
+      md5: 21a093514d69d56a329ac896a157f278
+      size: 4919
+      isexec: true
+    - path: src/training/train.py
+      hash: md5
+      md5: 3ea575d3e34cefe6ab4a6fc90daf02a4
+      size: 8074
+      isexec: true
+    params:
+      configs/params.yaml:
+        fusion:
+          d_model: 256
+          meta_hidden: 128
+          dropout: 0.2
+          modality_dropout: 0.3
+          id_dropout: 0.5
+          n_heads: 4
+          lambda_contrastive: 0.1
+          lambda_unimodal: 0.3
+          temperature: 0.07
+        models:
+          bias:
+            modalities: []
+            fusion: none
+            tag: baseline-biais
+          text:
+            modalities:
+            - text
+            fusion: single
+            tag: unimodal-texte
+          image:
+            modalities:
+            - image
+            fusion: single
+            tag: unimodal-image
+          meta:
+            modalities:
+            - meta
+            fusion: single
+            tag: unimodal-meta
+          id:
+            modalities:
+            - id
+            fusion: single
+            tag: collaboratif-id
+          concat:
+            modalities:
+            - text
+            - image
+            - meta
+            - id
+            fusion: concat
+            tag: fusion-simple
+          late:
+            modalities:
+            - text
+            - image
+            - meta
+            - id
+            fusion: late
+            tag: fusion-tardive
+          gmu:
+            modalities:
+            - text
+            - image
+            - meta
+            - id
+            fusion: gmu
+            tag: fusion-retenue
+        train:
+          models:
+          - bias
+          - text
+          - image
+          - meta
+          - id
+          - concat
+          - late
+          - gmu
+          seeds:
+          - 42
+          - 43
+          - 44
+          - 45
+          - 46
+          epochs: 25
+          batch_size: 1024
+          lr: 0.001
+          lr_encoders: 0.0005
+          weight_decay: 0.0001
+          patience: 3
+          grad_clip: 1.0
+          amp: true
+          history_len: 30
+          augment_prob: 0.5
+          meta_noise: 0.05
+          max_rows:
+          num_threads: 4
+          relevance_threshold: 4.0
+          author: Fedi Berrima & Nadia Akhsay
+          use_tuned: true
+          tuned_dir: configs/tuned
+    outs:
+    - path: models/id/s45
+      hash: md5
+      md5: 10366954e9edfff21a361b61f9b0e1d5.dir
+      size: 9210834
+      nfiles: 3
+  train@id-46:
+    cmd: python -m src.training.train --model id --seed 46
+    deps:
+    - path: configs/tuned
+      hash: md5
+      md5: 2b263f10b6d41777489dc4f708412bbe.dir
+      size: 3269
+      nfiles: 7
+    - path: data/features
+      hash: md5
+      md5: 65ddfb96b0873e3e6d64852672c114ba.dir
+      size: 123660193
+      nfiles: 2
+    - path: data/processed/ratings.parquet
+      hash: md5
+      md5: b4149f1d88799cbea5853f7135d3a31d
+      size: 854650
+      isexec: true
+    - path: src/data
+      hash: md5
+      md5: 2dd4910bbf8f002643cca33c00b21b5f.dir
+      size: 9488
+      nfiles: 2
+    - path: src/evaluation
+      hash: md5
+      md5: 99cca19f51930e299c5d8f19742a3cd4.dir
+      size: 37808
+      nfiles: 5
+    - path: src/models
+      hash: md5
+      md5: b40c1f5b0d2cb69d5e243984e2f9e64a.dir
+      size: 21149
+      nfiles: 11
+    - path: src/training/common.py
+      hash: md5
+      md5: 21a093514d69d56a329ac896a157f278
+      size: 4919
+      isexec: true
+    - path: src/training/train.py
+      hash: md5
+      md5: 3ea575d3e34cefe6ab4a6fc90daf02a4
+      size: 8074
+      isexec: true
+    params:
+      configs/params.yaml:
+        fusion:
+          d_model: 256
+          meta_hidden: 128
+          dropout: 0.2
+          modality_dropout: 0.3
+          id_dropout: 0.5
+          n_heads: 4
+          lambda_contrastive: 0.1
+          lambda_unimodal: 0.3
+          temperature: 0.07
+        models:
+          bias:
+            modalities: []
+            fusion: none
+            tag: baseline-biais
+          text:
+            modalities:
+            - text
+            fusion: single
+            tag: unimodal-texte
+          image:
+            modalities:
+            - image
+            fusion: single
+            tag: unimodal-image
+          meta:
+            modalities:
+            - meta
+            fusion: single
+            tag: unimodal-meta
+          id:
+            modalities:
+            - id
+            fusion: single
+            tag: collaboratif-id
+          concat:
+            modalities:
+            - text
+            - image
+            - meta
+            - id
+            fusion: concat
+            tag: fusion-simple
+          late:
+            modalities:
+            - text
+            - image
+            - meta
+            - id
+            fusion: late
+            tag: fusion-tardive
+          gmu:
+            modalities:
+            - text
+            - image
+            - meta
+            - id
+            fusion: gmu
+            tag: fusion-retenue
+        train:
+          models:
+          - bias
+          - text
+          - image
+          - meta
+          - id
+          - concat
+          - late
+          - gmu
+          seeds:
+          - 42
+          - 43
+          - 44
+          - 45
+          - 46
+          epochs: 25
+          batch_size: 1024
+          lr: 0.001
+          lr_encoders: 0.0005
+          weight_decay: 0.0001
+          patience: 3
+          grad_clip: 1.0
+          amp: true
+          history_len: 30
+          augment_prob: 0.5
+          meta_noise: 0.05
+          max_rows:
+          num_threads: 4
+          relevance_threshold: 4.0
+          author: Fedi Berrima & Nadia Akhsay
+          use_tuned: true
+          tuned_dir: configs/tuned
+    outs:
+    - path: models/id/s46
+      hash: md5
+      md5: 68fbb49db353f82cbc1e2c4e097b8669.dir
+      size: 9211024
+      nfiles: 3
+  train@concat-45:
+    cmd: python -m src.training.train --model concat --seed 45
+    deps:
+    - path: configs/tuned
+      hash: md5
+      md5: 2b263f10b6d41777489dc4f708412bbe.dir
+      size: 3269
+      nfiles: 7
+    - path: data/features
+      hash: md5
+      md5: 65ddfb96b0873e3e6d64852672c114ba.dir
+      size: 123660193
+      nfiles: 2
+    - path: data/processed/ratings.parquet
+      hash: md5
+      md5: b4149f1d88799cbea5853f7135d3a31d
+      size: 854650
+      isexec: true
+    - path: src/data
+      hash: md5
+      md5: 2dd4910bbf8f002643cca33c00b21b5f.dir
+      size: 9488
+      nfiles: 2
+    - path: src/evaluation
+      hash: md5
+      md5: 99cca19f51930e299c5d8f19742a3cd4.dir
+      size: 37808
+      nfiles: 5
+    - path: src/models
+      hash: md5
+      md5: b40c1f5b0d2cb69d5e243984e2f9e64a.dir
+      size: 21149
+      nfiles: 11
+    - path: src/training/common.py
+      hash: md5
+      md5: 21a093514d69d56a329ac896a157f278
+      size: 4919
+      isexec: true
+    - path: src/training/train.py
+      hash: md5
+      md5: 3ea575d3e34cefe6ab4a6fc90daf02a4
+      size: 8074
+      isexec: true
+    params:
+      configs/params.yaml:
+        fusion:
+          d_model: 256
+          meta_hidden: 128
+          dropout: 0.2
+          modality_dropout: 0.3
+          id_dropout: 0.5
+          n_heads: 4
+          lambda_contrastive: 0.1
+          lambda_unimodal: 0.3
+          temperature: 0.07
+        models:
+          bias:
+            modalities: []
+            fusion: none
+            tag: baseline-biais
+          text:
+            modalities:
+            - text
+            fusion: single
+            tag: unimodal-texte
+          image:
+            modalities:
+            - image
+            fusion: single
+            tag: unimodal-image
+          meta:
+            modalities:
+            - meta
+            fusion: single
+            tag: unimodal-meta
+          id:
+            modalities:
+            - id
+            fusion: single
+            tag: collaboratif-id
+          concat:
+            modalities:
+            - text
+            - image
+            - meta
+            - id
+            fusion: concat
+            tag: fusion-simple
+          late:
+            modalities:
+            - text
+            - image
+            - meta
+            - id
+            fusion: late
+            tag: fusion-tardive
+          gmu:
+            modalities:
+            - text
+            - image
+            - meta
+            - id
+            fusion: gmu
+            tag: fusion-retenue
+        train:
+          models:
+          - bias
+          - text
+          - image
+          - meta
+          - id
+          - concat
+          - late
+          - gmu
+          seeds:
+          - 42
+          - 43
+          - 44
+          - 45
+          - 46
+          epochs: 25
+          batch_size: 1024
+          lr: 0.001
+          lr_encoders: 0.0005
+          weight_decay: 0.0001
+          patience: 3
+          grad_clip: 1.0
+          amp: true
+          history_len: 30
+          augment_prob: 0.5
+          meta_noise: 0.05
+          max_rows:
+          num_threads: 4
+          relevance_threshold: 4.0
+          author: Fedi Berrima & Nadia Akhsay
+          use_tuned: true
+          tuned_dir: configs/tuned
+    outs:
+    - path: models/concat/s45
+      hash: md5
+      md5: e0acc64db49c64bef6ef6493349f4e6b.dir
+      size: 6109295
+      nfiles: 3
+  train@concat-46:
+    cmd: python -m src.training.train --model concat --seed 46
+    deps:
+    - path: configs/tuned
+      hash: md5
+      md5: 2b263f10b6d41777489dc4f708412bbe.dir
+      size: 3269
+      nfiles: 7
+    - path: data/features
+      hash: md5
+      md5: 65ddfb96b0873e3e6d64852672c114ba.dir
+      size: 123660193
+      nfiles: 2
+    - path: data/processed/ratings.parquet
+      hash: md5
+      md5: b4149f1d88799cbea5853f7135d3a31d
+      size: 854650
+      isexec: true
+    - path: src/data
+      hash: md5
+      md5: 2dd4910bbf8f002643cca33c00b21b5f.dir
+      size: 9488
+      nfiles: 2
+    - path: src/evaluation
+      hash: md5
+      md5: 99cca19f51930e299c5d8f19742a3cd4.dir
+      size: 37808
+      nfiles: 5
+    - path: src/models
+      hash: md5
+      md5: b40c1f5b0d2cb69d5e243984e2f9e64a.dir
+      size: 21149
+      nfiles: 11
+    - path: src/training/common.py
+      hash: md5
+      md5: 21a093514d69d56a329ac896a157f278
+      size: 4919
+      isexec: true
+    - path: src/training/train.py
+      hash: md5
+      md5: 3ea575d3e34cefe6ab4a6fc90daf02a4
+      size: 8074
+      isexec: true
+    params:
+      configs/params.yaml:
+        fusion:
+          d_model: 256
+          meta_hidden: 128
+          dropout: 0.2
+          modality_dropout: 0.3
+          id_dropout: 0.5
+          n_heads: 4
+          lambda_contrastive: 0.1
+          lambda_unimodal: 0.3
+          temperature: 0.07
+        models:
+          bias:
+            modalities: []
+            fusion: none
+            tag: baseline-biais
+          text:
+            modalities:
+            - text
+            fusion: single
+            tag: unimodal-texte
+          image:
+            modalities:
+            - image
+            fusion: single
+            tag: unimodal-image
+          meta:
+            modalities:
+            - meta
+            fusion: single
+            tag: unimodal-meta
+          id:
+            modalities:
+            - id
+            fusion: single
+            tag: collaboratif-id
+          concat:
+            modalities:
+            - text
+            - image
+            - meta
+            - id
+            fusion: concat
+            tag: fusion-simple
+          late:
+            modalities:
+            - text
+            - image
+            - meta
+            - id
+            fusion: late
+            tag: fusion-tardive
+          gmu:
+            modalities:
+            - text
+            - image
+            - meta
+            - id
+            fusion: gmu
+            tag: fusion-retenue
+        train:
+          models:
+          - bias
+          - text
+          - image
+          - meta
+          - id
+          - concat
+          - late
+          - gmu
+          seeds:
+          - 42
+          - 43
+          - 44
+          - 45
+          - 46
+          epochs: 25
+          batch_size: 1024
+          lr: 0.001
+          lr_encoders: 0.0005
+          weight_decay: 0.0001
+          patience: 3
+          grad_clip: 1.0
+          amp: true
+          history_len: 30
+          augment_prob: 0.5
+          meta_noise: 0.05
+          max_rows:
+          num_threads: 4
+          relevance_threshold: 4.0
+          author: Fedi Berrima & Nadia Akhsay
+          use_tuned: true
+          tuned_dir: configs/tuned
+    outs:
+    - path: models/concat/s46
+      hash: md5
+      md5: 6db8bf1062ede1075f24036c3425f333.dir
+      size: 6110421
+      nfiles: 3
+  train@late-45:
+    cmd: python -m src.training.train --model late --seed 45
+    deps:
+    - path: configs/tuned
+      hash: md5
+      md5: 2b263f10b6d41777489dc4f708412bbe.dir
+      size: 3269
+      nfiles: 7
+    - path: data/features
+      hash: md5
+      md5: 65ddfb96b0873e3e6d64852672c114ba.dir
+      size: 123660193
+      nfiles: 2
+    - path: data/processed/ratings.parquet
+      hash: md5
+      md5: b4149f1d88799cbea5853f7135d3a31d
+      size: 854650
+      isexec: true
+    - path: src/data
+      hash: md5
+      md5: 2dd4910bbf8f002643cca33c00b21b5f.dir
+      size: 9488
+      nfiles: 2
+    - path: src/evaluation
+      hash: md5
+      md5: 99cca19f51930e299c5d8f19742a3cd4.dir
+      size: 37808
+      nfiles: 5
+    - path: src/models
+      hash: md5
+      md5: b40c1f5b0d2cb69d5e243984e2f9e64a.dir
+      size: 21149
+      nfiles: 11
+    - path: src/training/common.py
+      hash: md5
+      md5: 21a093514d69d56a329ac896a157f278
+      size: 4919
+      isexec: true
+    - path: src/training/train.py
+      hash: md5
+      md5: 3ea575d3e34cefe6ab4a6fc90daf02a4
+      size: 8074
+      isexec: true
+    params:
+      configs/params.yaml:
+        fusion:
+          d_model: 256
+          meta_hidden: 128
+          dropout: 0.2
+          modality_dropout: 0.3
+          id_dropout: 0.5
+          n_heads: 4
+          lambda_contrastive: 0.1
+          lambda_unimodal: 0.3
+          temperature: 0.07
+        models:
+          bias:
+            modalities: []
+            fusion: none
+            tag: baseline-biais
+          text:
+            modalities:
+            - text
+            fusion: single
+            tag: unimodal-texte
+          image:
+            modalities:
+            - image
+            fusion: single
+            tag: unimodal-image
+          meta:
+            modalities:
+            - meta
+            fusion: single
+            tag: unimodal-meta
+          id:
+            modalities:
+            - id
+            fusion: single
+            tag: collaboratif-id
+          concat:
+            modalities:
+            - text
+            - image
+            - meta
+            - id
+            fusion: concat
+            tag: fusion-simple
+          late:
+            modalities:
+            - text
+            - image
+            - meta
+            - id
+            fusion: late
+            tag: fusion-tardive
+          gmu:
+            modalities:
+            - text
+            - image
+            - meta
+            - id
+            fusion: gmu
+            tag: fusion-retenue
+        train:
+          models:
+          - bias
+          - text
+          - image
+          - meta
+          - id
+          - concat
+          - late
+          - gmu
+          seeds:
+          - 42
+          - 43
+          - 44
+          - 45
+          - 46
+          epochs: 25
+          batch_size: 1024
+          lr: 0.001
+          lr_encoders: 0.0005
+          weight_decay: 0.0001
+          patience: 3
+          grad_clip: 1.0
+          amp: true
+          history_len: 30
+          augment_prob: 0.5
+          meta_noise: 0.05
+          max_rows:
+          num_threads: 4
+          relevance_threshold: 4.0
+          author: Fedi Berrima & Nadia Akhsay
+          use_tuned: true
+          tuned_dir: configs/tuned
+    outs:
+    - path: models/late/s45
+      hash: md5
+      md5: 78fc30a946ab788a43aeb0a7048f475c.dir
+      size: 5778902
+      nfiles: 3
+  train@late-46:
+    cmd: python -m src.training.train --model late --seed 46
+    deps:
+    - path: configs/tuned
+      hash: md5
+      md5: 2b263f10b6d41777489dc4f708412bbe.dir
+      size: 3269
+      nfiles: 7
+    - path: data/features
+      hash: md5
+      md5: 65ddfb96b0873e3e6d64852672c114ba.dir
+      size: 123660193
+      nfiles: 2
+    - path: data/processed/ratings.parquet
+      hash: md5
+      md5: b4149f1d88799cbea5853f7135d3a31d
+      size: 854650
+      isexec: true
+    - path: src/data
+      hash: md5
+      md5: 2dd4910bbf8f002643cca33c00b21b5f.dir
+      size: 9488
+      nfiles: 2
+    - path: src/evaluation
+      hash: md5
+      md5: 99cca19f51930e299c5d8f19742a3cd4.dir
+      size: 37808
+      nfiles: 5
+    - path: src/models
+      hash: md5
+      md5: b40c1f5b0d2cb69d5e243984e2f9e64a.dir
+      size: 21149
+      nfiles: 11
+    - path: src/training/common.py
+      hash: md5
+      md5: 21a093514d69d56a329ac896a157f278
+      size: 4919
+      isexec: true
+    - path: src/training/train.py
+      hash: md5
+      md5: 3ea575d3e34cefe6ab4a6fc90daf02a4
+      size: 8074
+      isexec: true
+    params:
+      configs/params.yaml:
+        fusion:
+          d_model: 256
+          meta_hidden: 128
+          dropout: 0.2
+          modality_dropout: 0.3
+          id_dropout: 0.5
+          n_heads: 4
+          lambda_contrastive: 0.1
+          lambda_unimodal: 0.3
+          temperature: 0.07
+        models:
+          bias:
+            modalities: []
+            fusion: none
+            tag: baseline-biais
+          text:
+            modalities:
+            - text
+            fusion: single
+            tag: unimodal-texte
+          image:
+            modalities:
+            - image
+            fusion: single
+            tag: unimodal-image
+          meta:
+            modalities:
+            - meta
+            fusion: single
+            tag: unimodal-meta
+          id:
+            modalities:
+            - id
+            fusion: single
+            tag: collaboratif-id
+          concat:
+            modalities:
+            - text
+            - image
+            - meta
+            - id
+            fusion: concat
+            tag: fusion-simple
+          late:
+            modalities:
+            - text
+            - image
+            - meta
+            - id
+            fusion: late
+            tag: fusion-tardive
+          gmu:
+            modalities:
+            - text
+            - image
+            - meta
+            - id
+            fusion: gmu
+            tag: fusion-retenue
+        train:
+          models:
+          - bias
+          - text
+          - image
+          - meta
+          - id
+          - concat
+          - late
+          - gmu
+          seeds:
+          - 42
+          - 43
+          - 44
+          - 45
+          - 46
+          epochs: 25
+          batch_size: 1024
+          lr: 0.001
+          lr_encoders: 0.0005
+          weight_decay: 0.0001
+          patience: 3
+          grad_clip: 1.0
+          amp: true
+          history_len: 30
+          augment_prob: 0.5
+          meta_noise: 0.05
+          max_rows:
+          num_threads: 4
+          relevance_threshold: 4.0
+          author: Fedi Berrima & Nadia Akhsay
+          use_tuned: true
+          tuned_dir: configs/tuned
+    outs:
+    - path: models/late/s46
+      hash: md5
+      md5: ba4e440470873fc739c1327c5d73161d.dir
+      size: 5780225
+      nfiles: 3
+  train@gmu-45:
+    cmd: python -m src.training.train --model gmu --seed 45
+    deps:
+    - path: configs/tuned
+      hash: md5
+      md5: 2b263f10b6d41777489dc4f708412bbe.dir
+      size: 3269
+      nfiles: 7
+    - path: data/features
+      hash: md5
+      md5: 65ddfb96b0873e3e6d64852672c114ba.dir
+      size: 123660193
+      nfiles: 2
+    - path: data/processed/ratings.parquet
+      hash: md5
+      md5: b4149f1d88799cbea5853f7135d3a31d
+      size: 854650
+      isexec: true
+    - path: src/data
+      hash: md5
+      md5: 2dd4910bbf8f002643cca33c00b21b5f.dir
+      size: 9488
+      nfiles: 2
+    - path: src/evaluation
+      hash: md5
+      md5: 99cca19f51930e299c5d8f19742a3cd4.dir
+      size: 37808
+      nfiles: 5
+    - path: src/models
+      hash: md5
+      md5: b40c1f5b0d2cb69d5e243984e2f9e64a.dir
+      size: 21149
+      nfiles: 11
+    - path: src/training/common.py
+      hash: md5
+      md5: 21a093514d69d56a329ac896a157f278
+      size: 4919
+      isexec: true
+    - path: src/training/train.py
+      hash: md5
+      md5: 3ea575d3e34cefe6ab4a6fc90daf02a4
+      size: 8074
+      isexec: true
+    params:
+      configs/params.yaml:
+        fusion:
+          d_model: 256
+          meta_hidden: 128
+          dropout: 0.2
+          modality_dropout: 0.3
+          id_dropout: 0.5
+          n_heads: 4
+          lambda_contrastive: 0.1
+          lambda_unimodal: 0.3
+          temperature: 0.07
+        models:
+          bias:
+            modalities: []
+            fusion: none
+            tag: baseline-biais
+          text:
+            modalities:
+            - text
+            fusion: single
+            tag: unimodal-texte
+          image:
+            modalities:
+            - image
+            fusion: single
+            tag: unimodal-image
+          meta:
+            modalities:
+            - meta
+            fusion: single
+            tag: unimodal-meta
+          id:
+            modalities:
+            - id
+            fusion: single
+            tag: collaboratif-id
+          concat:
+            modalities:
+            - text
+            - image
+            - meta
+            - id
+            fusion: concat
+            tag: fusion-simple
+          late:
+            modalities:
+            - text
+            - image
+            - meta
+            - id
+            fusion: late
+            tag: fusion-tardive
+          gmu:
+            modalities:
+            - text
+            - image
+            - meta
+            - id
+            fusion: gmu
+            tag: fusion-retenue
+        train:
+          models:
+          - bias
+          - text
+          - image
+          - meta
+          - id
+          - concat
+          - late
+          - gmu
+          seeds:
+          - 42
+          - 43
+          - 44
+          - 45
+          - 46
+          epochs: 25
+          batch_size: 1024
+          lr: 0.001
+          lr_encoders: 0.0005
+          weight_decay: 0.0001
+          patience: 3
+          grad_clip: 1.0
+          amp: true
+          history_len: 30
+          augment_prob: 0.5
+          meta_noise: 0.05
+          max_rows:
+          num_threads: 4
+          relevance_threshold: 4.0
+          author: Fedi Berrima & Nadia Akhsay
+          use_tuned: true
+          tuned_dir: configs/tuned
+    outs:
+    - path: models/gmu/s45
+      hash: md5
+      md5: 16ffe7c511a931db7f594b94f78eeaa1.dir
+      size: 7164098
+      nfiles: 3
+  train@gmu-46:
+    cmd: python -m src.training.train --model gmu --seed 46
+    deps:
+    - path: configs/tuned
+      hash: md5
+      md5: 2b263f10b6d41777489dc4f708412bbe.dir
+      size: 3269
+      nfiles: 7
+    - path: data/features
+      hash: md5
+      md5: 65ddfb96b0873e3e6d64852672c114ba.dir
+      size: 123660193
+      nfiles: 2
+    - path: data/processed/ratings.parquet
+      hash: md5
+      md5: b4149f1d88799cbea5853f7135d3a31d
+      size: 854650
+      isexec: true
+    - path: src/data
+      hash: md5
+      md5: 2dd4910bbf8f002643cca33c00b21b5f.dir
+      size: 9488
+      nfiles: 2
+    - path: src/evaluation
+      hash: md5
+      md5: 99cca19f51930e299c5d8f19742a3cd4.dir
+      size: 37808
+      nfiles: 5
+    - path: src/models
+      hash: md5
+      md5: b40c1f5b0d2cb69d5e243984e2f9e64a.dir
+      size: 21149
+      nfiles: 11
+    - path: src/training/common.py
+      hash: md5
+      md5: 21a093514d69d56a329ac896a157f278
+      size: 4919
+      isexec: true
+    - path: src/training/train.py
+      hash: md5
+      md5: 3ea575d3e34cefe6ab4a6fc90daf02a4
+      size: 8074
+      isexec: true
+    params:
+      configs/params.yaml:
+        fusion:
+          d_model: 256
+          meta_hidden: 128
+          dropout: 0.2
+          modality_dropout: 0.3
+          id_dropout: 0.5
+          n_heads: 4
+          lambda_contrastive: 0.1
+          lambda_unimodal: 0.3
+          temperature: 0.07
+        models:
+          bias:
+            modalities: []
+            fusion: none
+            tag: baseline-biais
+          text:
+            modalities:
+            - text
+            fusion: single
+            tag: unimodal-texte
+          image:
+            modalities:
+            - image
+            fusion: single
+            tag: unimodal-image
+          meta:
+            modalities:
+            - meta
+            fusion: single
+            tag: unimodal-meta
+          id:
+            modalities:
+            - id
+            fusion: single
+            tag: collaboratif-id
+          concat:
+            modalities:
+            - text
+            - image
+            - meta
+            - id
+            fusion: concat
+            tag: fusion-simple
+          late:
+            modalities:
+            - text
+            - image
+            - meta
+            - id
+            fusion: late
+            tag: fusion-tardive
+          gmu:
+            modalities:
+            - text
+            - image
+            - meta
+            - id
+            fusion: gmu
+            tag: fusion-retenue
+        train:
+          models:
+          - bias
+          - text
+          - image
+          - meta
+          - id
+          - concat
+          - late
+          - gmu
+          seeds:
+          - 42
+          - 43
+          - 44
+          - 45
+          - 46
+          epochs: 25
+          batch_size: 1024
+          lr: 0.001
+          lr_encoders: 0.0005
+          weight_decay: 0.0001
+          patience: 3
+          grad_clip: 1.0
+          amp: true
+          history_len: 30
+          augment_prob: 0.5
+          meta_noise: 0.05
+          max_rows:
+          num_threads: 4
+          relevance_threshold: 4.0
+          author: Fedi Berrima & Nadia Akhsay
+          use_tuned: true
+          tuned_dir: configs/tuned
+    outs:
+    - path: models/gmu/s46
+      hash: md5
+      md5: 2a7db940e4d46c79b37771f10439c79e.dir
+      size: 7163682
+      nfiles: 3
+  evaluate@bias-45:
+    cmd: python -m src.training.evaluate --model bias --seed 45
+    deps:
+    - path: data/features
+      hash: md5
+      md5: 65ddfb96b0873e3e6d64852672c114ba.dir
+      size: 123660193
+      nfiles: 2
+    - path: data/processed/ratings.parquet
+      hash: md5
+      md5: b4149f1d88799cbea5853f7135d3a31d
+      size: 854650
+      isexec: true
+    - path: models/bias/s45
+      hash: md5
+      md5: 3af6e9753ab35b4735630f1abe86974b.dir
+      size: 578588
+      nfiles: 3
+    - path: src/evaluation
+      hash: md5
+      md5: 99cca19f51930e299c5d8f19742a3cd4.dir
+      size: 37808
+      nfiles: 5
+    - path: src/training/evaluate.py
+      hash: md5
+      md5: 57d46a3ce83bf6dac042017e1447b043
+      size: 5408
+      isexec: true
+    params:
+      configs/params.yaml:
+        train.relevance_threshold: 4.0
+    outs:
+    - path: models/eval/bias_s45
+      hash: md5
+      md5: 840f0f1f95ae0a7e887a15518acd5a0f.dir
+      size: 75435
+      nfiles: 2
+    - path: reports/metrics/bias_s45.json
+      hash: md5
+      md5: d0d476595918215ff3850bcaaf1fe661
+      size: 939
+  evaluate@bias-46:
+    cmd: python -m src.training.evaluate --model bias --seed 46
+    deps:
+    - path: data/features
+      hash: md5
+      md5: 65ddfb96b0873e3e6d64852672c114ba.dir
+      size: 123660193
+      nfiles: 2
+    - path: data/processed/ratings.parquet
+      hash: md5
+      md5: b4149f1d88799cbea5853f7135d3a31d
+      size: 854650
+      isexec: true
+    - path: models/bias/s46
+      hash: md5
+      md5: ac5428410db7b26488ef2eef2a0c5011.dir
+      size: 577348
+      nfiles: 3
+    - path: src/evaluation
+      hash: md5
+      md5: 99cca19f51930e299c5d8f19742a3cd4.dir
+      size: 37808
+      nfiles: 5
+    - path: src/training/evaluate.py
+      hash: md5
+      md5: 57d46a3ce83bf6dac042017e1447b043
+      size: 5408
+      isexec: true
+    params:
+      configs/params.yaml:
+        train.relevance_threshold: 4.0
+    outs:
+    - path: models/eval/bias_s46
+      hash: md5
+      md5: 02008c89a6e78e85c84f156e9beca27e.dir
+      size: 78552
+      nfiles: 2
+    - path: reports/metrics/bias_s46.json
+      hash: md5
+      md5: b4508cbdff00e40874cf509b0a2e021e
+      size: 938
+  evaluate@text-45:
+    cmd: python -m src.training.evaluate --model text --seed 45
+    deps:
+    - path: data/features
+      hash: md5
+      md5: 65ddfb96b0873e3e6d64852672c114ba.dir
+      size: 123660193
+      nfiles: 2
+    - path: data/processed/ratings.parquet
+      hash: md5
+      md5: b4149f1d88799cbea5853f7135d3a31d
+      size: 854650
+      isexec: true
+    - path: models/text/s45
+      hash: md5
+      md5: 759364db8550ae982974064730df5290.dir
+      size: 1737674
+      nfiles: 3
+    - path: src/evaluation
+      hash: md5
+      md5: 99cca19f51930e299c5d8f19742a3cd4.dir
+      size: 37808
+      nfiles: 5
+    - path: src/training/evaluate.py
+      hash: md5
+      md5: 57d46a3ce83bf6dac042017e1447b043
+      size: 5408
+      isexec: true
+    params:
+      configs/params.yaml:
+        train.relevance_threshold: 4.0
+    outs:
+    - path: models/eval/text_s45
+      hash: md5
+      md5: 06e1183c4af59d62bf827a83b6923e70.dir
+      size: 82770
+      nfiles: 2
+    - path: reports/metrics/text_s45.json
+      hash: md5
+      md5: b773409dc3e4c8c179d9bbf0be989e9c
+      size: 955
+  evaluate@text-46:
+    cmd: python -m src.training.evaluate --model text --seed 46
+    deps:
+    - path: data/features
+      hash: md5
+      md5: 65ddfb96b0873e3e6d64852672c114ba.dir
+      size: 123660193
+      nfiles: 2
+    - path: data/processed/ratings.parquet
+      hash: md5
+      md5: b4149f1d88799cbea5853f7135d3a31d
+      size: 854650
+      isexec: true
+    - path: models/text/s46
+      hash: md5
+      md5: 101fd9961bf21e35ff899d5a756d52c9.dir
+      size: 1738642
+      nfiles: 3
+    - path: src/evaluation
+      hash: md5
+      md5: 99cca19f51930e299c5d8f19742a3cd4.dir
+      size: 37808
+      nfiles: 5
+    - path: src/training/evaluate.py
+      hash: md5
+      md5: 57d46a3ce83bf6dac042017e1447b043
+      size: 5408
+      isexec: true
+    params:
+      configs/params.yaml:
+        train.relevance_threshold: 4.0
+    outs:
+    - path: models/eval/text_s46
+      hash: md5
+      md5: 4db393e3eb6070fa1550788d962abaee.dir
+      size: 82501
+      nfiles: 2
+    - path: reports/metrics/text_s46.json
+      hash: md5
+      md5: d72c565026a1c42e97efd060f39916f1
+      size: 956
+  evaluate@image-45:
+    cmd: python -m src.training.evaluate --model image --seed 45
+    deps:
+    - path: data/features
+      hash: md5
+      md5: 65ddfb96b0873e3e6d64852672c114ba.dir
+      size: 123660193
+      nfiles: 2
+    - path: data/processed/ratings.parquet
+      hash: md5
+      md5: b4149f1d88799cbea5853f7135d3a31d
+      size: 854650
+      isexec: true
+    - path: models/image/s45
+      hash: md5
+      md5: f179ea714f24c6241e7217cd25f28b35.dir
+      size: 736701
+      nfiles: 3
+    - path: src/evaluation
+      hash: md5
+      md5: 99cca19f51930e299c5d8f19742a3cd4.dir
+      size: 37808
+      nfiles: 5
+    - path: src/training/evaluate.py
+      hash: md5
+      md5: 57d46a3ce83bf6dac042017e1447b043
+      size: 5408
+      isexec: true
+    params:
+      configs/params.yaml:
+        train.relevance_threshold: 4.0
+    outs:
+    - path: models/eval/image_s45
+      hash: md5
+      md5: f3dc322641a5dae113d7f393e51a63a3.dir
+      size: 82959
+      nfiles: 2
+    - path: reports/metrics/image_s45.json
+      hash: md5
+      md5: 42dbc71b430ea3e1ba0ba26b2d2bfe8c
+      size: 954
+  evaluate@image-46:
+    cmd: python -m src.training.evaluate --model image --seed 46
+    deps:
+    - path: data/features
+      hash: md5
+      md5: 65ddfb96b0873e3e6d64852672c114ba.dir
+      size: 123660193
+      nfiles: 2
+    - path: data/processed/ratings.parquet
+      hash: md5
+      md5: b4149f1d88799cbea5853f7135d3a31d
+      size: 854650
+      isexec: true
+    - path: models/image/s46
+      hash: md5
+      md5: cbe04840f4ccfd4569c78e3afa70b160.dir
+      size: 737271
+      nfiles: 3
+    - path: src/evaluation
+      hash: md5
+      md5: 99cca19f51930e299c5d8f19742a3cd4.dir
+      size: 37808
+      nfiles: 5
+    - path: src/training/evaluate.py
+      hash: md5
+      md5: 57d46a3ce83bf6dac042017e1447b043
+      size: 5408
+      isexec: true
+    params:
+      configs/params.yaml:
+        train.relevance_threshold: 4.0
+    outs:
+    - path: models/eval/image_s46
+      hash: md5
+      md5: 8007ce9440413f553f8785da6fc32dc1.dir
+      size: 83171
+      nfiles: 2
+    - path: reports/metrics/image_s46.json
+      hash: md5
+      md5: b91afdb3817b2393467041368d2a440b
+      size: 954
+  evaluate@meta-45:
+    cmd: python -m src.training.evaluate --model meta --seed 45
+    deps:
+    - path: data/features
+      hash: md5
+      md5: 65ddfb96b0873e3e6d64852672c114ba.dir
+      size: 123660193
+      nfiles: 2
+    - path: data/processed/ratings.parquet
+      hash: md5
+      md5: b4149f1d88799cbea5853f7135d3a31d
+      size: 854650
+      isexec: true
+    - path: models/meta/s45
+      hash: md5
+      md5: c52b0f21f4d2dd5aa63793ce4b003ce5.dir
+      size: 251570
+      nfiles: 3
+    - path: src/evaluation
+      hash: md5
+      md5: 99cca19f51930e299c5d8f19742a3cd4.dir
+      size: 37808
+      nfiles: 5
+    - path: src/training/evaluate.py
+      hash: md5
+      md5: 57d46a3ce83bf6dac042017e1447b043
+      size: 5408
+      isexec: true
+    params:
+      configs/params.yaml:
+        train.relevance_threshold: 4.0
+    outs:
+    - path: models/eval/meta_s45
+      hash: md5
+      md5: 8689aae59f2ec8cce648952d7e233225.dir
+      size: 82512
+      nfiles: 2
+    - path: reports/metrics/meta_s45.json
+      hash: md5
+      md5: 24cbaa177a3e26750e90c7394bc76907
+      size: 952
+  evaluate@meta-46:
+    cmd: python -m src.training.evaluate --model meta --seed 46
+    deps:
+    - path: data/features
+      hash: md5
+      md5: 65ddfb96b0873e3e6d64852672c114ba.dir
+      size: 123660193
+      nfiles: 2
+    - path: data/processed/ratings.parquet
+      hash: md5
+      md5: b4149f1d88799cbea5853f7135d3a31d
+      size: 854650
+      isexec: true
+    - path: models/meta/s46
+      hash: md5
+      md5: 6a10dcf43b64f2207ada800a652212ad.dir
+      size: 251754
+      nfiles: 3
+    - path: src/evaluation
+      hash: md5
+      md5: 99cca19f51930e299c5d8f19742a3cd4.dir
+      size: 37808
+      nfiles: 5
+    - path: src/training/evaluate.py
+      hash: md5
+      md5: 57d46a3ce83bf6dac042017e1447b043
+      size: 5408
+      isexec: true
+    params:
+      configs/params.yaml:
+        train.relevance_threshold: 4.0
+    outs:
+    - path: models/eval/meta_s46
+      hash: md5
+      md5: 285d3f53454f42f94c9f6799f81029f2.dir
+      size: 82753
+      nfiles: 2
+    - path: reports/metrics/meta_s46.json
+      hash: md5
+      md5: fe9849fbc4e2ecd8b3c5dc645a028780
+      size: 947
+  evaluate@id-45:
+    cmd: python -m src.training.evaluate --model id --seed 45
+    deps:
+    - path: data/features
+      hash: md5
+      md5: 65ddfb96b0873e3e6d64852672c114ba.dir
+      size: 123660193
+      nfiles: 2
+    - path: data/processed/ratings.parquet
+      hash: md5
+      md5: b4149f1d88799cbea5853f7135d3a31d
+      size: 854650
+      isexec: true
+    - path: models/id/s45
+      hash: md5
+      md5: 10366954e9edfff21a361b61f9b0e1d5.dir
+      size: 9210834
+      nfiles: 3
+    - path: src/evaluation
+      hash: md5
+      md5: 99cca19f51930e299c5d8f19742a3cd4.dir
+      size: 37808
+      nfiles: 5
+    - path: src/training/evaluate.py
+      hash: md5
+      md5: 57d46a3ce83bf6dac042017e1447b043
+      size: 5408
+      isexec: true
+    params:
+      configs/params.yaml:
+        train.relevance_threshold: 4.0
+    outs:
+    - path: models/eval/id_s45
+      hash: md5
+      md5: d216fe03fdc2d68170bf2757089e04e8.dir
+      size: 82879
+      nfiles: 2
+    - path: reports/metrics/id_s45.json
+      hash: md5
+      md5: 23739728416c05a22ff972f42bb06c38
+      size: 953
+  evaluate@id-46:
+    cmd: python -m src.training.evaluate --model id --seed 46
+    deps:
+    - path: data/features
+      hash: md5
+      md5: 65ddfb96b0873e3e6d64852672c114ba.dir
+      size: 123660193
+      nfiles: 2
+    - path: data/processed/ratings.parquet
+      hash: md5
+      md5: b4149f1d88799cbea5853f7135d3a31d
+      size: 854650
+      isexec: true
+    - path: models/id/s46
+      hash: md5
+      md5: 68fbb49db353f82cbc1e2c4e097b8669.dir
+      size: 9211024
+      nfiles: 3
+    - path: src/evaluation
+      hash: md5
+      md5: 99cca19f51930e299c5d8f19742a3cd4.dir
+      size: 37808
+      nfiles: 5
+    - path: src/training/evaluate.py
+      hash: md5
+      md5: 57d46a3ce83bf6dac042017e1447b043
+      size: 5408
+      isexec: true
+    params:
+      configs/params.yaml:
+        train.relevance_threshold: 4.0
+    outs:
+    - path: models/eval/id_s46
+      hash: md5
+      md5: 180b8328e648ed6fc56ca52ebf6bf3b6.dir
+      size: 79411
+      nfiles: 2
+    - path: reports/metrics/id_s46.json
+      hash: md5
+      md5: 5013f44c6875ccd438ab9cfdb5e83449
+      size: 950
+  evaluate@concat-45:
+    cmd: python -m src.training.evaluate --model concat --seed 45
+    deps:
+    - path: data/features
+      hash: md5
+      md5: 65ddfb96b0873e3e6d64852672c114ba.dir
+      size: 123660193
+      nfiles: 2
+    - path: data/processed/ratings.parquet
+      hash: md5
+      md5: b4149f1d88799cbea5853f7135d3a31d
+      size: 854650
+      isexec: true
+    - path: models/concat/s45
+      hash: md5
+      md5: e0acc64db49c64bef6ef6493349f4e6b.dir
+      size: 6109295
+      nfiles: 3
+    - path: src/evaluation
+      hash: md5
+      md5: 99cca19f51930e299c5d8f19742a3cd4.dir
+      size: 37808
+      nfiles: 5
+    - path: src/training/evaluate.py
+      hash: md5
+      md5: 57d46a3ce83bf6dac042017e1447b043
+      size: 5408
+      isexec: true
+    params:
+      configs/params.yaml:
+        train.relevance_threshold: 4.0
+    outs:
+    - path: models/eval/concat_s45
+      hash: md5
+      md5: 57f2fa489acf66c0f1aee451f652c783.dir
+      size: 82098
+      nfiles: 2
+    - path: reports/metrics/concat_s45.json
+      hash: md5
+      md5: e11f5f40eb21bbf85f3549ac8c3a5908
+      size: 3522
+  evaluate@concat-46:
+    cmd: python -m src.training.evaluate --model concat --seed 46
+    deps:
+    - path: data/features
+      hash: md5
+      md5: 65ddfb96b0873e3e6d64852672c114ba.dir
+      size: 123660193
+      nfiles: 2
+    - path: data/processed/ratings.parquet
+      hash: md5
+      md5: b4149f1d88799cbea5853f7135d3a31d
+      size: 854650
+      isexec: true
+    - path: models/concat/s46
+      hash: md5
+      md5: 6db8bf1062ede1075f24036c3425f333.dir
+      size: 6110421
+      nfiles: 3
+    - path: src/evaluation
+      hash: md5
+      md5: 99cca19f51930e299c5d8f19742a3cd4.dir
+      size: 37808
+      nfiles: 5
+    - path: src/training/evaluate.py
+      hash: md5
+      md5: 57d46a3ce83bf6dac042017e1447b043
+      size: 5408
+      isexec: true
+    params:
+      configs/params.yaml:
+        train.relevance_threshold: 4.0
+    outs:
+    - path: models/eval/concat_s46
+      hash: md5
+      md5: 0914df9dc04327ed498012451d182385.dir
+      size: 82833
+      nfiles: 2
+    - path: reports/metrics/concat_s46.json
+      hash: md5
+      md5: c2d43866ea65c8a6ff25f575c777e7f3
+      size: 3525
+  evaluate@late-45:
+    cmd: python -m src.training.evaluate --model late --seed 45
+    deps:
+    - path: data/features
+      hash: md5
+      md5: 65ddfb96b0873e3e6d64852672c114ba.dir
+      size: 123660193
+      nfiles: 2
+    - path: data/processed/ratings.parquet
+      hash: md5
+      md5: b4149f1d88799cbea5853f7135d3a31d
+      size: 854650
+      isexec: true
+    - path: models/late/s45
+      hash: md5
+      md5: 78fc30a946ab788a43aeb0a7048f475c.dir
+      size: 5778902
+      nfiles: 3
+    - path: src/evaluation
+      hash: md5
+      md5: 99cca19f51930e299c5d8f19742a3cd4.dir
+      size: 37808
+      nfiles: 5
+    - path: src/training/evaluate.py
+      hash: md5
+      md5: 57d46a3ce83bf6dac042017e1447b043
+      size: 5408
+      isexec: true
+    params:
+      configs/params.yaml:
+        train.relevance_threshold: 4.0
+    outs:
+    - path: models/eval/late_s45
+      hash: md5
+      md5: 03180def1708650344ce6da0deef885c.dir
+      size: 82417
+      nfiles: 2
+    - path: reports/metrics/late_s45.json
+      hash: md5
+      md5: 009790ed5c9ae325b70a99374a574b9b
+      size: 3525
+  evaluate@late-46:
+    cmd: python -m src.training.evaluate --model late --seed 46
+    deps:
+    - path: data/features
+      hash: md5
+      md5: 65ddfb96b0873e3e6d64852672c114ba.dir
+      size: 123660193
+      nfiles: 2
+    - path: data/processed/ratings.parquet
+      hash: md5
+      md5: b4149f1d88799cbea5853f7135d3a31d
+      size: 854650
+      isexec: true
+    - path: models/late/s46
+      hash: md5
+      md5: ba4e440470873fc739c1327c5d73161d.dir
+      size: 5780225
+      nfiles: 3
+    - path: src/evaluation
+      hash: md5
+      md5: 99cca19f51930e299c5d8f19742a3cd4.dir
+      size: 37808
+      nfiles: 5
+    - path: src/training/evaluate.py
+      hash: md5
+      md5: 57d46a3ce83bf6dac042017e1447b043
+      size: 5408
+      isexec: true
+    params:
+      configs/params.yaml:
+        train.relevance_threshold: 4.0
+    outs:
+    - path: models/eval/late_s46
+      hash: md5
+      md5: 4a6253f9085b8675a3b3af4b20f7a581.dir
+      size: 82840
+      nfiles: 2
+    - path: reports/metrics/late_s46.json
+      hash: md5
+      md5: 3185afc5f255c689b7cb189dfc88a148
+      size: 3528
+  evaluate@gmu-45:
+    cmd: python -m src.training.evaluate --model gmu --seed 45
+    deps:
+    - path: data/features
+      hash: md5
+      md5: 65ddfb96b0873e3e6d64852672c114ba.dir
+      size: 123660193
+      nfiles: 2
+    - path: data/processed/ratings.parquet
+      hash: md5
+      md5: b4149f1d88799cbea5853f7135d3a31d
+      size: 854650
+      isexec: true
+    - path: models/gmu/s45
+      hash: md5
+      md5: 16ffe7c511a931db7f594b94f78eeaa1.dir
+      size: 7164098
+      nfiles: 3
+    - path: src/evaluation
+      hash: md5
+      md5: 99cca19f51930e299c5d8f19742a3cd4.dir
+      size: 37808
+      nfiles: 5
+    - path: src/training/evaluate.py
+      hash: md5
+      md5: 57d46a3ce83bf6dac042017e1447b043
+      size: 5408
+      isexec: true
+    params:
+      configs/params.yaml:
+        train.relevance_threshold: 4.0
+    outs:
+    - path: models/eval/gmu_s45
+      hash: md5
+      md5: 5df0b7137fde650d33275e899cca06da.dir
+      size: 82556
+      nfiles: 2
+    - path: reports/metrics/gmu_s45.json
+      hash: md5
+      md5: 64e90dec326d0dbe46f2778d0d9c9ed7
+      size: 3520
+  evaluate@gmu-46:
+    cmd: python -m src.training.evaluate --model gmu --seed 46
+    deps:
+    - path: data/features
+      hash: md5
+      md5: 65ddfb96b0873e3e6d64852672c114ba.dir
+      size: 123660193
+      nfiles: 2
+    - path: data/processed/ratings.parquet
+      hash: md5
+      md5: b4149f1d88799cbea5853f7135d3a31d
+      size: 854650
+      isexec: true
+    - path: models/gmu/s46
+      hash: md5
+      md5: 2a7db940e4d46c79b37771f10439c79e.dir
+      size: 7163682
+      nfiles: 3
+    - path: src/evaluation
+      hash: md5
+      md5: 99cca19f51930e299c5d8f19742a3cd4.dir
+      size: 37808
+      nfiles: 5
+    - path: src/training/evaluate.py
+      hash: md5
+      md5: 57d46a3ce83bf6dac042017e1447b043
+      size: 5408
+      isexec: true
+    params:
+      configs/params.yaml:
+        train.relevance_threshold: 4.0
+    outs:
+    - path: models/eval/gmu_s46
+      hash: md5
+      md5: 62c6580179943e66bf5f7ee7c889ba32.dir
+      size: 82713
+      nfiles: 2
+    - path: reports/metrics/gmu_s46.json
+      hash: md5
+      md5: 5054aad9616b6535399996b9f5b0dd25
+      size: 3521
+  select:
+    cmd: python -m src.evaluation.select
+    deps:
+    - path: models
+      hash: md5
+      md5: 24a359930f802f77a6fdf5e99c671599.dir
+      size: 161120240
+      nfiles: 200
+    - path: reports/results.json
+      hash: md5
+      md5: 785228dfe060d1ad86741fd121cec27d
+      size: 22514
+    - path: src/evaluation/select.py
+      hash: md5
+      md5: 9a719f40f9e0c00e78ebf740597883ba
+      size: 16137
+      isexec: true
+    params:
+      configs/params.yaml:
+        final:
+          model: late
+          seed: 42
+        selection:
+          candidates:
+          - meta
+          - concat
+          - late
+          - gmu
+          max_p95_cpu_ms: 50
+          max_size_mb: 100
+          tolerance: 0.005
+    outs:
+    - path: docs/model_card.md
+      hash: md5
+      md5: e4708da5add0b6a03fc29de44b0d8f9b
+      size: 4497
+    - path: reports/selection.json
+      hash: md5
+      md5: cb4778ffe60a9cd11433d97363417d92
+      size: 3151
+  robustness:
+    cmd: python -m src.evaluation.robustness
+    deps:
+    - path: data/features_corrupted
+      hash: md5
+      md5: f75362cfb089443d4a6083666e972fb8.dir
+      size: 316337633
+      nfiles: 2
+    - path: models
+      hash: md5
+      md5: 24a359930f802f77a6fdf5e99c671599.dir
+      size: 161120240
+      nfiles: 200
+    - path: src/evaluation/robustness.py
+      hash: md5
+      md5: cbf0d7cf064c8273a70fb9c0a94314a8
+      size: 13315
+      isexec: true
+    params:
+      configs/params.yaml:
+        final:
+          model: late
+          seed: 42
+    outs:
+    - path: reports/plots/robust_corruptions.png
+      hash: md5
+      md5: c00a6979eb781a835973ce04d63dc455
+      size: 89190
+    - path: reports/robustness.json
+      hash: md5
+      md5: 4826cd6938b701614404232ab4d5397c
+      size: 15819
+  explain:
+    cmd: python -m src.explain.explain
+    deps:
+    - path: data/features
+      hash: md5
+      md5: 65ddfb96b0873e3e6d64852672c114ba.dir
+      size: 123660193
+      nfiles: 2
+    - path: models
+      hash: md5
+      md5: 24a359930f802f77a6fdf5e99c671599.dir
+      size: 161120240
+      nfiles: 200
+    - path: src/explain
+      hash: md5
+      md5: c9fa7af93a2e3a46895c207d304c7f4d.dir
+      size: 22641
+      nfiles: 2
+    params:
+      configs/params.yaml:
+        final:
+          model: late
+          seed: 42
+    outs:
+    - path: reports/explain
+      hash: md5
+      md5: 6439a30090efecf0eef1dace6859be9b.dir
+      size: 1524006
+      nfiles: 11
+  ablation:
+    cmd: python -m src.evaluation.ablation
+    deps:
+    - path: configs/tuned
+      hash: md5
+      md5: 2b263f10b6d41777489dc4f708412bbe.dir
+      size: 3269
+      nfiles: 7
+    - path: data/features
+      hash: md5
+      md5: 65ddfb96b0873e3e6d64852672c114ba.dir
+      size: 123660193
+      nfiles: 2
+    - path: data/features_light
+      hash: md5
+      md5: d8e1d5dbfad4f00c0796de8b235604c4.dir
+      size: 29825912
+      nfiles: 2
+    - path: src/evaluation/ablation.py
+      hash: md5
+      md5: 286edd901f63646c71e8fd5a43825edf
+      size: 6267
+      isexec: true
+    - path: src/models
+      hash: md5
+      md5: b40c1f5b0d2cb69d5e243984e2f9e64a.dir
+      size: 21149
+      nfiles: 11
+    params:
+      configs/params.yaml:
+        ablation:
+          seeds:
+          - 42
+          - 43
+          - 44
+          light_features: data/features_light
+        final:
+          model: late
+          seed: 42
+    outs:
+    - path: reports/ablation.json
+      hash: md5
+      md5: 7cebeba185e4edcf1f891bbe40a0b284
+      size: 36360
+    - path: reports/plots/ablation.png
+      hash: md5
+      md5: 203aadabaa6df19d8566d4a790cb79df
+      size: 39851

@@ -1,6 +1,6 @@
 # Rapport qualité des données
 
-Généré le 2026-12-07T00:37:48+00:00 · mode `remote` · MovieLens `ml-latest-small`
+Généré le 2026-12-24T03:34:23+00:00 · mode `remote` · MovieLens `ml-latest-small`
 
 ## Volumes
 

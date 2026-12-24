@@ -1,0 +1,80 @@
+# Système complet en local : docker compose up --build
+#   API        http://localhost:8000/docs     interface   http://localhost:8501
+#   MLflow     http://localhost:5000          Prometheus  http://localhost:9090     Grafana http://localhost:3000
+# Le modèle est chargé depuis le registre MLflow (alias « champion ») ; le registre et ses artefacts sont ceux du
+# dépôt (mlruns.db, mlruns/), montés dans les conteneurs aux mêmes chemins qu'à l'entraînement (/app/...).
+name: movies-recommender
+
+services:
+  mlflow:
+    image: ghcr.io/mlflow/mlflow:v3.18.0
+    command: >
+      mlflow server --backend-store-uri sqlite:////app/mlruns.db --default-artifact-root /app/mlruns
+      --host 0.0.0.0 --port 5000 --allowed-hosts "mlflow:5000,localhost:5000,127.0.0.1:5000"
+    volumes:
+      - ./mlruns.db:/app/mlruns.db
+      - ./mlruns:/app/mlruns
+    ports: ["5000:5000"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:5000/health')"]
+      interval: 10s
+      retries: 12
+
+  api:
+    build: {context: ., dockerfile: docker/Dockerfile.api}
+    image: ghcr.io/berrimafedi/movies-recommender-api:latest
+    environment:
+      MLFLOW_TRACKING_URI: http://mlflow:5000
+      MODEL_URI: models:/movies-recommender@champion
+      MONITOR_LOG: /monitor/requests.jsonl
+      PSEUDO_SALT: ${PSEUDO_SALT:-change-me}
+    volumes:
+      - ./mlruns:/app/mlruns:ro
+      - ./monitor:/monitor
+    ports: ["8000:8000"]
+    depends_on:
+      mlflow: {condition: service_healthy}
+    deploy:
+      resources: {limits: {memory: 3g}}
+
+  monitor:
+    image: ghcr.io/berrimafedi/movies-recommender-api:latest
+    command: ["python", "-m", "src.monitoring.drift_monitor", "--serve", "--log", "/monitor/requests.jsonl", "--out", "/monitor",
+              "--window", "200", "--interval", "30"]
+    environment:
+      MLFLOW_TRACKING_URI: http://mlflow:5000
+      MODEL_URI: models:/movies-recommender@champion
+    volumes:
+      - ./mlruns:/app/mlruns:ro
+      - ./monitor:/monitor
+    ports: ["9108:9108"]
+    depends_on: [api]
+
+  ui:
+    build: {context: ., dockerfile: docker/Dockerfile.ui}
+    image: ghcr.io/berrimafedi/movies-recommender-ui:latest
+    environment:
+      API_URL: http://api:8000
+    ports: ["8501:8501"]
+    depends_on: [api]
+
+  prometheus:
+    image: prom/prometheus:v3.5.0
+    volumes:
+      - ./monitoring/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - ./monitoring/alerts.yml:/etc/prometheus/alerts.yml:ro
+    ports: ["9090:9090"]
+    depends_on: [api, monitor]
+
+  grafana:
+    image: grafana/grafana:12.1.0
+    environment:
+      GF_AUTH_ANONYMOUS_ENABLED: "true"
+      GF_AUTH_ANONYMOUS_ORG_ROLE: Viewer
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD:-admin}
+    volumes:
+      - ./monitoring/grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./monitoring/grafana/dashboards:/var/lib/grafana/dashboards:ro
+    ports: ["3000:3000"]
+    depends_on: [prometheus]
+

@@ -140,7 +140,7 @@ fusion:
 # dvc repro entraîne chaque modèle × graine (matrice DVC), l'évalue une fois sur le test, puis compare.
 train:
   models: [bias, text, image, meta, id, concat, late, gmu]
-  seeds: [42, 43, 44]
+  seeds: [42, 43, 44, 45, 46]       # Tâche 5 : 5 graines (recommandé par le protocole)
   epochs: 25
   batch_size: 1024
   lr: 0.001                         # fusion, têtes, embeddings
@@ -156,6 +156,30 @@ train:
   num_threads: 4                    # fils PyTorch par entraînement (résultats identiques en parallèle ou non)
   relevance_threshold: 4.0          # NDCG / Recall : pertinent si note ≥ 4
   author: Fedi Berrima & Nadia Akhsay
+  use_tuned: true                   # Tâche 5 : applique configs/tuned/<modèle>.yaml (Optuna)
+  tuned_dir: configs/tuned
+
+# --- Tâche 5 : optimisation des hyperparamètres (budget fixe, identique pour toutes les variantes) ---
+tuning:
+  models: [text, image, meta, id, concat, late, gmu]   # « bias » n'a pas d'hyperparamètre utile
+  n_trials: 12                      # budget déclaré à l'avance : 12 essais par variante
+  max_epochs: 10                    # par essai (arrêt anticipé et élagage en plus)
+  startup_trials: 4                 # essais aléatoires avant l'élagage médian
+  warmup_epochs: 2
+  seed: 42
+
+# --- Tâche 5 : modèle final, ablations, sélection --------------------------------------
+final:
+  model: late                      # fixé après la sélection (src/evaluation/select.py)
+  seed: 42                          # graine du point de contrôle déployé
+ablation:
+  seeds: [42, 43, 44]
+  light_features: data/features_light   # ablation « encodeurs non pré-entraînés »
+selection:
+  candidates: [meta, concat, late, gmu]
+  max_p95_cpu_ms: 50                # une requête ; exigence de service interactif (Tâche 6)
+  max_size_mb: 100
+  tolerance: 0.005                  # écart de RMSE de validation jugé négligeable
 
 # Variantes (même code d'entraînement, seule la configuration change)
 models:
@@ -171,4 +195,4 @@ models:
 tracking:
   backend: mlflow
   tracking_uri: sqlite:///mlruns.db  # interface : mlflow ui --backend-store-uri sqlite:///mlruns.db
-  experiment: movies-multimodal
+  experiment: movies-multimodal-t5  # Tâche 5+ (créée depuis le conteneur : chemins d artefacts Linux)

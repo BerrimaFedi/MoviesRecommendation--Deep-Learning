@@ -1,0 +1,30 @@
+# Seuils justifiés dans le rapport (Tâche 6, partie D).
+groups:
+  - name: service
+    rules:
+      - alert: TauxErreurEleve
+        expr: sum(rate(api_requests_total{status=~"5.."}[5m])) / clamp_min(sum(rate(api_requests_total[5m])), 1e-9) > 0.05
+        for: 2m
+        labels: {severity: critical}
+        annotations: {summary: "Plus de 5 % de réponses 5xx sur 5 minutes"}
+      - alert: LatenceP95Elevee
+        expr: histogram_quantile(0.95, sum by (le) (rate(api_request_latency_seconds_bucket{endpoint="/predict"}[5m]))) > 0.5
+        for: 5m
+        labels: {severity: warning}
+        annotations: {summary: "Latence p95 de /predict > 500 ms"}
+  - name: modele
+    rules:
+      - alert: DeriveDetectee
+        expr: max by (test) (monitor_drift_alert) == 1
+        for: 1m
+        labels: {severity: warning}
+        annotations: {summary: "Dérive détectée sur {{ $labels.test }}"}
+      - alert: PerformanceDegradee
+        expr: monitor_window_rmse > 1.0
+        for: 2m
+        labels: {severity: critical}
+        annotations: {summary: "RMSE sur les vraies notes revenues > 1,0"}
+      - alert: ReentrainementDemande
+        expr: monitor_retrain_requested == 1
+        labels: {severity: info}
+        annotations: {summary: "Alerte persistante : réentraînement demandé (monitor/retrain_requested.json)"}

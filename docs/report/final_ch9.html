@@ -1,0 +1,105 @@
+  <!-- ======================================================================== 9 -->
+  <h2><span class="badge">9</span> Bilan, limites et perspectives</h2>
+
+  <h3>9.1 Ce qui a été réalisé</h3>
+  <!--F_BILAN-->
+
+  <h3>9.2 Limites</h3>
+  <ul>
+    <li><strong>Données</strong> : MovieLens <em>latest-small</em> (610 utilisateurs, 100 836 notes) est petit et ancien
+    (1996–2018). Les gains des modalités de contenu sont faibles en valeur absolue, et les conclusions devraient être
+    vérifiées sur MovieLens-25M.</li>
+    <li><strong>Encodeurs figés</strong> : Sentence-BERT et ResNet-50 ne sont pas affinés de bout en bout, faute de
+    calcul ; un encodeur image-texte (CLIP) n'a pas été essayé.</li>
+    <li><strong>Confiance non calibrée</strong> : la confiance renvoyée par l'API est une heuristique (couverture des
+    modalités × accord des têtes unimodales), pas une probabilité.</li>
+    <li><strong>Dérive simulée</strong> : la surveillance a été validée sur une dérive synthétique (affiches assombries) ;
+    une dérive réelle (nouveaux genres, autres langues) serait plus diffuse.</li>
+    <li><strong>Budget d'optimisation</strong> : {{N_TRIALS_PER}} essais par modèle est un budget modeste ; l'ordre des
+    modèles proches pourrait changer avec un budget plus grand.</li>
+  </ul>
+
+  <h3>9.3 Perspectives</h3>
+  <ul>
+    <li>Affiner les encodeurs ou utiliser CLIP pour un espace image-texte commun.</li>
+    <li>Calibrer l'incertitude (ensembles sur les {{N_SEEDS}} graines, prédiction conforme).</li>
+    <li>Évaluer le classement en ligne (test A/B) plutôt que seulement la RMSE hors ligne.</li>
+    <li>Ajouter la diversité et la nouveauté aux critères pour limiter la bulle de filtre.</li>
+  </ul>
+
+  <h3>9.4 Répartition du travail</h3>
+  <table>
+    <tr><th style="width:24%">Volet</th><th>Fedi Berrima</th><th>Nadia Akhsay</th></tr>
+    <tr><td>Données (T1–T2)</td><td>Collecte TMDB, pipeline DVC</td><td>Analyse exploratoire, fiche de données</td></tr>
+    <tr><td>Modèles (T3–T4)</td><td>Architecture de fusion, entraînement</td><td>Baselines, état de l'art, analyse des résultats</td></tr>
+    <tr><td>Évaluation (T5)</td><td>Optuna, robustesse, sélection</td><td>Protocole statistique, ablations, explicabilité</td></tr>
+    <tr><td>Déploiement (T6)</td><td>API, Docker, CI/CD</td><td>Surveillance, IA responsable, interface, rapports</td></tr>
+  </table>
+  <p class="note">Les deux membres ont relu l'ensemble du code et des rapports.</p>
+
+  <div class="page-break"></div>
+
+  <!-- ======================================================================== annexes -->
+  <h2><span class="badge">A</span> Annexe — Fiche modèle (model card)</h2>
+  <div class="annex">{{MODEL_CARD}}</div>
+  <div class="page-break"></div>
+
+  <h2><span class="badge">B</span> Annexe — Fiche de données (data card)</h2>
+  <div class="annex">{{DATA_CARD}}</div>
+  <div class="page-break"></div>
+
+  <h2><span class="badge">C</span> Annexe — Guide de reproduction</h2>
+  <div class="annex">
+  <h3>Prérequis</h3>
+  <ul>
+    <li>Docker (avec Compose v2) ; pour l'entraînement, un GPU NVIDIA accessible depuis Docker (WSL2 sous Windows).</li>
+    <li>Un jeton TMDB dans <code>.env</code> (<code>TMDB_API_TOKEN</code>), seulement pour recollecter les données ;
+    <code>.env</code> n'est jamais versionné (voir <code>.env.example</code>).</li>
+    <li>MovieLens <em>latest-small</em>, téléchargé par l'étape <code>ingest</code> (non redistribué dans le dépôt).</li>
+  </ul>
+  <h3>Pipeline complet (données → modèle enregistré)</h3>
+  <pre>git clone https://github.com/BerrimaFedi/MoviesRecommendation--Deep-Learning.git
+cd MoviesRecommendation--Deep-Learning
+docker build -f docker/Dockerfile.gpu -t movies-gpu .
+docker/run.sh python -m dvc repro            # ingestion → caractéristiques → Optuna → 5 graines → évaluation → sélection
+docker/run.sh python -m pytest -q            # tests</pre>
+  <p>Les graines, découpages et hyperparamètres sont fixés dans <code>configs/params.yaml</code>,
+  <code>configs/split_spec.json</code> et <code>configs/tuned/</code> ; <code>dvc.lock</code> garde l'empreinte de
+  chaque entrée et sortie. Les runs sont dans MLflow (<code>mlflow ui --backend-store-uri sqlite:///mlruns.db</code>).</p>
+  <h3>Service</h3>
+  <pre>docker compose up -d --build                 # mlflow, api, monitor, ui, prometheus, grafana
+curl localhost:8000/health
+python -m src.monitoring.loadtest            # latences et débit
+python -m src.monitoring.simulate --api http://localhost:8000   # dérive simulée
+python -m src.monitoring.retrain             # champion / challenger</pre>
+  <p>Interface : <code>http://localhost:8501</code> ; Grafana : <code>http://localhost:3000</code> ; Prometheus :
+  <code>http://localhost:9090</code> ; MLflow : <code>http://localhost:5000</code>.</p>
+  </div>
+  <div class="page-break"></div>
+
+  <h2><span class="badge">D</span> Annexe — Références</h2>
+  <ol class="annex">
+    <li>F. M. Harper, J. A. Konstan. <em>The MovieLens Datasets: History and Context.</em> ACM TiiS, 2015.</li>
+    <li>The Movie Database (TMDB) API. This product uses the TMDB API but is not endorsed or certified by TMDB.</li>
+    <li>N. Reimers, I. Gurevych. <em>Sentence-BERT: Sentence Embeddings using Siamese BERT-Networks.</em> EMNLP, 2019.</li>
+    <li>K. He, X. Zhang, S. Ren, J. Sun. <em>Deep Residual Learning for Image Recognition.</em> CVPR, 2016.</li>
+    <li>J. Arevalo, T. Solorio, M. Montes-y-Gómez, F. González. <em>Gated Multimodal Units for Information Fusion.</em> ICLR Workshop, 2017.</li>
+    <li>T. Baltrušaitis, C. Ahuja, L.-P. Morency. <em>Multimodal Machine Learning: A Survey and Taxonomy.</em> IEEE TPAMI, 2019.</li>
+    <li>Y. Koren, R. Bell, C. Volinsky. <em>Matrix Factorization Techniques for Recommender Systems.</em> Computer, 2009.</li>
+    <li>T. Akiba et al. <em>Optuna: A Next-generation Hyperparameter Optimization Framework.</em> KDD, 2019.</li>
+    <li>J. Bergstra, R. Bardenet, Y. Bengio, B. Kégl. <em>Algorithms for Hyper-Parameter Optimization (TPE).</em> NeurIPS, 2011.</li>
+    <li>F. Hutter, H. Hoos, K. Leyton-Brown. <em>An Efficient Approach for Assessing Hyperparameter Importance (fANOVA).</em> ICML, 2014.</li>
+    <li>B. Efron, R. Tibshirani. <em>An Introduction to the Bootstrap.</em> Chapman &amp; Hall, 1993.</li>
+    <li>S. M. Lundberg, S.-I. Lee. <em>A Unified Approach to Interpreting Model Predictions (SHAP).</em> NeurIPS, 2017.</li>
+    <li>J. D. Hessel, L. Lee. <em>Does my multimodal model learn cross-modal interactions? It's harder to tell than you might think! (EMAP).</em> EMNLP, 2020.</li>
+    <li>R. R. Selvaraju et al. <em>Grad-CAM: Visual Explanations from Deep Networks via Gradient-based Localization.</em> ICCV, 2017.</li>
+    <li>J. Adebayo et al. <em>Sanity Checks for Saliency Maps.</em> NeurIPS, 2018.</li>
+    <li>A. Gretton et al. <em>A Kernel Two-Sample Test (MMD).</em> JMLR, 2012.</li>
+    <li>S. Rabanser, S. Günnemann, Z. Lipton. <em>Failing Loudly: An Empirical Study of Methods for Detecting Dataset Shift.</em> NeurIPS, 2019.</li>
+    <li>M. Mitchell et al. <em>Model Cards for Model Reporting.</em> FAT*, 2019.</li>
+    <li>T. Gebru et al. <em>Datasheets for Datasets.</em> CACM, 2021.</li>
+    <li>D. Sculley et al. <em>Hidden Technical Debt in Machine Learning Systems.</em> NeurIPS, 2015.</li>
+    <li>A. Narayanan, V. Shmatikov. <em>Robust De-anonymization of Large Sparse Datasets.</em> IEEE S&amp;P, 2008.</li>
+    <li>Loi organique n° 2004-63 du 27 juillet 2004 portant sur la protection des données à caractère personnel (Tunisie).</li>
+    <li>Règlement (UE) 2016/679 du Parlement européen et du Conseil (RGPD), 27 avril 2016.</li>
+  </ol>

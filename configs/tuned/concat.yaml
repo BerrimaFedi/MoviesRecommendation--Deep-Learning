@@ -1,0 +1,14 @@
+# Meilleurs hyperparamètres Optuna pour « concat » (val RMSE 0.8546, essai 1).
+# Généré par src/tuning/optimize.py — ne pas éditer à la main.
+overrides:
+  fusion.d_model: 128
+  fusion.dropout: 0.14607232426760908
+  fusion.id_dropout: 0.3397716475108518
+  fusion.lambda_contrastive: 0.15427033152408348
+  fusion.lambda_unimodal: 0.7851759613930136
+  fusion.modality_dropout: 0.22803499210851796
+  train.batch_size: 1024
+  train.lr: 0.00018559980846490597
+  train.lr_encoders: 5.4041038546473305e-05
+  train.weight_decay: 5.415244119402541e-06
+val_rmse: 0.8545538187026978

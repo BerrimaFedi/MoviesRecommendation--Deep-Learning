@@ -39,6 +39,14 @@ jobs:
           python -m src.pipeline --params configs/params.ci.yaml
           python -m src.serving.make_bundle --params configs/params.ci.yaml --model gmu --seed 42 --out build/bundle
 
+      - name: Libérer de l'espace disque (PyTorch est installé deux fois : tests + image)
+        run: |
+          df -h /
+          pip cache purge || true
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL /usr/local/share/boost
+          docker system prune -af
+          df -h /
+
       - name: Construction des images
         run: |
           docker build -f docker/Dockerfile.api -t "$API_IMAGE:ci" .
